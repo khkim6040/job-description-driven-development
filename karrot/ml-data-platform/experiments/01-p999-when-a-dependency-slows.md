@@ -131,12 +131,51 @@ demo ones:
 
   Every rejection was `limiter_unavailable`: the Redis check ran past 10ms with no fault injected.
 
-## Known measurement limits
-
 <!-- commit here, before the first run -->
 
 ## Result
 
+Run [`01/runs/20261206T063220Z`](01/runs/20261206T063220Z/) at commit `89cdb30` (clean tree).
+Apple M4 Pro; Docker Desktop VM with 12 vCPUs and 7.65 GiB, engine 29.2.1. k6 held 10,000
+`GetFeatures`/s and 20 `BatchGetFeatures`/s for 30s warm-up + 10 windows: 0 dropped iterations,
+0 failed checks (every non-OK response was a rate-limiter rejection). No `/metrics` scrape failed.
+
+`GetFeatures`, end to end from k6, per one-minute window (ms):
+
+| Window | Fault | p50 | p99 | p99.9 | max | Rejections |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 90ms stall | 0.74 | 10.24 | 29.39 | 104.93 | 1,206 |
+| 1 | 90ms stall | 0.73 | 8.82 | **32.31** | 95.70 | 1,140 |
+| 2 | 90ms stall | 0.73 | 8.99 | 22.84 | 64.82 | 1,217 |
+| 3 | 90ms stall | 0.76 | 10.05 | 25.53 | 55.51 | 1,621 |
+| 4 | 90ms stall | 0.74 | 9.22 | 24.44 | 66.06 | 1,492 |
+| 5 | 90ms stall | 0.74 | 9.13 | **31.53** | 58.24 | 1,430 |
+| 6 | 30s pause | 0.45 | 6.26 | 18.38 | 88.88 | 304,780 |
+| 7 | 90ms stall | 0.74 | 8.50 | 29.85 | 84.40 | 1,374 |
+| 8 | 90ms stall | 0.74 | 9.88 | **36.30** | 95.83 | 1,697 |
+| 9 | 90ms stall | 0.73 | 9.01 | **33.95** | 77.72 | 1,798 |
+
+| # | Measured | Threshold | |
+| --- | --- | --- | --- |
+| P1 | over 30ms in windows 1, 5, 8, 9 | ≤ 30ms | fail |
+| P2 | 2,884 / 5,067,217 = 0.057% | ≤ 0.01% | fail |
+| P3 | 1,068 · 1,003 · 1,128 · 1,128 · 1,016 · 1,061 · 996 · 1,117 · 1,351 per stall | recorded | — |
+| P4 | 4.9s from `docker pause` returning to the alert in Alertmanager | ≤ 15s | pass |
+| P5 | 0.38s from `docker unpause` returning to the first 100ms with no rejection | ≤ 5s | pass |
+
+- Every rejection was `limiter_unavailable`; `rate_limited` stayed 0.
+- During the pause: 300,081 rejections against 299,989 requests counted. Requests counted as
+  incoming just before the pause were rejected inside it.
+- After the rate first reached 0: 105 rejections in the next 30s out of 300,229 requests (0.035%),
+  in bursts at +4.1s, +6.9s, +22.1s, +22.7s and +23.3s.
+- Each `DEBUG SLEEP` command took 205–231ms from issue to return.
+- Harness fix after the run: the first `analyze.py` measured P5 to the last rejection within 30s and
+  reported 23.3s, which was the healthy-state bursts above, not recovery. It now measures to the
+  first 100ms with no rejection, the literal "back to 0". Raw data unchanged.
+
 ## First unexpected observation
+
+Window 1 is the first window over 30ms: p99.9 32.31ms with p99 8.82ms. In that minute there was
+one 90ms stall and 1,140 rejections.
 
 ## Retro
