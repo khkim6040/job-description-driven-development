@@ -2,11 +2,7 @@
 # and Prometheus + Alertmanager raise the alert. Used by run.py together with the base file:
 #   docker compose -f docker-compose.yml -f experiments/01/compose.yml --profile dynamodb ...
 services:
-# cpuset gives each process its own vCPUs of the Docker VM's 12, the way production keeps the
-# load generator and the database off the serving pod's cores: k6 0-2, serving 3-6, DynamoDB
-# Local 7-9, Redis 10, everything else 11.
   redis:
-    cpuset: "10"
     # Base settings plus DEBUG (localhost only), which the fault injector uses for DEBUG SLEEP.
     command:
       - redis-server
@@ -22,7 +18,6 @@ services:
       - local
 
   feature-serving:
-    cpuset: "3-6"
     depends_on:
       dynamodb-local:
         condition: service_started
@@ -42,17 +37,10 @@ services:
       GODEBUG: gctrace=1
 
   dynamodb-local:
-    cpuset: "7-9"
-    # Real DynamoDB has no JVM pauses on our side: a fixed 2 GiB heap (no resizing mid-run) and
-    # ZGC keep the stand-in's GC pauses under a millisecond. -Xlog:gc logs each GC (diagnosis).
-    command: ["-Xms2g", "-Xmx2g", "-XX:+UseZGC", "-Xlog:gc,gc+phases",
-              "-jar", "DynamoDBLocal.jar", "-inMemory", "-sharedDb"]
-
-  k6:
-    cpuset: "0-2"
+    # Base command plus one log line per JVM GC (diagnosis).
+    command: ["-Xlog:gc", "-jar", "DynamoDBLocal.jar", "-inMemory", "-sharedDb"]
 
   canary:
-    cpuset: "11"
     image: golang:1.24-bookworm
     profiles: ["dynamodb"]
     working_dir: /canary
@@ -63,7 +51,6 @@ services:
       - ./experiments/01/canary:/canary:ro
 
   prometheus:
-    cpuset: "11"
     image: prom/prometheus:v3.1.0
     volumes:
       - ./experiments/01/prometheus.yml:/etc/prometheus/prometheus.yml:ro
@@ -72,7 +59,6 @@ services:
       - "9090:9090"
 
   alertmanager:
-    cpuset: "11"
     image: prom/alertmanager:v0.28.0
     volumes:
       - ./experiments/01/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
