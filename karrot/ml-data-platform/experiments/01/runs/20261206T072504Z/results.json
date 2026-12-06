@@ -1,0 +1,23 @@
+{
+  "run": "20261206T072504Z",
+  "commit": "ebe0c9de6a77e86d98796bb82a09831eedf63af8",
+  "dirty": true,
+  "machine": "Apple M4 Pro; Docker VM 12 CPUs, 8216776704 bytes, engine 29.2.1",
+  "P1_windows": {
+    "0": {
+      "med": 1.21,
+      "p(99)": 72.71,
+      "p(99.9)": 142.19,
+      "max": 279.9,
+      "k6_rejections": 14800
+    }
+  },
+  "P1_pass": false,
+  "P2": {
+    "requests": 588298,
+    "rejected": 14774,
+    "rate": 0.025113122941094478,
+    "pass": false
+  },
+  "P3_per_stall": []
+}

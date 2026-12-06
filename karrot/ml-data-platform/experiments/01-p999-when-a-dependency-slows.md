@@ -183,3 +183,60 @@ one 90ms stall and 1,140 rejections.
 - Expected: 기준이 빡세서 p99.9 에서는 30ms 를 넘을거라 생각했음
 - Happened: 넘긴 해쓴ㄴ데 32ms 로 크게 넘지는 않았음
 - Would change: 이유가 무엇인지 확인하고 30ms 안에 들어오도록 조치.
+
+## Diagnosis (asked for in the retro)
+
+Question: why is p99.9 over 30ms, and would counting only successful calls bring it under?
+
+Instrumentation (`23f2932`, `86e8cda`, `ebe0c9d`):
+- k6 reports p99.9 per window split by outcome, and logs every call it saw take ≥ 30ms with its
+  `x-request-id`.
+- The server logs handler time ≥ 15ms, split into rate-limit check and store read; `diagnose.py`
+  joins the two logs by id.
+- Go GC trace, DynamoDB Local's JVM GC log.
+- An idle canary container logs every 1ms sleep that wakes ≥ 5ms late. With the stack idle it did
+  so 20 times in 90s, max 19ms.
+
+| Run | Setup | Faults | p99.9 all / OK only (ms) | Calls ≥ 30ms | Healthy rejections |
+| --- | --- | --- | --- | --- | --- |
+| `070509Z` | instrumented; DynamoDB Local JVM just started | none, 1 window | 82.5 / 78.0 | 10,427 | 1.21% |
+| `070804Z` | same; JVM warm | none, 1 window | 53.6 / 43.9 | 1,350 | 0.57% |
+| `071157Z` | same; experiment schedule | stalls + pause, 10 windows | 32.0–159.7 / 28.8–159.8 | 58,622 | 0.93% |
+| `072504Z` | + CPU sets per container, ZGC, fixed 2 GiB heap (`92d6177`); JVM just started | none, 1 window | 142.2 / 141.1 | 41,166 | 2.51% |
+| `072710Z` | same; JVM warm | none, 1 window | 144.6 / 145.8 | 40,121 | 2.32% |
+
+`071157Z` per window, p99.9 all / OK / rejected (ms): 0: 50.8 / 47.5 / 67.1 · 1: 32.0 / 28.8 / 52.3 ·
+2: 58.8 / 50.5 / 94.8 · 3: 159.7 / 159.8 / 131.8 · 4: 77.5 / 68.6 / 107.2 · 5: 71.8 / 69.9 / 88.7 ·
+6: 93.0 / 111.0 / 49.4 · 7: 93.8 / 81.4 / 125.2 · 8: 69.5 / 68.9 / 75.3 · 9: 91.4 / 87.5 / 104.9.
+
+Findings:
+
+1. Counting only successful calls does not bring p99.9 under 30ms. OK-only was over 30ms in 9 of
+   10 windows of `071157Z` and in every run without faults. Rejected calls are not fast either:
+   their p99.9 was 49–148ms against a 10ms limiter deadline.
+2. The tail is there without any fault. At 10,000 rps with no fault, p99.9 ranged from 23.8 to
+   144.6ms across six one-minute runs. In `071157Z`, 14 of the 15 worst 100ms buckets had no
+   fault within 30ms of them.
+3. Calls ≥ 30ms come in bursts: in the four instrumented no-fault runs, 97–100% of them fell in
+   100 buckets of 100ms, i.e. 10 seconds of the minute.
+4. The store read (DynamoDB Local) dominates. Of calls ≥ 30ms, 56–69% spent ≥ 15ms in the handler
+   mostly in the store read, 8–27% mostly in the rate-limit check, and 12–26% under 15ms in the
+   handler (the time went to k6, gRPC or the scheduler).
+5. DynamoDB Local's JVM GC explains part of it. In `071157Z`, G1 grew the heap from 547 to 870 MiB
+   in window 3; young pauses then reached 23–97ms and calls ≥ 30ms rose 5–10×. Store reads ≥ 30ms
+   overlapped a GC pause 28% of the time in windows 3–9, against 7% by chance. With ZGC
+   (pauses ≤ 0.2ms) the tail did not go away.
+6. It is not the whole VM stalling: the canary was late in 5 of the 15 worst buckets of
+   `071157Z`, and Go GC stop-the-world in those buckets was 0.4–8.4ms.
+7. Harness fault: right after DynamoDB Local is recreated its JVM is cold and the 30s warm-up does
+   not cover it (10,427 vs 1,350 calls ≥ 30ms, `070509Z` vs `070804Z`). The experiment run
+   `063220Z` was on a warm JVM.
+8. Harness fix tried and reverted (`6b9e77c`): separate CPU sets (k6 0-2, serving 3-6, DynamoDB
+   Local 7-9, Redis 10) with ZGC made the no-fault p99.9 worse, 142–145ms, although no container
+   used all of its set (k6 ~2.3 of 3, serving ~2.5 of 4, DynamoDB Local ~2.1 of 3 cores).
+9. In `071157Z` the alert was already firing from healthy-state rejections before the pause, so
+   its P4 (0.006s) is not a measurement of detection.
+10. I cannot separate the instrumentation's own cost from run-to-run variance: the warm
+    instrumented baseline (53.6ms) is near the uninstrumented ones (23.8ms, 47.6ms).
+
+Not found: what causes the bursts that remain once JVM GC pauses are gone.

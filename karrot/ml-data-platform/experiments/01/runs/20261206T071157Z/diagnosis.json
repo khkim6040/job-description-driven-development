@@ -1,0 +1,260 @@
+{
+  "p999_by_window": {
+    "0": {
+      "all": 50.81,
+      "rejected": 67.13,
+      "ok": 47.46
+    },
+    "1": {
+      "ok": 28.75,
+      "all": 31.95,
+      "rejected": 52.3
+    },
+    "2": {
+      "ok": 50.51,
+      "rejected": 94.82,
+      "all": 58.77
+    },
+    "3": {
+      "ok": 159.8,
+      "all": 159.71,
+      "rejected": 131.78
+    },
+    "4": {
+      "all": 77.45,
+      "ok": 68.57,
+      "rejected": 107.17
+    },
+    "5": {
+      "all": 71.76,
+      "rejected": 88.7,
+      "ok": 69.85
+    },
+    "6": {
+      "all": 93.03,
+      "ok": 110.97,
+      "rejected": 49.37
+    },
+    "7": {
+      "ok": 81.38,
+      "rejected": 125.22,
+      "all": 93.83
+    },
+    "8": {
+      "ok": 68.9,
+      "all": 69.5,
+      "rejected": 75.25
+    },
+    "9": {
+      "rejected": 104.93,
+      "all": 91.35,
+      "ok": 87.49
+    }
+  },
+  "slow_calls_after_warmup": 58622,
+  "slow_calls_split": {
+    "k6 OK": 46304,
+    "k6 Unavailable": 12318,
+    "handler < 15ms": 7219,
+    "handler >= 15ms, mostly store": 40373,
+    "handler >= 15ms, mostly limiter": 11030
+  },
+  "share_in_top_buckets": {
+    "10": 0.112,
+    "50": 0.455,
+    "100": 0.73
+  },
+  "worst_100ms_buckets": [
+    {
+      "t_s": 397.3,
+      "slow_calls": 728,
+      "go_gc_stw_ms": [
+        0.8
+      ],
+      "jvm_gc_pause_ms": [],
+      "canary_late_ms": [],
+      "fault": false
+    },
+    {
+      "t_s": 435.7,
+      "slow_calls": 705,
+      "go_gc_stw_ms": [
+        1.0
+      ],
+      "jvm_gc_pause_ms": [],
+      "canary_late_ms": [],
+      "fault": true
+    },
+    {
+      "t_s": 575.7,
+      "slow_calls": 683,
+      "go_gc_stw_ms": [
+        3.6
+      ],
+      "jvm_gc_pause_ms": [],
+      "canary_late_ms": [
+        8.7,
+        5.1
+      ],
+      "fault": false
+    },
+    {
+      "t_s": 455.9,
+      "slow_calls": 674,
+      "go_gc_stw_ms": [
+        0.5
+      ],
+      "jvm_gc_pause_ms": [
+        32.7
+      ],
+      "canary_late_ms": [],
+      "fault": false
+    },
+    {
+      "t_s": 574.1,
+      "slow_calls": 655,
+      "go_gc_stw_ms": [
+        0.5,
+        3.5
+      ],
+      "jvm_gc_pause_ms": [
+        40.3
+      ],
+      "canary_late_ms": [],
+      "fault": false
+    },
+    {
+      "t_s": 275.9,
+      "slow_calls": 650,
+      "go_gc_stw_ms": [
+        8.4
+      ],
+      "jvm_gc_pause_ms": [
+        32.7
+      ],
+      "canary_late_ms": [],
+      "fault": false
+    },
+    {
+      "t_s": 500.6,
+      "slow_calls": 641,
+      "go_gc_stw_ms": [
+        0.5
+      ],
+      "jvm_gc_pause_ms": [
+        14.2
+      ],
+      "canary_late_ms": [],
+      "fault": false
+    },
+    {
+      "t_s": 336.3,
+      "slow_calls": 637,
+      "go_gc_stw_ms": [
+        1.1
+      ],
+      "jvm_gc_pause_ms": [
+        52.4
+      ],
+      "canary_late_ms": [],
+      "fault": false
+    },
+    {
+      "t_s": 455.7,
+      "slow_calls": 608,
+      "go_gc_stw_ms": [
+        0.4
+      ],
+      "jvm_gc_pause_ms": [],
+      "canary_late_ms": [],
+      "fault": false
+    },
+    {
+      "t_s": 397.7,
+      "slow_calls": 605,
+      "go_gc_stw_ms": [
+        0.9
+      ],
+      "jvm_gc_pause_ms": [
+        10.3
+      ],
+      "canary_late_ms": [],
+      "fault": false
+    },
+    {
+      "t_s": 530.2,
+      "slow_calls": 604,
+      "go_gc_stw_ms": [
+        1.6
+      ],
+      "jvm_gc_pause_ms": [],
+      "canary_late_ms": [
+        5.4,
+        7.3,
+        7.2
+      ],
+      "fault": false
+    },
+    {
+      "t_s": 587.8,
+      "slow_calls": 598,
+      "go_gc_stw_ms": [
+        1.7
+      ],
+      "jvm_gc_pause_ms": [],
+      "canary_late_ms": [
+        8.4
+      ],
+      "fault": false
+    },
+    {
+      "t_s": 267.4,
+      "slow_calls": 595,
+      "go_gc_stw_ms": [
+        0.8,
+        0.9
+      ],
+      "jvm_gc_pause_ms": [],
+      "canary_late_ms": [
+        12.0,
+        6.4,
+        9.5
+      ],
+      "fault": false
+    },
+    {
+      "t_s": 368.3,
+      "slow_calls": 594,
+      "go_gc_stw_ms": [
+        4.4
+      ],
+      "jvm_gc_pause_ms": [],
+      "canary_late_ms": [],
+      "fault": false
+    },
+    {
+      "t_s": 396.3,
+      "slow_calls": 589,
+      "go_gc_stw_ms": [
+        2.8
+      ],
+      "jvm_gc_pause_ms": [],
+      "canary_late_ms": [
+        5.3
+      ],
+      "fault": false
+    }
+  ],
+  "go_gc": {
+    "count": 5699,
+    "max_stw_ms": 16.0
+  },
+  "canary": {
+    "late_wakeups": 653,
+    "max_late_ms": 61.9
+  },
+  "jvm_gc": {
+    "count": 1701,
+    "max_pause_ms": 97.191
+  }
+}
