@@ -2,8 +2,9 @@
 """Experiment 01 run.
 
 Brings up Redis (rate limiter), DynamoDB Local (feature store), the Go serving service,
-Prometheus and Alertmanager; seeds DynamoDB; then drives k6 at --rps GetFeatures/s (plus 20
-batch/s) for a 30s warm-up and --windows one-minute windows, injecting faults on the host clock:
+Prometheus and Alertmanager; seeds DynamoDB; then drives k6 at --rps GetFeatures/s (plus
+--batch-rps BatchGetFeatures/s) for a 30s warm-up and --windows one-minute windows, injecting
+faults on the host clock:
 
 - every window except PAUSE_WINDOW: `DEBUG SLEEP 0.09` (a 90ms Redis stall) at +30s;
 - PAUSE_WINDOW: `docker pause redis` from +15s to +45s (Redis accepts TCP but never answers).
@@ -12,7 +13,8 @@ Everything lands in experiments/01/runs/<UTC timestamp>/: meta.json, events.json
 (serving counters every 100ms), k6.log (with k6's JSON summary at the end and every GetFeatures
 over 30ms) and services.log (serving's slow-request and GC lines, DynamoDB Local's GC lines and the
 canary's late wake-ups, cgroupstat's CPU samples, each with Docker's timestamp) and host-top.txt
-(the Mac's own `top` every second, each line prefixed with the host's epoch ms). analyze.py and diagnose.py read it.
+(the Mac's own `top` every second, each line prefixed with the host's epoch ms). analyze.py and
+diagnose.py read it.
 
     python3 experiments/01/run.py              # the experiment
     python3 experiments/01/run.py --no-faults --windows 1   # harness smoke test
@@ -120,7 +122,10 @@ def pause(events):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--rps", type=int, default=10000)
+    # Scaled to this laptop: 10,000 rps needed ~6.5 of the Mac's 12 cores and missed p99.9 from
+    # host CPU contention alone (experiment 01 diagnosis).
+    parser.add_argument("--rps", type=int, default=2000)
+    parser.add_argument("--batch-rps", type=int, default=4)
     parser.add_argument("--windows", type=int, default=10)
     parser.add_argument("--no-faults", action="store_true")
     args = parser.parse_args()
@@ -160,7 +165,7 @@ def main():
 
     k6 = subprocess.Popen(
         COMPOSE + ["run", "--rm",
-                   "-e", f"SINGLE_RPS={args.rps}", "-e", "BATCH_RPS=20", "-e", f"DURATION={duration}s",
+                   "-e", f"SINGLE_RPS={args.rps}", "-e", f"BATCH_RPS={args.batch_rps}", "-e", f"DURATION={duration}s",
                    "-e", f"WARMUP_SECONDS={WARMUP}", "-e", f"WINDOW_SECONDS={WINDOW}", "-e", f"CALLERS={CALLERS}",
                    "-e", "SLOW_LOG_MS=30", "k6"],
         cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)

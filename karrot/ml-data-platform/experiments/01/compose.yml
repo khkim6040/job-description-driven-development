@@ -28,8 +28,8 @@ services:
       AWS_REGION: us-east-1
       AWS_ACCESS_KEY_ID: local
       AWS_SECRET_ACCESS_KEY: local
-      # 2x the per-caller load run.py generates (10,000 rps over 4 callers = 2,500 each).
-      RATE_LIMIT_PER_SECOND: "5000"
+      # 2x the per-caller load run.py generates (2,000 rps over 4 callers = 500 each).
+      RATE_LIMIT_PER_SECOND: "1000"
       RATE_LIMIT_TIMEOUT_MS: "10"
       RATE_LIMIT_POOL_SIZE: "128"
       # Diagnosis: log handler-side GetFeatures slower than 15ms and every Go GC.
