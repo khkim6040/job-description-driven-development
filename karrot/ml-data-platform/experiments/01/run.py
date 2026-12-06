@@ -9,7 +9,9 @@ batch/s) for a 30s warm-up and --windows one-minute windows, injecting faults on
 - PAUSE_WINDOW: `docker pause redis` from +15s to +45s (Redis accepts TCP but never answers).
 
 Everything lands in experiments/01/runs/<UTC timestamp>/: meta.json, events.json, poll.csv
-(serving counters every 100ms) and k6.log (with k6's JSON summary at the end). analyze.py reads it.
+(serving counters every 100ms), k6.log (with k6's JSON summary at the end and every GetFeatures
+over 30ms) and services.log (serving's slow-request and GC lines, DynamoDB Local's GC lines and the
+canary's late wake-ups, each with Docker's timestamp). analyze.py and diagnose.py read it.
 
     python3 experiments/01/run.py              # the experiment
     python3 experiments/01/run.py --no-faults --windows 1   # harness smoke test
@@ -110,11 +112,12 @@ def main():
     parser.add_argument("--no-faults", action="store_true")
     args = parser.parse_args()
 
+    started_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     out_dir = os.path.join(HERE, "runs", time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
     os.makedirs(out_dir)
 
     compose("stop", "feature-pipeline", "kafka")
-    compose("up", "-d", "--build", "redis", "dynamodb-local", "prometheus", "alertmanager")
+    compose("up", "-d", "--build", "redis", "dynamodb-local", "prometheus", "alertmanager", "canary")
     compose("up", "-d", "--build", "--force-recreate", "--no-deps", "feature-serving")
     compose("run", "--rm", "dynamodb-seed")
     for _ in range(60):
@@ -144,7 +147,7 @@ def main():
         COMPOSE + ["run", "--rm",
                    "-e", f"SINGLE_RPS={args.rps}", "-e", "BATCH_RPS=20", "-e", f"DURATION={duration}s",
                    "-e", f"WARMUP_SECONDS={WARMUP}", "-e", f"WINDOW_SECONDS={WINDOW}", "-e", f"CALLERS={CALLERS}",
-                   "k6"],
+                   "-e", "SLOW_LOG_MS=30", "k6"],
         cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     t0 = {}
     started = threading.Event()
@@ -180,6 +183,9 @@ def main():
     stop.set()
     poller.join()
     meta["t0"] = t0
+    with open(os.path.join(out_dir, "services.log"), "w") as f:
+        compose("logs", "--timestamps", "--no-color", "--no-log-prefix", "--since", started_at,
+                "feature-serving", "dynamodb-local", "canary", stdout=f)
     with open(os.path.join(out_dir, "meta.json"), "w") as f:
         json.dump(meta, f, indent=2)
     with open(os.path.join(out_dir, "events.json"), "w") as f:

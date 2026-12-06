@@ -32,6 +32,23 @@ services:
       RATE_LIMIT_PER_SECOND: "5000"
       RATE_LIMIT_TIMEOUT_MS: "10"
       RATE_LIMIT_POOL_SIZE: "128"
+      # Diagnosis: log handler-side GetFeatures slower than 15ms and every Go GC.
+      SLOW_LOG_MS: "15"
+      GODEBUG: gctrace=1
+
+  dynamodb-local:
+    # Base command plus one log line per JVM GC (diagnosis).
+    command: ["-Xlog:gc", "-jar", "DynamoDBLocal.jar", "-inMemory", "-sharedDb"]
+
+  canary:
+    image: golang:1.24-bookworm
+    profiles: ["dynamodb"]
+    working_dir: /canary
+    command: ["go", "run", "main.go"]
+    environment:
+      GOMAXPROCS: "1"
+    volumes:
+      - ./experiments/01/canary:/canary:ro
 
   prometheus:
     image: prom/prometheus:v3.1.0
