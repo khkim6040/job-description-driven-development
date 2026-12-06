@@ -1,0 +1,102 @@
+name: karrot-ml-data-platform
+
+# Local stand-in for the real stack:
+#   Kafka + GCP Pub/Sub  -> Redpanda (single node, Kafka API compatible)
+#   Feature store        -> Redis 7 (hash per user, Lua upserts)
+#   Serving              -> feature-service (Kotlin / Spring WebFlux)
+#   Load generator       -> k6 (profile "loadtest", so it stays out of the normal path)
+
+services:
+  redpanda:
+    image: redpandadata/redpanda:v24.2.9
+    container_name: karrot-redpanda
+    command:
+      - redpanda
+      - start
+      - --smp=1
+      - --memory=1G
+      - --overprovisioned
+      - --node-id=0
+      - --check=false
+      - --kafka-addr=PLAINTEXT://0.0.0.0:29092,OUTSIDE://0.0.0.0:9092
+      - --advertise-kafka-addr=PLAINTEXT://redpanda:29092,OUTSIDE://127.0.0.1:9092
+    ports:
+      - "9092:9092"
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+    volumes:
+      - redpanda-data:/var/lib/redpanda/data
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: karrot-redis
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 1gb
+      - --maxmemory-policy
+      - allkeys-lru
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  feature-service:
+    build:
+      context: ./src
+      dockerfile: Dockerfile
+    container_name: karrot-feature-service
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: redpanda:29092
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      SIMULATOR_ENABLED: "true"
+      SIMULATOR_USERS: "5000"
+      SIMULATOR_EPS: "300"
+    ports:
+      - "8080:8080"
+    depends_on:
+      redpanda:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/api/v1/quality/metrics >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+
+  # Only started with:  docker compose --profile loadtest run --rm k6
+  k6:
+    image: grafana/k6:0.54.0
+    container_name: karrot-k6
+    profiles: ["loadtest"]
+    environment:
+      BASE_URL: http://feature-service:8080
+      USER_POOL: "5000"
+      BATCH_SIZE: "50"
+    volumes:
+      - ./loadtest:/scripts:ro
+    command: ["run", "/scripts/k6-script.js"]
+    depends_on:
+      feature-service:
+        condition: service_started
+
+volumes:
+  redpanda-data:
