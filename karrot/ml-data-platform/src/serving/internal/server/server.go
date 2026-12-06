@@ -5,6 +5,7 @@ package server
 import (
 	"context"
 	"errors"
+	"log"
 	"strings"
 	"time"
 
@@ -52,6 +53,10 @@ type Service struct {
 	budget   Budget
 	maxBatch int
 	limiter  *ratelimit.Limiter // nil: no rate limiting
+
+	// SlowLog > 0 logs every GetFeatures that took at least this long inside the handler, split
+	// into rate-limit check and store read, with the caller's x-request-id (diagnosis only).
+	SlowLog time.Duration
 }
 
 // New wires the service to a store, a tracker and an optional rate limiter.
@@ -105,19 +110,37 @@ func (s *Service) GetFeatures(ctx context.Context, req *fspb.GetFeaturesRequest)
 		return nil, status.Error(codes.InvalidArgument, "user_id is required")
 	}
 	if err := s.admit(ctx); err != nil {
+		s.logSlow(ctx, start, time.Since(start), 0, "rejected")
 		return nil, err
 	}
+	admitted := time.Since(start)
 
 	view, err := s.store.Get(ctx, userID)
 	elapsed := time.Since(start)
 	if err != nil {
 		s.tracker.ObserveError()
 		s.tracker.ObserveSingle(elapsed, false)
+		s.logSlow(ctx, start, admitted, elapsed-admitted, "error")
 		return nil, status.Errorf(codes.Unavailable, "feature store lookup failed: %v", err)
 	}
 
 	s.tracker.ObserveSingle(elapsed, view.Found)
+	s.logSlow(ctx, start, admitted, elapsed-admitted, "ok")
 	return &fspb.GetFeaturesResponse{Features: toProto(view)}, nil
+}
+
+func (s *Service) logSlow(ctx context.Context, start time.Time, limiter, store time.Duration, outcome string) {
+	if s.SlowLog <= 0 || limiter+store < s.SlowLog {
+		return
+	}
+	id := ""
+	if md, ok := metadata.FromIncomingContext(ctx); ok {
+		if v := md.Get("x-request-id"); len(v) > 0 {
+			id = v[0]
+		}
+	}
+	log.Printf("slow id=%s start_ms=%d limiter_ms=%.2f store_ms=%.2f outcome=%s",
+		id, start.UnixMilli(), float64(limiter.Microseconds())/1000, float64(store.Microseconds())/1000, outcome)
 }
 
 // BatchGetFeatures serves up to maxBatch users, preserving request order. Missing users come

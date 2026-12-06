@@ -89,6 +89,7 @@ func main() {
 	startedAt := time.Now()
 	tracker := telemetry.NewTracker(envInt("LATENCY_WINDOW", 20000), startedAt)
 	service := server.New(featureStore, tracker, server.DefaultBudget(), envInt("MAX_BATCH_USERS", server.DefaultMaxBatchUsers), limiter)
+	service.SlowLog = time.Duration(envInt("SLOW_LOG_MS", 0)) * time.Millisecond
 
 	grpcServer := grpc.NewServer(
 		grpc.MaxRecvMsgSize(4<<20),
