@@ -1,9 +1,10 @@
-# reverse-engineering-jobs
+# job-description-driven-development
 
 Backend job postings describe systems under load — "100K+ rps at p99.9 under 30ms", "1,000+
 features served through a feature store" — and those sentences hide the decisions that make them
-work. This repository rebuilds the load-bearing parts of those systems as small, runnable local
-demos, and writes down what the demo keeps, what it replaces, and what it cannot prove.
+work. **Job description-driven development** treats the posting as the specification: this
+repository rebuilds the load-bearing parts of those systems as small, runnable local demos, and
+writes down what the demo keeps, what it replaces, and what it cannot prove.
 
 Each folder is one posting: the posting's original text archived next to a Dockerised system you
 can start, load-test and break, plus an architecture note that maps every production component to
