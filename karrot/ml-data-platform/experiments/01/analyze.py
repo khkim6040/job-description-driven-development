@@ -9,8 +9,10 @@ P2  rejections / requests over 100ms poll intervals that do not touch a fault: f
     stall or pause is issued until 5s (the P5 budget) after it ends.
 P3  rejections from 200ms before a stall is issued until 2s after the command returns.
 P4  first time the alert shows in Alertmanager's API minus the time `docker pause` returned.
-P5  end of the last poll interval with a limiter-unavailable rejection within 30s after
-    `docker unpause` returned, minus that return time.
+P5  start of the first poll interval after `docker unpause` returned with no rejection, minus
+    that return time. The first version took the last rejection within 30s instead; the healthy
+    baseline at this load also rejects in small bursts, so that measured baseline noise, not
+    recovery. Rejections in the 30s after the rate first reaches 0 are reported as residual.
 """
 import csv
 import json
@@ -49,7 +51,7 @@ def main(run_dir):
     t0 = meta["t0"]["host_ms"]
     measured_from = t0 + meta["warmup_s"] * 1000
     measured_to = measured_from + meta["args"]["windows"] * meta["window_s"] * 1000
-    result = {"run": os.path.basename(run_dir), "commit": meta["commit"], "dirty": meta["dirty"],
+    result = {"run": os.path.basename(os.path.normpath(run_dir)), "commit": meta["commit"], "dirty": meta["dirty"],
               "machine": f'{meta["cpu"]}; Docker VM {meta["docker"]}'}
 
     # P1
@@ -96,9 +98,13 @@ def main(run_dir):
         p4 = None if alert["ms"] is None else (alert["ms"] - pause["done_ms"]) / 1000
         result["P4"] = {"seconds": p4, "pass": p4 is not None and p4 <= P4_S}
     if unpause:
-        after = [s for s in series if s[0] >= unpause["done_ms"] and s[1] <= unpause["done_ms"] + 30000 and s[4] > 0]
-        p5 = (max(s[1] for s in after) - unpause["done_ms"]) / 1000 if after else 0.0
-        result["P5"] = {"seconds": p5, "pass": p5 <= P5_S}
+        after = [s for s in series if s[1] > unpause["done_ms"]]
+        recovered = next(s for s in after if s[2] > 0 and s[3] == 0)
+        p5 = max(0.0, (recovered[0] - unpause["done_ms"]) / 1000)
+        residual = [s for s in after if recovered[0] <= s[0] and s[1] <= recovered[0] + 30000]
+        result["P5"] = {"seconds": p5, "pass": p5 <= P5_S,
+                        "residual_rejections_next_30s": sum(s[3] for s in residual),
+                        "residual_requests_next_30s": sum(s[2] for s in residual)}
         during = [s for s in series if s[0] >= pause["done_ms"] and s[1] <= unpause["issued_ms"]]
         result["during_pause"] = {"requests": sum(s[2] for s in during), "rejected": sum(s[3] for s in during)}
 
