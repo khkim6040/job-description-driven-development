@@ -175,7 +175,7 @@ fs:user:<userId>        HASH   TTL 900s
 
 fs:dq:counters          HASH   no TTL
   events_processed, batches_processed, invalid_events, stale_events,
-  clock_skew_events, users_touched, users, last_batch_lag_ms
+  clock_skew_events, users_touched, users_created, last_batch_lag_ms
 ```
 
 TTL 900s is a recency window, not a memory policy: it drops users who stop producing events, so

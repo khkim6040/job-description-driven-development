@@ -84,7 +84,7 @@ class BatchProcessorTest {
         assertEquals(1, writer.counters["stale_events"])
         assertEquals(1, writer.counters["clock_skew_events"])
         assertEquals(3, writer.counters["users_touched"])
-        assertEquals(3, writer.counters["users"])
+        assertEquals(3, writer.counters["users_created"])
         assertEquals(0.0, writer.gauges["last_batch_lag_ms"])
     }
 

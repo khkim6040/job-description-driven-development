@@ -91,7 +91,9 @@ message PipelineQuality {
   int64 invalid_events = 3;
   int64 stale_events = 4;
   int64 clock_skew_events = 5;
-  int64 users_tracked = 6;
+  // Cumulative count of user hashes the pipeline created. A user whose hash expired (TTL) and
+  // comes back is created again, so this counts creations, not users currently in the store.
+  int64 users_created = 6;
   double invalid_rate = 7;
   double last_batch_lag_ms = 8;
 }

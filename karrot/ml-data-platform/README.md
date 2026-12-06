@@ -228,7 +228,7 @@ and client overhead.
 - Pipeline at 20s: 75 batches, 5,490 events consumed, ~30 users per batch, last write 23 ms, last
   processing lag 66 ms, no errors.
 - `GetQualityMetrics` read the same counters out of Redis: `eventsProcessed` 5,970,
-  `batchesProcessed` 91, `usersTracked` 3,482, `invalidRate` 0, `lastBatchLagMs` 57.
+  `batchesProcessed` 91, `usersCreated` (then named `usersTracked`) 3,482, `invalidRate` 0, `lastBatchLagMs` 57.
 - k6: `GetFeatures` med 0.49 ms, p99 9.4 ms, p99.9 19.6 ms, max 22.3 ms;
   `BatchGetFeatures` p99 12.8 ms, p99.9 21.3 ms. All thresholds passed, 6,302 checks passed.
   (A previous run of the same script landed at p99.9 17.5 ms single / 13.4 ms batch.)

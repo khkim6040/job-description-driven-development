@@ -71,7 +71,7 @@ class BatchProcessor(
                 "stale_events" to stale.toLong(),
                 "clock_skew_events" to clockSkewed.toLong(),
                 "users_touched" to deltas.size.toLong(),
-                "users" to created,
+                "users_created" to created,
             ),
         )
         val lag = if (newestEventTime == 0L) 0L else max(0L, now - newestEventTime)

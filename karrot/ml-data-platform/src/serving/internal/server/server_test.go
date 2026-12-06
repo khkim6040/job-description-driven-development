@@ -122,7 +122,7 @@ func TestQualityMetricsMergeServingAndPipeline(t *testing.T) {
 		}
 	}
 	mr.HSet(store.QualityKey, "events_processed", "1000", "invalid_events", "10",
-		"stale_events", "2", "clock_skew_events", "1", "users", "300", "last_batch_lag_ms", "8")
+		"stale_events", "2", "clock_skew_events", "1", "users_created", "300", "last_batch_lag_ms", "8")
 
 	quality, err := client.GetQualityMetrics(ctx, &fspb.GetQualityMetricsRequest{})
 	if err != nil {

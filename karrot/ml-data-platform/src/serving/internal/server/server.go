@@ -158,7 +158,7 @@ func (s *Service) GetQualityMetrics(ctx context.Context, _ *fspb.GetQualityMetri
 			InvalidEvents:    pipeline.InvalidEvents,
 			StaleEvents:      pipeline.StaleEvents,
 			ClockSkewEvents:  pipeline.ClockSkewEvents,
-			UsersTracked:     pipeline.UsersTracked,
+			UsersCreated:     pipeline.UsersCreated,
 			InvalidRate:      pipeline.InvalidRate,
 			LastBatchLagMs:   pipeline.LastBatchLagMs,
 		},

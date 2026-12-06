@@ -49,7 +49,7 @@ type PipelineQuality struct {
 	InvalidEvents    int64   `json:"invalidEvents"`
 	StaleEvents      int64   `json:"staleEvents"`
 	ClockSkewEvents  int64   `json:"clockSkewEvents"`
-	UsersTracked     int64   `json:"usersTracked"`
+	UsersCreated     int64   `json:"usersCreated"`
 	InvalidRate      float64 `json:"invalidRate"`
 	LastBatchLagMs   float64 `json:"lastBatchLagMs"`
 }
@@ -157,7 +157,7 @@ func (s *RedisStore) PipelineQuality(ctx context.Context) (PipelineQuality, erro
 		InvalidEvents:    parseInt(fields["invalid_events"]),
 		StaleEvents:      parseInt(fields["stale_events"]),
 		ClockSkewEvents:  parseInt(fields["clock_skew_events"]),
-		UsersTracked:     parseInt(fields["users"]),
+		UsersCreated:     parseInt(fields["users_created"]),
 		LastBatchLagMs:   parseFloat(fields["last_batch_lag_ms"]),
 	}
 	if q.EventsProcessed > 0 {
