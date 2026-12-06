@@ -16,3 +16,6 @@ out/
 # Local env / load-test output
 .env
 loadtest/summary.json
+
+# Agent handoff notes
+HANDOFF.md
