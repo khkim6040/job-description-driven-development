@@ -240,3 +240,45 @@ Findings:
     instrumented baseline (53.6ms) is near the uninstrumented ones (23.8ms, 47.6ms).
 
 Not found: what causes the bursts that remain once JVM GC pauses are gone.
+
+### Second round: what remains at 10,000 rps
+
+Decided (2026-12-06): the posting's stack and numbers are invariants. Keep 10,000 rps and
+DynamoDB; if they cannot be met here, record it as the laptop's limit.
+
+Added instrumentation (`eaf8f1a`, `5ad8ccf`, `490e476`):
+- Slow store reads split into waiting for a pooled HTTP connection and request-to-first-byte.
+- Go scheduler wake-ups that waited ≥ 1ms / ≥ 10ms for a CPU, every 100ms.
+- `cgroupstat`: CPU used and CPU-pressure (PSI "some") stall share per container and for the VM,
+  every 100ms.
+- The Mac's own `top` every second (`host-top.txt`).
+
+No-fault runs, all at 10,000 rps on unpinned G1 (`20261206T0741..0750`):
+
+| Run | Windows | p99.9 all / OK only (ms) | Calls ≥ 30ms |
+| --- | --- | --- | --- |
+| `074145Z` | 1, JVM warm-up after recreation | 59.4 / 54.8 | 2,484 |
+| `074335Z` | 3 | 23.6 / 22.6 · 39.6 / 38.2 · 26.8 / 25.0 | 2,306 |
+| `074847Z` | 1 (host sampler failed) | 49.4 / 44.1 | 1,365 |
+| `075034Z` | 1, with host samples | 144.0 / 144.4 | 14,286 |
+
+Findings:
+
+11. The slow store reads wait on DynamoDB Local's answer: request-to-first-byte was most of the
+    read in 91–96% of them; waiting for a connection had a median of 0ms; no read was retried.
+12. In a burst every container waits for CPU at once. Averaged over the 31 burst starts of
+    `074335Z`, in the first 100ms of a burst the stall share goes from 0.09 to 0.21 (k6), 0.12 to
+    0.24 (serving), 0.09 to 0.21 (DynamoDB Local), 0.01 to 0.04 (Redis) and 0.23 to 0.43 (VM).
+    No container's CPU use or stall rises in the 500ms before. The containers together use ~7.4
+    of the VM's 12 vCPUs at that moment.
+13. Go goroutines that waited ≥ 10ms for a CPU: 4.2–9.5 per 100ms in bursts, ~0.01 elsewhere.
+14. JVM GC pauses overlap burst episodes at chance level in `074335Z` (17 of 31; ~55% by chance).
+15. The Mac is nearly out of CPU during a run (`075034Z`): 12% idle on average, 2.6% at the lowest,
+    over 12 cores (8 performance, 4 efficiency). The Docker VM took ~7.1 cores; VS Code (~0.9),
+    WindowServer (~0.5), kernel_task (~0.3), Chrome (~0.2), iTerm2 (~0.2) and GarageBand (~0.1)
+    most of the rest. In the third of seconds with the least host idle (7.6%), k6 saw 1,298 calls
+    ≥ 30ms per two seconds; in the third with the most (15.5%), 28.
+
+Reading: the bursts line up with the Mac running out of CPU, not with anything one container
+does first. The Docker VM needs ~7 of the Mac's 12 cores for k6, the serving pod and DynamoDB
+Local at 10,000 rps, and shares them with the desktop.
