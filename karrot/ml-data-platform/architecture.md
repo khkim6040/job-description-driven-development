@@ -117,7 +117,9 @@ flowchart LR
    `HGETALL` in one pipelined round trip and re-assembles by index. Twenty users cost one round
    trip, not twenty; 500 users cost one round trip and ~500 commands of Redis CPU.
 5. Each call is timed inside the handler and recorded in a fixed-size window per endpoint
-   (20,000 samples), alongside hit/miss counters. Percentiles use nearest-rank, so p99.9 means the
+   (20,000 samples), alongside hit/miss counters. The window is a sample count, not a time span:
+   at 400 reads/s it covers the last 50s, at 40K reads/s only the last half second, so the
+   `DEGRADED` decision gets twitchier as load grows. Percentiles use nearest-rank, so p99.9 means the
    `ceil(0.999·N)`-th slowest sample in the window.
 6. `GetQualityMetrics` merges those windows with the pipeline counters read from
    `fs:dq:counters`, and decides `OK`/`DEGRADED` from two budgets: p99.9 > 30ms (only once 100+
@@ -239,7 +241,8 @@ scheduling, not the code.
 
 - `HGETALL` on a 15-field hash costs roughly 10–20µs of Redis CPU, so one shard sustains on the
   order of 30–60K lookups/s at a safe CPU level. 100K rps therefore needs at least 3–4 shards (or
-  replica reads) before headroom, not one big instance.
+  replica reads) before headroom, not one big instance. README §6.1 (Run D) measured Redis at
+  ~48% CPU while serving ~40K `HGETALL`/s, i.e. ~12µs each — inside that range.
 - At 100K rps with ~800-byte values, Redis also moves ~80MB/s of network egress.
 - **Hot keys** are the sharper problem: a globally popular user or a celebrity category counter
   concentrates traffic on one shard, and Lua serialises on one key. Mitigations, in order of cost:
@@ -253,8 +256,9 @@ scheduling, not the code.
 
 - Throughput is capped by partitions ÷ consumers. Six partitions with one consumer is one core of
   folding plus one core of Lua; adding consumers means adding partitions first.
-- A 500-record poll with ~380 distinct users costs ~380 `EVALSHA`s ≈ 10–20ms of Redis time — which
-  matches the demo's measured 13–18ms per batch. To absorb 100K events/s you would need ~200 such
+- A 500-record poll with ~380 distinct users costs ~380 `EVALSHA`s ≈ 10–20ms of Redis time (an
+  estimate: at the simulator's 300 events/s a poll carries ~30 users and the measured write takes
+  under 1ms, so the Compose runs never produce a 500-record poll). To absorb 100K events/s you would need ~200 such
   polls per second, i.e. ~75K upserts/s: the consumer becomes the Redis load generator. Real
   systems reduce this with longer aggregation windows and by sharding the write path the same way
   Redis is sharded.
@@ -322,7 +326,7 @@ Rough numbers, to show the order of magnitude (estimates, not measurements):
 | Egress | ~80MB/s at 100K rps with 800B responses |
 | Ingest | 100K events/s × ~250B = ~25MB/s; 6–24 partitions depending on per-partition consumer budget |
 | Writer load | at 100K events/s with a 2% distinct-user ratio per batch, ~2K upserts/s — comfortable for Redis; the constraint is consumer CPU |
-| gRPC pods | one Go pod held ~600 lookups/s in a 2-vCPU container while sharing CPU with a Kafka client and a JVM; ~100K rps therefore needs ~50–200 pods depending on cores and headroom |
+| gRPC pods | measured (README §6.1, Run D): one Go container reached its knee at ~40K single reads/s using ~3.5 cores, with p99.9 at 28–29ms and k6 sharing the VM. Running pods at half that for headroom, ~100K rps needs on the order of 5–10 such pods; a fleet's LB, network and noisy neighbours will push that up, which is an estimate this demo cannot measure |
 
 ## 14. Decision register
 

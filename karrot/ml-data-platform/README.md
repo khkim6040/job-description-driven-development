@@ -198,13 +198,71 @@ How to read the result:
 
 ## 6. Measured runs
 
-Both runs below were made on the machine that built this repository. It has **no Docker**, so the
-Compose stack was not started; each service was run from its own toolchain instead:
+### 6.1 The Compose stack (Runs C–E, 2026-12-06)
+
+Everything in `docker-compose.yml`, unchanged, including k6 from the `loadtest` profile.
+
+- Host: Apple M4 Pro, Docker Desktop 29.2.1; the Linux VM has **12 CPUs and 7.65 GiB**.
+- **k6 runs inside the same VM** and at high rates is the largest CPU consumer there, so the
+  numbers below include a load generator competing with the system it measures.
+- CPU figures are one `docker stats` sample taken 20s (Run C: 60s) into a run.
+
+**Run C — default scenario, stream on** (`docker compose --profile loadtest run --rm k6`: 2 min,
+400 single reads/s plus 20 batch requests/s of 20 users, simulator at 300 events/s throughout):
+
+| Path | med | p99 | p99.9 | max |
+| --- | --- | --- | --- | --- |
+| `GetFeatures`, end-to-end (k6) | 0.44 ms | 2.66 ms | 9.26 ms | 31.8 ms |
+| `GetFeatures`, server-side window (last 20,000 samples) | 0.14 ms | 1.39 ms | 6.01 ms | 25.5 ms |
+| `BatchGetFeatures`, 20 users, end-to-end (k6) | 0.80 ms | 3.10 ms | 8.79 ms | 19.9 ms |
+| `BatchGetFeatures`, server-side window | 0.31 ms | 1.20 ms | 4.96 ms | 10.0 ms |
+
+100,804 checks passed, 0 failed; the `p(99.9)<30` thresholds passed. The pipeline kept up the
+whole time: ~30 users per poll, each write under 1 ms, processing lag 7 ms, no errors, and
+`feed.events` had 6 partitions. CPU: serving 18%, k6 27%, Kafka 5%, pipeline 4%, Redis 4%.
+
+**Run D — finding the knee.** Same stack and stream, 20 batch requests/s, single-read rate stepped
+up, 40s per run. Each rate ran once in a first pass and three more times (40K twice); ranges cover
+every run at that rate.
+
+| Single reads/s | Runs | `GetFeatures` med | p99 | p99.9 | Batch p99.9 | Runs with single p99.9 ≥ 30 ms | CPU: serving / Redis / k6 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2,000 | 4 | 0.21–0.28 ms | 1.3–3.2 ms | 4.3–15.9 ms | 6.6–12.1 ms | 0 | 45% / 5% / 55% |
+| 5,000 | 4 | 0.21–0.25 ms | 1.1–21.8 ms | 10.1–**214** ms | 6.6–**232** ms | 1 | 90% / 10% / 110% |
+| 10,000 | 4 | 0.27–0.31 ms | 3.9–9.3 ms | 13.1–**37.1** ms | 14.5–**31.9** ms | 1 | 171% / 18% / 249% |
+| 20,000 | 4 | 0.35–0.42 ms | 5.4–8.8 ms | 13.0–23.4 ms | 14.7–**43.1** ms | 0 | 330% / 29% / 369% |
+| 40,000 | 2 | 0.89–1.01 ms | 16.6–18.2 ms | 27.7–29.2 ms | 20.3–35.3 ms | 0 (at the edge) | ~345% / ~48% / ~545% |
+
+How to read it:
+
+- **The median barely moves until 40K; the tail is what breaks.** Up to 20K reads/s the server
+  answers in a third of a millisecond. At 40K the median doubles, p99 jumps to 16–18 ms and k6
+  stops reaching its target rate (2–3% of iterations dropped): that is the knee on this host.
+- **p99.9 is decided by rare stalls, not by load.** The one 5,000/s run at 214 ms and the one
+  10,000/s run at 37 ms were both first-pass runs; three repeats at each rate stayed under 20 ms.
+  A 40s run at 5,000/s has 200,000 samples, so p99.9 is the 200th slowest request, and a single
+  ~200 ms pause of the VM or the load generator covers far more than 200 requests. One run never
+  settles a p99.9 claim.
+- **Batch tails fail first.** A 20-user batch spends one Redis pipeline but waits for the slowest
+  of 20 replies; it crossed 30 ms in 5 of 18 runs where single reads crossed it in 2.
+- **Redis is not the limit here.** One Redis thread served ~40K `HGETALL`/s at ~48% CPU, which
+  agrees with architecture.md's estimate of 30–60K lookups/s per shard at a safe CPU level.
+
+**Run E — data-quality path.** `POST /simulate?count=500&poison=true` sends one malformed event in
+five, and the counters moved by exactly that (+100 invalid). Pushing the cumulative invalid rate
+past the 5% budget (100,000-event poison burst, the endpoint's per-call cap) turned both
+`/metrics` and `GetQualityMetrics` to `DEGRADED` at an invalid rate of 5.03%.
+
+### 6.2 Earlier runs without Docker (Runs A–B)
+
+These two runs were made before the Compose stack had ever been started, on a host with **no
+Docker**; each service ran from its own toolchain instead:
 
 - Redis → [`miniredis`](https://github.com/alicebob/miniredis) (an in-process Redis-protocol
   server, also used by the Go tests). It executes the pipeline's real Lua script.
-- Redpanda → **Apache Kafka 3.7.1 in KRaft mode**, single broker, 6 partitions.
+- Kafka → **Apache Kafka 3.7.1 in KRaft mode** run directly, single broker, 6 partitions.
 - Host: 2 vCPU, Linux container. k6 v0.54.0, Go 1.22.10, Temurin 21.0.13.1.
+- The k6 thresholds were `p(99)<30` and `p(99.9)<50` at the time; they are now `p(99.9)<30`.
 
 **Run A — read path only** (`--seed-only` wrote 5,000 users through the real Lua script in under a
 second, then k6 drove the Go server for 20s at 300 single reads/s and 15 batch requests/s of 20
@@ -238,8 +296,9 @@ competing for the same two cores; that is the honest reading of a single-machine
 property of gRPC. Neither run reproduces the posting's 100K rps: what they show is that the path
 has the intended shape and that the tail is measurable and attributable.
 
-What was **not** exercised: the Compose images themselves (no Docker), Redpanda, the Redis container
-limits, Docker networking, and any multi-host behaviour.
+What none of the runs exercised: a load generator on a separate machine, Redis under its 512 MB
+memory cap (5,000 users is a few MB), consumer rebalances or broker restarts under load, and any
+multi-host behaviour. Run D's knee is one VM's knee with k6 inside it, not a per-pod capacity.
 
 ## 7. What is real here, and what is not
 
