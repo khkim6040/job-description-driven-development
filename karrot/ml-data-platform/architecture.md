@@ -34,7 +34,7 @@ builds features.**
 
 | Posting (production) | This demo | What the substitution preserves | What it loses |
 | --- | --- | --- | --- |
-| Kafka + GCP Pub/Sub, 100+ streams | Redpanda, one topic `feed.events`, 6 partitions | Kafka wire protocol, partitions, consumer groups, keyed ordering, at-least-once | multi-tenant stream isolation, per-stream schemas, Pub/Sub's push model, cross-region replication |
+| Kafka + GCP Pub/Sub, 100+ streams | Apache Kafka (single KRaft node), one topic `feed.events`, 6 partitions | the broker itself, partitions, consumer groups, keyed ordering, at-least-once | multi-tenant stream isolation, per-stream schemas, Pub/Sub's push model, cross-region replication |
 | Kotlin/Go services over gRPC | Go gRPC service (`src/serving`) + Kotlin pipeline (`src/pipeline`) | the language split, protobuf on the read path, one binary per role | gRPC streaming RPCs, interceptors, deadlines propagated across services, service mesh |
 | Feature store (DynamoDB as source of truth, Redis as the low-latency layer) | Redis hashes only | the read shape: one key, one round trip, precomputed aggregates | durability (Redis is the only copy here), offline/online consistency, backfill |
 | Beam / Dataflow streaming jobs | in-process fold in the Kotlin consumer | windowing at batch granularity, per-user folding before the write | exactly-once state, event-time windows, late-arrival handling at scale, checkpointing |
@@ -73,7 +73,7 @@ flowchart LR
     API["POST /simulate?count=&poison="]
   end
 
-  SIM -- "JSON, key = userId" --> RP[("Redpanda<br/>feed.events · 6 partitions")]
+  SIM -- "JSON, key = userId" --> RP[("Kafka (KRaft)<br/>feed.events · 6 partitions")]
   API -- "JSON, key = userId" --> RP
 
   subgraph pipe["feature-pipeline · Kotlin / kafka-clients / lettuce"]

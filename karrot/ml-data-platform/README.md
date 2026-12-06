@@ -33,18 +33,18 @@ you want the reasoning. This README is about running it and reading the numbers.
 | --- | --- |
 | 21M MAU recommendation serving | 5,000 simulated users (configurable), same key-per-user access pattern |
 | 100K+ rps, p99.9 ≤ 30ms | Go gRPC serving + k6 gRPC thresholds `p(99)<30`, `p(99.9)<50` at a laptop-sized rate |
-| 100+ Kafka / GCP Pub/Sub streams | One `feed.events` topic in Redpanda, fed by a Kotlin simulator standing in for upstream services |
+| 100+ Kafka / GCP Pub/Sub streams | One `feed.events` topic in Apache Kafka (single KRaft node), fed by a Kotlin simulator standing in for upstream services |
 | 1,000+ features via a feature store | 4 counters, CTR, recency timestamps and per-category counters per user, served from one Redis hash |
 | Near-real-time pipelines (Kafka, Beam/Dataflow) | Kotlin consumer: classify → fold per user → one atomic Lua upsert per user → commit offsets |
 | Data Quality monitoring | Invalid / stale / clock-skew counters and processing lag written by the pipeline, served by `GetQualityMetrics` and `/metrics` |
-| Stack: `Go, gRPC, Redis, DynamoDB, Kafka, Pub/Sub, BigQuery` / `Kotlin, Python, Beam, Dataflow, Vertex AI` | Go + gRPC (`src/serving`), Kotlin (`src/pipeline`), Redis, Redpanda (Kafka API). DynamoDB, Pub/Sub, BigQuery, Beam/Dataflow and Vertex AI are mapped, not reproduced — see [architecture.md §2](architecture.md#2-spec-to-local-mapping) |
+| Stack: `Go, gRPC, Redis, DynamoDB, Kafka, Pub/Sub, BigQuery` / `Kotlin, Python, Beam, Dataflow, Vertex AI` | Go + gRPC (`src/serving`), Kotlin (`src/pipeline`), Redis, Apache Kafka. DynamoDB, Pub/Sub, BigQuery, Beam/Dataflow and Vertex AI are mapped, not reproduced — see [architecture.md §2](architecture.md#2-spec-to-local-mapping) |
 
 Full mapping table, including what each substitution loses: [architecture.md §2](architecture.md#2-spec-to-local-mapping).
 
 ## 2. Architecture at a glance
 
 ```
- Kotlin simulator              Redpanda                    Kotlin pipeline                Redis 7
+ Kotlin simulator              Kafka (KRaft)               Kotlin pipeline                Redis 7
  (or POST :8081/simulate)  feed.events (6 partitions)   poll 500 records →              fs:user:<id> hash
         │                          │                    classify → fold per user →       (TTL 15m)
         └──────────────────────────┴───────────────────► one EVALSHA per user ─────────► fs:dq:counters
@@ -63,13 +63,13 @@ for the hand-off between them.
 
 ## 3. Quick start
 
-Prerequisites: Docker with Compose v2. About 3 GB of RAM for the stack (Redpanda 1 GB, Redis
-512 MB, two JVMs).
+Prerequisites: Docker with Compose v2. About 3 GB of RAM for the stack (Kafka 512 MB heap,
+Redis 512 MB, two JVMs).
 
 ```bash
 cd karrot/ml-data-platform
 
-# Go serving + Kotlin pipeline + Redpanda + Redis
+# Go serving + Kotlin pipeline + Kafka + Redis
 docker compose up -d --build
 docker compose ps
 
@@ -105,7 +105,8 @@ curl -s localhost:8080/metrics | jq '.pipeline.invalidRate, .status'
 curl -s localhost:8081/status | jq
 ```
 
-Stop everything with `docker compose down` (add `-v` to drop the Redpanda volume).
+Stop everything with `docker compose down`. Kafka keeps no volume, so the next `up` starts from an
+empty topic.
 
 No broker needed if you only want to load-test the read path:
 
@@ -264,7 +265,7 @@ Vertex AI, and multi-AZ deployment. See [architecture.md §12](architecture.md#1
 | `jd.md` | Posting archive: URL, archive date, original text, stack extraction |
 | `README.md` | This file: run instructions, API, k6 usage, measured runs |
 | `architecture.md` | Spec-to-demo mapping, diagrams, latency budget, bottlenecks, scaling |
-| `docker-compose.yml` | Redpanda, Redis, feature-pipeline, feature-serving, optional seed + k6 |
+| `docker-compose.yml` | Kafka, Redis, feature-pipeline, feature-serving, optional seed + k6 |
 | `src/serving/` | Go module: `cmd/server`, `proto/`, generated `gen/fspb`, `internal/{store,server,telemetry}` |
 | `src/serving/internal/store` | Redis reads (single + pipelined batch) and the Lua contract test |
 | `src/serving/internal/telemetry` | Rolling percentile windows and request/hit counters |
@@ -338,7 +339,7 @@ The tests are aimed at the parts where a bug is silent rather than loud:
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| `feature-pipeline` restarts, logs mention `Connection refused` to `redpanda:29092` | Broker still starting | The compose healthcheck gates it; if you changed it, give Redpanda ~20s |
+| `feature-pipeline` restarts, logs mention `Connection refused` to `kafka:29092` | Broker still starting | The compose healthcheck gates it; if you changed it, give Kafka ~20s |
 | Every feature returns `found=false` | Simulator disabled, or the consumer has not caught up | `curl :8081/status` for `batchesConsumed`/`lastProcessingLagMs`; check `docker compose logs feature-pipeline` |
 | `invalidRate` climbing | `poison=true` bursts you sent | Harmless; counters are cumulative — restart Redis or `FLUSHDB` to reset |
 | k6 fails the p99 threshold immediately | Laptop is cold / Docker VM has 2 vCPU | Re-run once warmed, or lower `SINGLE_RPS` and compare shapes |
