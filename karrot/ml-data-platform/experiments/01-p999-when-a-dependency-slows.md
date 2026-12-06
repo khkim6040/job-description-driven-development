@@ -450,3 +450,39 @@ What the design did at the injected faults (`100641Z`):
 
 Not tested here: the posting's 100K rps, real DynamoDB, more than one serving pod, a DLQ for
 rejected one-shot operations.
+
+## Retro (re-run at 2,000 rps)
+
+Angle: 의존성이 느려질 때 p99.9를 어떻게 지키는가
+
+- Expected: 의존성 레디스가 느려져도 fail closed 가 되어 p99.9 는 보장된다
+- Happened: 그렇게 보장되었지만 이는 레디스만 문제가 생겼을 때인 이상적인 staged 된 장애 상황이었을 때였다. 다른 인프라(현 세팅에서는 vm 문제)에 예상치 못한 문제가 생긴다면 fail closed 라도 p99.9 SLO  를 보장할 수 없을 수 있다
+- Would change: _(not written yet)_
+
+## 더 생각해 볼 것
+
+Angles the agent offered for the retro, kept as open questions; not answered yet.
+
+### The timeout you set is not the longest you wait
+
+- Evidence: go-redis retries by default, so a 10ms read timeout waited ~180ms against a server that
+  never answered. Only a deadline over the whole call with retries off held it to 10ms.
+- Question: for each dependency client (Redis, the DynamoDB SDK, gRPC), how would you check the
+  gap between the configured timeout and the real worst-case wait?
+
+### A timeout has to sit above the dependency's normal tail (the price of fail-closed)
+
+- Evidence: with no fault, 0.15% of requests were rejected (P2 failed). Every pause longer than
+  10ms became a rejection, whatever caused it: here the VM; in production it could be a GC pause,
+  CPU throttling or a noisy neighbour. Fail-open spreads an outage downstream; fail-closed turns
+  these routine pauses into user-facing errors.
+- Question: what was 10ms based on, and what would you measure before choosing it next time?
+
+### The predicted signals did not catch the p99.9 breach
+
+- Evidence: the prediction was "healthcheck goes to 0 or p99 exceeds 30ms". p99 stayed ≤ 9.6ms in
+  every window while p99.9 went over 30ms in four, with the slow calls packed into a few seconds
+  of each minute. The ratio alert caught the 30s pause in 9.5s and, as intended, not a single
+  90ms stall.
+- Question: what tells you in production whether p99.9 ≤ 30ms is being kept, and what do the
+  average or p99 miss?
