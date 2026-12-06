@@ -5,8 +5,11 @@ package server
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log"
+	"net/http/httptrace"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"google.golang.org/grpc/codes"
@@ -110,26 +113,30 @@ func (s *Service) GetFeatures(ctx context.Context, req *fspb.GetFeaturesRequest)
 		return nil, status.Error(codes.InvalidArgument, "user_id is required")
 	}
 	if err := s.admit(ctx); err != nil {
-		s.logSlow(ctx, start, time.Since(start), 0, "rejected")
+		s.logSlow(ctx, start, time.Since(start), 0, nil, "rejected")
 		return nil, err
 	}
 	admitted := time.Since(start)
 
+	var trace *storeTrace
+	if s.SlowLog > 0 {
+		ctx, trace = withStoreTrace(ctx)
+	}
 	view, err := s.store.Get(ctx, userID)
 	elapsed := time.Since(start)
 	if err != nil {
 		s.tracker.ObserveError()
 		s.tracker.ObserveSingle(elapsed, false)
-		s.logSlow(ctx, start, admitted, elapsed-admitted, "error")
+		s.logSlow(ctx, start, admitted, elapsed-admitted, trace, "error")
 		return nil, status.Errorf(codes.Unavailable, "feature store lookup failed: %v", err)
 	}
 
 	s.tracker.ObserveSingle(elapsed, view.Found)
-	s.logSlow(ctx, start, admitted, elapsed-admitted, "ok")
+	s.logSlow(ctx, start, admitted, elapsed-admitted, trace, "ok")
 	return &fspb.GetFeaturesResponse{Features: toProto(view)}, nil
 }
 
-func (s *Service) logSlow(ctx context.Context, start time.Time, limiter, store time.Duration, outcome string) {
+func (s *Service) logSlow(ctx context.Context, start time.Time, limiter, store time.Duration, trace *storeTrace, outcome string) {
 	if s.SlowLog <= 0 || limiter+store < s.SlowLog {
 		return
 	}
@@ -139,8 +146,33 @@ func (s *Service) logSlow(ctx context.Context, start time.Time, limiter, store t
 			id = v[0]
 		}
 	}
-	log.Printf("slow id=%s start_ms=%d limiter_ms=%.2f store_ms=%.2f outcome=%s",
-		id, start.UnixMilli(), float64(limiter.Microseconds())/1000, float64(store.Microseconds())/1000, outcome)
+	attempt := ""
+	if trace != nil && trace.attempts.Load() > 0 {
+		ms := func(from, to *atomic.Int64) float64 { return float64(to.Load()-from.Load()) / 1e6 }
+		attempt = fmt.Sprintf(" attempts=%d reused=%t conn_wait_ms=%.2f ttfb_ms=%.2f",
+			trace.attempts.Load(), trace.reused.Load(), ms(&trace.getConn, &trace.gotConn), ms(&trace.wrote, &trace.firstByte))
+	}
+	log.Printf("slow id=%s start_ms=%d limiter_ms=%.2f store_ms=%.2f outcome=%s%s",
+		id, start.UnixMilli(), float64(limiter.Microseconds())/1000, float64(store.Microseconds())/1000, outcome, attempt)
+}
+
+// storeTrace times the last HTTP attempt of a store read (DynamoDB): waiting for a pooled
+// connection, and request written to first response byte. The hooks run on several goroutines.
+type storeTrace struct {
+	getConn, gotConn, wrote, firstByte atomic.Int64
+	reused                             atomic.Bool
+	attempts                           atomic.Int32
+}
+
+func withStoreTrace(ctx context.Context) (context.Context, *storeTrace) {
+	t := &storeTrace{}
+	now := func() int64 { return time.Now().UnixNano() }
+	return httptrace.WithClientTrace(ctx, &httptrace.ClientTrace{
+		GetConn:              func(string) { t.attempts.Add(1); t.getConn.Store(now()) },
+		GotConn:              func(info httptrace.GotConnInfo) { t.gotConn.Store(now()); t.reused.Store(info.Reused) },
+		WroteRequest:         func(httptrace.WroteRequestInfo) { t.wrote.Store(now()) },
+		GotFirstResponseByte: func() { t.firstByte.Store(now()) },
+	}), t
 }
 
 // BatchGetFeatures serves up to maxBatch users, preserving request order. Missing users come

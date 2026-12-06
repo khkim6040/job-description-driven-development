@@ -13,6 +13,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"runtime/metrics"
 	"strconv"
 	"syscall"
 	"time"
@@ -90,6 +91,9 @@ func main() {
 	tracker := telemetry.NewTracker(envInt("LATENCY_WINDOW", 20000), startedAt)
 	service := server.New(featureStore, tracker, server.DefaultBudget(), envInt("MAX_BATCH_USERS", server.DefaultMaxBatchUsers), limiter)
 	service.SlowLog = time.Duration(envInt("SLOW_LOG_MS", 0)) * time.Millisecond
+	if service.SlowLog > 0 {
+		go logSchedLatency(100 * time.Millisecond)
+	}
 
 	grpcServer := grpc.NewServer(
 		grpc.MaxRecvMsgSize(4<<20),
@@ -227,4 +231,34 @@ func envInt(key string, fallback int) int {
 		return fallback
 	}
 	return v
+}
+
+// logSchedLatency logs, every interval with any, how many goroutine wake-ups waited 1ms or more
+// to get a CPU after becoming runnable (Go runtime's sampled /sched/latencies). Diagnosis only.
+func logSchedLatency(every time.Duration) {
+	sample := []metrics.Sample{{Name: "/sched/latencies:seconds"}}
+	var prev []uint64
+	for range time.Tick(every) {
+		metrics.Read(sample)
+		h := sample[0].Value.Float64Histogram()
+		if prev != nil {
+			var over1ms, over10ms uint64
+			maxMs := 0.0
+			for i, c := range h.Counts {
+				d := c - prev[i]
+				if d == 0 || h.Buckets[i] < 0.001 {
+					continue
+				}
+				over1ms += d
+				if h.Buckets[i] >= 0.01 {
+					over10ms += d
+				}
+				maxMs = h.Buckets[i] * 1000
+			}
+			if over1ms > 0 {
+				log.Printf("sched t_ms=%d over1ms=%d over10ms=%d max_ms=%.1f", time.Now().UnixMilli(), over1ms, over10ms, maxMs)
+			}
+		}
+		prev = append(prev[:0], h.Counts...)
+	}
 }
