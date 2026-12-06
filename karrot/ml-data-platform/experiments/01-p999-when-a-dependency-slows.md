@@ -179,3 +179,7 @@ Window 1 is the first window over 30ms: p99.9 32.31ms with p99 8.82ms. In that m
 one 90ms stall and 1,140 rejections.
 
 ## Retro
+
+- Expected: 기준이 빡세서 p99.9 에서는 30ms 를 넘을거라 생각했음
+- Happened: 넘긴 해쓴ㄴ데 32ms 로 크게 넘지는 않았음
+- Would change: 이유가 무엇인지 확인하고 30ms 안에 들어오도록 조치.
