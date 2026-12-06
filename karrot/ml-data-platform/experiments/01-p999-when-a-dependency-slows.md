@@ -457,7 +457,9 @@ Angle: 의존성이 느려질 때 p99.9를 어떻게 지키는가
 
 - Expected: 의존성 레디스가 느려져도 fail closed 가 되어 p99.9 는 보장된다
 - Happened: 그렇게 보장되었지만 이는 레디스만 문제가 생겼을 때인 이상적인 staged 된 장애 상황이었을 때였다. 다른 인프라(현 세팅에서는 vm 문제)에 예상치 못한 문제가 생긴다면 fail closed 라도 p99.9 SLO  를 보장할 수 없을 수 있다
-- Would change: _(not written yet)_
+- Would change: 서빙 프로세스 자체가 GC 로 느려지는 장애를 가정해 본다. 단일 서비스로는 이를 극복할 수 없으므로
+  다중 pod 구성에서, p99.9 측정 창을 일주일 단위로 길게 잡아 p99.9 를 만족하는 쪽으로 진행해 본다.
+  _(written by the agent at the user's direction, 2026-12-06)_
 
 ## 더 생각해 볼 것
 
