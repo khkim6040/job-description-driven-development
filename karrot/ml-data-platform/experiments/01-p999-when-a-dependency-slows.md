@@ -384,3 +384,49 @@ the Mac and Docker images and caches were cleared.
 Window 1, +35–37s: 96 calls ≥ 30ms and ~325 rejections, 5–7 seconds after a 90ms stall whose own
 second (+30s) had 171 rejections and no slow call. Window 0 had only its stall's 177 rejections. Host disk was quiet
 then (≤ 543 ops/s).
+
+### Result at 2,000 rps, re-run with the Mac left alone
+
+Re-run on the user's request with no disk work on the Mac
+([`01/runs/20261206T100641Z`](01/runs/20261206T100641Z/)), code at `62f1c4d` (clean tree). Mac CPU
+idle 69.0% on average, 37.6% at the lowest; host disk ≥ 2,500 ops/s in 2 of 519 seconds. k6
+dropped no iterations; every non-OK response was a rate-limiter rejection.
+
+| Window | Fault | p50 | p99 | p99.9 | p99.9 OK only | max | Rejections |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 90ms stall | 0.47 | 2.53 | 21.39 | 18.44 | 55.08 | 302 |
+| 1 | 90ms stall | 0.47 | 1.52 | 10.79 | 7.09 | 25.12 | 167 |
+| 2 | 90ms stall | 0.47 | 1.88 | 14.33 | 11.19 | 36.62 | 274 |
+| 3 | 90ms stall | 0.47 | 1.48 | 11.12 | 7.91 | 26.18 | 169 |
+| 4 | 90ms stall | 0.47 | 4.90 | **55.41** | 51.85 | 111.23 | 384 |
+| 5 | 90ms stall | 0.48 | 9.59 | **65.15** | 37.83 | 137.68 | 568 |
+| 6 | 30s pause | 0.42 | 5.86 | **41.67** | 37.29 | 131.18 | 61,455 |
+| 7 | 90ms stall | 0.47 | 1.88 | **34.42** | 5.59 | 96.69 | 548 |
+| 8 | 90ms stall | 0.47 | 2.46 | 26.15 | 24.17 | 133.62 | 351 |
+| 9 | 90ms stall | 0.47 | 1.34 | 11.32 | 9.82 | 36.36 | 184 |
+
+| # | Measured | Threshold | |
+| --- | --- | --- | --- |
+| P1 | over 30ms in windows 4, 5, 6, 7 | ≤ 30ms | fail |
+| P2 | 1,542 / 1,014,900 = 0.152% | ≤ 0.01% | fail |
+| P3 | 168 · 167 · 167 · 169 · 168 · 166 · 168 · 165 · 167 per stall | recorded | — |
+| P4 | 9.5s | ≤ 15s | pass |
+| P5 | 0.40s; then 208 rejections in the next 30s out of 59,937 requests | ≤ 5s | pass |
+
+- Every stall's rejections fell in its own second (+30s), 165–169 each, and k6 saw no call ≥ 30ms
+  in that second.
+- Calls ≥ 30ms and the rejections beyond the stalls came in episodes away from the faults: window 0
+  +14–15s, window 2 +7s and +58–59s, window 4 +0–1s, window 5 +28s and +50–52s, window 6 +5s (before
+  the pause), window 7 +15s and +59s, window 8 +58s.
+- Those episodes coincide with the idle canary waking late. Of the calls ≥ 30ms outside the fault
+  windows, the share within 1s of a canary wake-up ≥ 10ms late, against the share of the run
+  within 1s of one:
+
+  | Run | Calls ≥ 30ms outside faults | Near a late canary | Share of the run |
+  | --- | --- | --- | --- |
+  | `094545Z` (no-fault baseline) | 105 | 100% | 5% |
+  | `094927Z` (disk work on the Mac) | 1,450 | 49% | 9% |
+  | `100641Z` (this run) | 1,135 | 96% | 7% |
+
+  The canary does no work and has its own container, so a late wake-up means the VM as a whole
+  did not run it; its latest was 103ms (window 8 +58.7s).

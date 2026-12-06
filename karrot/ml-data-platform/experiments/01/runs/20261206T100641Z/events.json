@@ -1,0 +1,61 @@
+[
+  {
+    "type": "stall",
+    "issued_ms": 1796551684557,
+    "done_ms": 1796551684769
+  },
+  {
+    "type": "stall",
+    "issued_ms": 1796551744557,
+    "done_ms": 1796551744776
+  },
+  {
+    "type": "stall",
+    "issued_ms": 1796551804553,
+    "done_ms": 1796551804774
+  },
+  {
+    "type": "stall",
+    "issued_ms": 1796551864556,
+    "done_ms": 1796551864777
+  },
+  {
+    "type": "stall",
+    "issued_ms": 1796551924554,
+    "done_ms": 1796551924767
+  },
+  {
+    "type": "stall",
+    "issued_ms": 1796551984541,
+    "done_ms": 1796551984737
+  },
+  {
+    "type": "pause",
+    "issued_ms": 1796552029549,
+    "done_ms": 1796552029691
+  },
+  {
+    "type": "unpause",
+    "issued_ms": 1796552059892,
+    "done_ms": 1796552059977
+  },
+  {
+    "type": "alert_seen",
+    "ms": 1796552039150
+  },
+  {
+    "type": "stall",
+    "issued_ms": 1796552104557,
+    "done_ms": 1796552104773
+  },
+  {
+    "type": "stall",
+    "issued_ms": 1796552164553,
+    "done_ms": 1796552164776
+  },
+  {
+    "type": "stall",
+    "issued_ms": 1796552224556,
+    "done_ms": 1796552224760
+  }
+]
