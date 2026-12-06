@@ -50,6 +50,16 @@ services:
     volumes:
       - ./experiments/01/canary:/canary:ro
 
+  cgroupstat:
+    image: golang:1.24-bookworm
+    profiles: ["dynamodb"]
+    working_dir: /cgroupstat
+    command: ["go", "run", "main.go"]
+    cgroup: host
+    volumes:
+      - ./experiments/01/cgroupstat:/cgroupstat:ro
+      - /sys/fs/cgroup:/sys/fs/cgroup:ro
+
   prometheus:
     image: prom/prometheus:v3.1.0
     volumes:
