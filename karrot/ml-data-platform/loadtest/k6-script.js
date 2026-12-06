@@ -28,6 +28,9 @@ const CALLERS = (__ENV.CALLERS || 'k6').split(',');
 // reports p99.9 per window; requests during the warm-up are tagged "warmup".
 const WINDOW_SECONDS = Number(__ENV.WINDOW_SECONDS || 0);
 const WARMUP_SECONDS = Number(__ENV.WARMUP_SECONDS || 0);
+// SLOW_LOG_MS > 0 logs every GetFeatures that took at least this long, as seen by the VU, with the
+// x-request-id the server logs too (diagnosis only).
+const SLOW_LOG_MS = Number(__ENV.SLOW_LOG_MS || 0);
 
 const SERVICE = 'featurestore.v1.FeatureStoreService';
 
@@ -64,7 +67,10 @@ function tagsFor(endpoint, data) {
 }
 
 function metadata() {
-  return { 'x-caller-id': CALLERS[Math.floor(Math.random() * CALLERS.length)] };
+  return {
+    'x-caller-id': CALLERS[Math.floor(Math.random() * CALLERS.length)],
+    'x-request-id': `${__VU}-${__ITER}`,
+  };
 }
 
 function isRejection(res) {
@@ -88,6 +94,10 @@ if (WINDOW_SECONDS > 0) {
     for (const endpoint of ['features_single', 'features_batch']) {
       thresholds[`grpc_req_duration{endpoint:${endpoint},window:${w}}`] = [`p(99.9)<${P999_BUDGET}`];
       thresholds[`grpc_rejections{endpoint:${endpoint},window:${w}}`] = ['count>=0'];
+    }
+    // The same window split by outcome: OK (0) and limiter-down UNAVAILABLE (14).
+    for (const code of [0, 14]) {
+      thresholds[`grpc_req_duration{endpoint:features_single,window:${w},status:${code}}`] = [`p(99.9)<${P999_BUDGET}`];
     }
   }
 }
@@ -130,7 +140,13 @@ export function setup() {
 export function singleRead(data) {
   const c = connect();
   const tags = tagsFor('features_single', data);
-  const res = c.invoke(`${SERVICE}/GetFeatures`, { user_id: userId() }, { tags, metadata: metadata() });
+  const md = metadata();
+  const sent = Date.now();
+  const res = c.invoke(`${SERVICE}/GetFeatures`, { user_id: userId() }, { tags, metadata: md });
+  const took = Date.now() - sent;
+  if (SLOW_LOG_MS > 0 && took >= SLOW_LOG_MS) {
+    console.log(`SLOW id=${md['x-request-id']} sent_ms=${sent} took_ms=${took} status=${res ? res.status : -1}`);
+  }
   if (isRejection(res)) {
     rejections.add(1, tags);
     return;
