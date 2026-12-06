@@ -430,3 +430,23 @@ dropped no iterations; every non-OK response was a rate-limiter rejection.
 
   The canary does no work and has its own container, so a late wake-up means the VM as a whole
   did not run it; its latest was 103ms (window 8 +58.7s).
+
+## Closing
+
+Decided (2026-12-06): the P1 and P2 misses that remain at 2,000 rps are recorded as the laptop's
+limit, and experiment 01 ends here.
+
+Limits of this laptop (Apple M4 Pro, 12 cores; Docker Desktop VM with 12 vCPUs):
+- 100,000 rps end to end would need ~65 cores (estimate above). 10,000 rps needed ~6.5 cores and
+  missed p99.9 because the Mac ran out of CPU.
+- At 2,000 rps the Mac has CPU to spare, but the Docker VM sometimes runs nothing for 10–103ms.
+  Outside the faults, 96–100% of calls ≥ 30ms fell within 1s of such a moment, which covers 5–7%
+  of a run. With a 10ms limiter deadline and fail-closed, such a moment turns into rejections (P2)
+  and slow calls (P1).
+
+What the design did at the injected faults (`100641Z`):
+- 90ms Redis stall: 165–169 rejections inside the stall's own second, no call ≥ 30ms in it.
+- 30s Redis pause: alert after 9.5s (P4), rejections back to 0 0.40s after recovery (P5).
+
+Not tested here: the posting's 100K rps, real DynamoDB, more than one serving pod, a DLQ for
+rejected one-shot operations.
