@@ -122,6 +122,32 @@ services:
       SEED_USERS: "5000"
     command: ["--seed-only"]
 
+  # Optional: DynamoDB Local as the feature store (feature-serving with FEATURE_STORE=dynamodb),
+  # plus a Go seed that creates the on-demand table and writes 5,000 users.
+  #   docker compose --profile dynamodb up -d dynamodb-local
+  #   docker compose --profile dynamodb run --rm dynamodb-seed
+  dynamodb-local:
+    image: amazon/dynamodb-local:2.6.1
+    profiles: ["dynamodb"]
+    # -inMemory keeps the laptop's disk out of the read path (a managed table has none);
+    # -sharedDb gives one database whatever region or credentials a client uses.
+    command: ["-jar", "DynamoDBLocal.jar", "-inMemory", "-sharedDb"]
+    ports:
+      - "8000:8000"
+
+  dynamodb-seed:
+    build: ./src/serving
+    profiles: ["dynamodb"]
+    depends_on:
+      - dynamodb-local
+    entrypoint: ["/feature-seed"]
+    environment:
+      DYNAMODB_ENDPOINT: http://dynamodb-local:8000
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+      SEED_USERS: "5000"
+
   # Optional: k6 gRPC load test against the serving service.
   #   docker compose --profile loadtest run --rm k6
   k6:

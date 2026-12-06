@@ -1,5 +1,6 @@
 // Command feature-serving is the Go + gRPC half of the demo: it answers feature lookups from
-// Redis in one round trip per request (or per batch) and reports its own latency tail.
+// Redis or DynamoDB (FEATURE_STORE) in one round trip per request (or per batch) and reports
+// its own latency tail.
 package main
 
 import (
@@ -48,17 +49,33 @@ func main() {
 	logger := log.New(os.Stdout, "feature-serving ", log.LstdFlags|log.LUTC)
 	metricsAddr := env("METRICS_ADDR", ":8080")
 
-	redisStore := store.NewRedis(store.RedisOptions{
-		Addr:     env("REDIS_ADDR", "localhost:6379"),
-		Password: os.Getenv("REDIS_PASSWORD"),
-		PoolSize: envInt("REDIS_POOL_SIZE", 64),
-		Timeout:  time.Duration(envInt("REDIS_TIMEOUT_MS", 500)) * time.Millisecond,
-	})
-	defer redisStore.Close()
+	var featureStore store.Store
+	switch kind := env("FEATURE_STORE", "redis"); kind {
+	case "redis":
+		featureStore = store.NewRedis(store.RedisOptions{
+			Addr:     env("REDIS_ADDR", "localhost:6379"),
+			Password: os.Getenv("REDIS_PASSWORD"),
+			PoolSize: envInt("REDIS_POOL_SIZE", 64),
+			Timeout:  time.Duration(envInt("REDIS_TIMEOUT_MS", 500)) * time.Millisecond,
+		})
+	case "dynamodb":
+		dynamoStore, err := store.NewDynamo(context.Background(), store.DynamoOptions{
+			Endpoint: os.Getenv("DYNAMODB_ENDPOINT"),
+			Table:    env("DYNAMODB_TABLE", store.DefaultFeaturesTable),
+			MaxConns: envInt("DYNAMODB_MAX_CONNS", 128),
+		})
+		if err != nil {
+			logger.Fatalf("dynamodb store: %v", err)
+		}
+		featureStore = dynamoStore
+	default:
+		logger.Fatalf("FEATURE_STORE must be redis or dynamodb, got %q", kind)
+	}
+	defer featureStore.Close()
 
 	startedAt := time.Now()
 	tracker := telemetry.NewTracker(envInt("LATENCY_WINDOW", 20000), startedAt)
-	service := server.New(redisStore, tracker, server.DefaultBudget(), envInt("MAX_BATCH_USERS", server.DefaultMaxBatchUsers))
+	service := server.New(featureStore, tracker, server.DefaultBudget(), envInt("MAX_BATCH_USERS", server.DefaultMaxBatchUsers))
 
 	grpcServer := grpc.NewServer(
 		grpc.MaxRecvMsgSize(4<<20),
@@ -79,7 +96,7 @@ func main() {
 
 	metricsServer := &http.Server{
 		Addr:              metricsAddr,
-		Handler:           metricsHandler(service, redisStore, logger),
+		Handler:           metricsHandler(service, featureStore, logger),
 		ReadHeaderTimeout: 2 * time.Second,
 	}
 	go func() {
