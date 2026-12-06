@@ -321,3 +321,55 @@ Known measurement limits, in addition to the ones above:
 - Diagnostic logging and samplers are on; their cost is not separated from the result.
 - A one-minute window now has ~120,000 calls, so p99.9 is the 120th slowest call.
 - The baseline behind 2,000 rps was one one-minute run, made before the diagnostics existed.
+
+### Result at 2,000 rps
+
+Code at `021b556`; Apple M4 Pro, Docker Desktop VM with 12 vCPUs and 7.65 GiB, engine 29.2.1.
+k6 dropped no iterations and every non-OK response was a rate-limiter rejection. The experiment
+run's tree was dirty only by the baseline run's untracked output directory.
+
+No-fault baseline, 3 windows ([`01/runs/20261206T094545Z`](01/runs/20261206T094545Z/)): P1 pass,
+P2 pass (23 / 360,505 = 0.0064%). Mac CPU idle 61.6% on average, 29.3% at the lowest.
+
+| Window | p50 | p99 | p99.9 | p99.9 OK only | max | Rejections |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0.45 | 2.92 | 20.55 | 20.55 | 66.41 | 6 |
+| 1 | 0.45 | 2.24 | 21.75 | 21.68 | 91.62 | 5 |
+| 2 | 0.45 | 1.39 | 5.60 | 5.36 | 14.73 | 12 |
+
+Experiment schedule, 10 windows ([`01/runs/20261206T094927Z`](01/runs/20261206T094927Z/)), ms:
+
+| Window | Fault | p50 | p99 | p99.9 | p99.9 OK only | max | Rejections |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 90ms stall | 0.47 | 2.26 | 11.58 | 11.20 | 28.66 | 177 |
+| 1 | 90ms stall | 0.46 | 2.04 | 25.24 | 9.22 | 63.61 | 501 |
+| 2 | 90ms stall | 0.47 | 1.43 | 10.42 | 4.52 | 40.43 | 170 |
+| 3 | 90ms stall | 0.48 | 10.73 | **73.36** | 65.68 | 151.98 | 533 |
+| 4 | 90ms stall | 0.47 | 3.06 | **32.66** | 24.39 | 91.53 | 300 |
+| 5 | 90ms stall | 0.47 | 2.06 | 13.73 | 13.19 | 47.52 | 181 |
+| 6 | 30s pause | 0.43 | 5.85 | 23.82 | 37.09 | 79.23 | 61,357 |
+| 7 | 90ms stall | 0.48 | 7.18 | **32.64** | 20.23 | 71.44 | 458 |
+| 8 | 90ms stall | 0.46 | 1.37 | **69.68** | 63.12 | 177.64 | 224 |
+| 9 | 90ms stall | 0.48 | 14.48 | **72.89** | 46.53 | 111.33 | 902 |
+
+| # | Measured | Threshold | |
+| --- | --- | --- | --- |
+| P1 | over 30ms in windows 3, 4, 7, 8, 9 | ≤ 30ms | fail |
+| P2 | 1,588 / 1,014,991 = 0.156% | ≤ 0.01% | fail |
+| P3 | 177 · 171 · 170 · 169 · 168 · 171 · 166 · 167 · 354 per stall | recorded | — |
+| P4 | 9.5s | ≤ 15s | pass |
+| P5 | 0.33s; then 93 rejections in the next 30s out of 59,943 requests | ≤ 5s | pass |
+
+- `rate_limited` stayed 0; every rejection was `limiter_unavailable`.
+- During the pause: 60,338 rejections against 60,317 requests counted.
+- Each stall's rejections fell in the stall's own second (+30s); k6 saw almost no call ≥ 30ms in
+  that second.
+- Calls ≥ 30ms (1,719 after warm-up) and the rejections beyond each stall's ~170 fell in other
+  seconds: +35–37s (windows 1, 3, 7, 9), +20–22s (windows 3, 4, 8), and +6, +17, +25, +41, +58s.
+- Mac CPU idle 66.9% on average, 25.2% at the lowest. The idle canary woke ≥ 5ms late 146 times
+  (20 in the baseline run).
+
+### First unexpected observation at 2,000 rps
+
+Window 1, +35–37s: 96 calls ≥ 30ms and ~325 rejections, 5–7 seconds after a 90ms stall whose own
+second (+30s) had 171 rejections and no slow call. Window 0 had only its stall's 177 rejections.

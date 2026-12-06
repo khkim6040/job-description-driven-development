@@ -1,0 +1,29 @@
+{
+  "args": {
+    "rps": 2000,
+    "batch_rps": 4,
+    "windows": 10,
+    "no_faults": false
+  },
+  "cpu": "Apple M4 Pro",
+  "docker": "12 CPUs, 8216776704 bytes, engine 29.2.1",
+  "commit": "021b556efe6737ce3497ce93347671ca5b6cd226",
+  "dirty": true,
+  "warmup_s": 30,
+  "window_s": 60,
+  "callers": "svc-a,svc-b,svc-c,svc-d",
+  "containers": {
+    "56fbfbf19e89": "k6",
+    "7539cd9af781": "feature-serving",
+    "d34336ad462b": "prometheus",
+    "9efb2fff0911": "alertmanager",
+    "288b9d113844": "redis",
+    "2846eb33b23d": "canary",
+    "f2ead4c4d09d": "dynamodb-local",
+    "8e24d1662272": "cgroupstat"
+  },
+  "t0": {
+    "k6_ms": 1796550574457,
+    "host_ms": 1796550574458
+  }
+}
