@@ -369,7 +369,18 @@ Experiment schedule, 10 windows ([`01/runs/20261206T094927Z`](01/runs/20261206T0
 - Mac CPU idle 66.9% on average, 25.2% at the lowest. The idle canary woke ≥ 5ms late 146 times
   (20 in the baseline run).
 
+Disturbance during the experiment run, reported by the user afterwards: large files were deleted on
+the Mac and Docker images and caches were cleared.
+- Docker's API log has one `docker image prune -a` (`POST /images/prune`, dangling=false) at
+  09:50:53Z, window 0 +48.7s, answered in 0.28s. Window 0 had no call ≥ 30ms after it.
+- Host disk ran ≥ 2,500 ops/s in 43 of 517 sampled seconds. Those seconds ±1s cover 13% of the run
+  but hold 55% of the calls ≥ 30ms (943 of 1,719); `fseventsd`, `kernel_task` and Chrome rose with
+  them.
+- Of the 17 seconds with ≥ 20 calls ≥ 30ms, 10 were not near busy disk; in those, the Mac was
+  62–73% idle (e.g. window 8 +22s, window 3 +21s, window 4 +22s).
+
 ### First unexpected observation at 2,000 rps
 
 Window 1, +35–37s: 96 calls ≥ 30ms and ~325 rejections, 5–7 seconds after a 90ms stall whose own
-second (+30s) had 171 rejections and no slow call. Window 0 had only its stall's 177 rejections.
+second (+30s) had 171 rejections and no slow call. Window 0 had only its stall's 177 rejections. Host disk was quiet
+then (≤ 543 ops/s).
