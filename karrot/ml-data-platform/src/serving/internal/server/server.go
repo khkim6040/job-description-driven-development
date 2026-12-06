@@ -4,16 +4,22 @@ package server
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"time"
 
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
 	"feature-serving/gen/fspb"
+	"feature-serving/internal/ratelimit"
 	"feature-serving/internal/store"
 	"feature-serving/internal/telemetry"
 )
+
+// CallerHeader is the gRPC metadata key that names the calling service for rate limiting.
+const CallerHeader = "x-caller-id"
 
 // DefaultMaxBatchUsers is the batch size a recommender page needs. Anything above it is a
 // caller bug, not a bigger request: a 10,000-user batch would hold one connection for a
@@ -45,10 +51,11 @@ type Service struct {
 	tracker  *telemetry.Tracker
 	budget   Budget
 	maxBatch int
+	limiter  *ratelimit.Limiter // nil: no rate limiting
 }
 
-// New wires the service to a store and a tracker.
-func New(s store.Store, tracker *telemetry.Tracker, budget Budget, maxBatch int) *Service {
+// New wires the service to a store, a tracker and an optional rate limiter.
+func New(s store.Store, tracker *telemetry.Tracker, budget Budget, maxBatch int, limiter *ratelimit.Limiter) *Service {
 	if maxBatch <= 0 {
 		maxBatch = DefaultMaxBatchUsers
 	}
@@ -57,15 +64,48 @@ func New(s store.Store, tracker *telemetry.Tracker, budget Budget, maxBatch int)
 		tracker:  tracker,
 		budget:   budget,
 		maxBatch: maxBatch,
+		limiter:  limiter,
 	}
+}
+
+// admit asks the rate limiter, per calling service, before the feature store is read. A
+// limiter that cannot answer rejects the request (fail-closed, experiment 01).
+func (s *Service) admit(ctx context.Context) error {
+	if s.limiter == nil {
+		return nil
+	}
+	err := s.limiter.Allow(ctx, callerID(ctx))
+	switch {
+	case err == nil:
+		return nil
+	case errors.Is(err, ratelimit.ErrLimited):
+		s.tracker.ObserveRejected(true)
+		return status.Error(codes.ResourceExhausted, "rate limit exceeded")
+	default:
+		s.tracker.ObserveRejected(false)
+		return status.Error(codes.Unavailable, "rate limiter unavailable")
+	}
+}
+
+func callerID(ctx context.Context) string {
+	if md, ok := metadata.FromIncomingContext(ctx); ok {
+		if v := md.Get(CallerHeader); len(v) > 0 && v[0] != "" {
+			return v[0]
+		}
+	}
+	return "unknown"
 }
 
 // GetFeatures serves one user. A cold start is a successful response with found=false.
 func (s *Service) GetFeatures(ctx context.Context, req *fspb.GetFeaturesRequest) (*fspb.GetFeaturesResponse, error) {
 	start := time.Now()
+	s.tracker.ObserveIncoming()
 	userID := strings.TrimSpace(req.GetUserId())
 	if userID == "" {
 		return nil, status.Error(codes.InvalidArgument, "user_id is required")
+	}
+	if err := s.admit(ctx); err != nil {
+		return nil, err
 	}
 
 	view, err := s.store.Get(ctx, userID)
@@ -84,6 +124,7 @@ func (s *Service) GetFeatures(ctx context.Context, req *fspb.GetFeaturesRequest)
 // back as found=false in their slot so the caller can align results by index.
 func (s *Service) BatchGetFeatures(ctx context.Context, req *fspb.BatchGetFeaturesRequest) (*fspb.BatchGetFeaturesResponse, error) {
 	start := time.Now()
+	s.tracker.ObserveIncoming()
 	userIDs := req.GetUserIds()
 	if len(userIDs) == 0 {
 		return nil, status.Error(codes.InvalidArgument, "user_ids must not be empty")
@@ -95,6 +136,9 @@ func (s *Service) BatchGetFeatures(ctx context.Context, req *fspb.BatchGetFeatur
 		if strings.TrimSpace(id) == "" {
 			return nil, status.Errorf(codes.InvalidArgument, "user_ids[%d] is empty", i)
 		}
+	}
+	if err := s.admit(ctx); err != nil {
+		return nil, err
 	}
 
 	views, err := s.store.BatchGet(ctx, userIDs)

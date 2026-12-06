@@ -1,6 +1,7 @@
 package telemetry
 
 import (
+	"strings"
 	"testing"
 	"time"
 )
@@ -71,5 +72,23 @@ func TestTrackerCountsHitsAndMisses(t *testing.T) {
 	}
 	if report.Single.Latency.Samples != 2 {
 		t.Fatalf("latency samples = %d", report.Single.Latency.Samples)
+	}
+}
+
+func TestPrometheusCounters(t *testing.T) {
+	tracker := NewTracker(10, time.Now())
+	tracker.ObserveIncoming()
+	tracker.ObserveIncoming()
+	tracker.ObserveRejected(false)
+	var out strings.Builder
+	tracker.WritePrometheus(&out)
+	for _, line := range []string{
+		"feature_serving_requests_total 2\n",
+		"feature_serving_rejections_total{reason=\"limiter_unavailable\"} 1\n",
+		"feature_serving_rejections_total{reason=\"rate_limited\"} 0\n",
+	} {
+		if !strings.Contains(out.String(), line) {
+			t.Fatalf("missing %q in:\n%s", line, out.String())
+		}
 	}
 }

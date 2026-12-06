@@ -1,6 +1,6 @@
 // Command feature-serving is the Go + gRPC half of the demo: it answers feature lookups from
-// Redis or DynamoDB (FEATURE_STORE) in one round trip per request (or per batch) and reports
-// its own latency tail.
+// Redis or DynamoDB (FEATURE_STORE) in one round trip per request (or per batch), optionally
+// behind a fail-closed Redis rate limiter, and reports its own latency tail.
 package main
 
 import (
@@ -24,6 +24,7 @@ import (
 	"google.golang.org/grpc/reflection"
 
 	"feature-serving/gen/fspb"
+	"feature-serving/internal/ratelimit"
 	"feature-serving/internal/server"
 	"feature-serving/internal/store"
 	"feature-serving/internal/telemetry"
@@ -73,9 +74,21 @@ func main() {
 	}
 	defer featureStore.Close()
 
+	// RATE_LIMIT_PER_SECOND > 0 turns on the per-caller limiter; 0 keeps the original behaviour.
+	var limiter *ratelimit.Limiter
+	if perSecond := envInt("RATE_LIMIT_PER_SECOND", 0); perSecond > 0 {
+		limiter = ratelimit.New(ratelimit.Options{
+			Addr:      env("RATE_LIMIT_REDIS_ADDR", env("REDIS_ADDR", "localhost:6379")),
+			PerSecond: int64(perSecond),
+			Timeout:   time.Duration(envInt("RATE_LIMIT_TIMEOUT_MS", 10)) * time.Millisecond,
+			PoolSize:  envInt("RATE_LIMIT_POOL_SIZE", 128),
+		})
+		defer limiter.Close()
+	}
+
 	startedAt := time.Now()
 	tracker := telemetry.NewTracker(envInt("LATENCY_WINDOW", 20000), startedAt)
-	service := server.New(featureStore, tracker, server.DefaultBudget(), envInt("MAX_BATCH_USERS", server.DefaultMaxBatchUsers))
+	service := server.New(featureStore, tracker, server.DefaultBudget(), envInt("MAX_BATCH_USERS", server.DefaultMaxBatchUsers), limiter)
 
 	grpcServer := grpc.NewServer(
 		grpc.MaxRecvMsgSize(4<<20),
@@ -96,7 +109,7 @@ func main() {
 
 	metricsServer := &http.Server{
 		Addr:              metricsAddr,
-		Handler:           metricsHandler(service, featureStore, logger),
+		Handler:           metricsHandler(service, featureStore, tracker, logger),
 		ReadHeaderTimeout: 2 * time.Second,
 	}
 	go func() {
@@ -125,8 +138,12 @@ func main() {
 }
 
 // metricsHandler serves the same numbers as GetQualityMetrics, for humans and for a scrape.
-func metricsHandler(service *server.Service, s store.Store, logger *log.Logger) http.Handler {
+func metricsHandler(service *server.Service, s store.Store, tracker *telemetry.Tracker, logger *log.Logger) http.Handler {
 	mux := http.NewServeMux()
+	mux.HandleFunc("/metrics/prometheus", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; version=0.0.4")
+		tracker.WritePrometheus(w)
+	})
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
 		ctx, cancel := context.WithTimeout(r.Context(), time.Second)
 		defer cancel()
@@ -151,6 +168,8 @@ func metricsHandler(service *server.Service, s store.Store, logger *log.Logger) 
 			"startedAt":     report.StartedAt,
 			"uptimeSeconds": report.UptimeSeconds,
 			"errors":        report.Errors,
+			"incoming":      report.Incoming,
+			"rejected":      report.Rejected,
 			"serving": map[string]any{
 				"single": report.Single,
 				"batch":  report.Batch,
