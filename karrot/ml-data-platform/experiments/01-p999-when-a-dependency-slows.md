@@ -1,0 +1,142 @@
+# 01 — 각 컴포넌트의 지연이 클 때 어떻게 처리하기에 p99.9 를 30ms 이내로 유지할 수 있지?
+
+## Posting facts used
+
+Quoted from [`jd.md`](../jd.md):
+
+> 2,100만 MAU 사용자를 위한 추천을 위해 초당 100K+ 대용량 트래픽을 p99.9 기준 30ms 이하로 처리하고 있어요. 이는 당근의 수백 개 백엔드 서비스 중에서도 손에 꼽힐 만큼 높은 처리량이에요
+
+> 가능한 한 최신 정보를 추천에 반영하기 위해 여러 서비스의 데이터를 스트림으로 준 실시간 수집하고 처리하고 있어요. Kafka, GCP Pub/Sub에서 100+개의 이벤트 스트림을 처리해 1,000개가 넘는 피쳐를 피쳐 스토어를 통해 제공하고 있어요
+
+> 대규모 트래픽 환경에서도 안정적으로 동작할 수 있도록 성능과 비용을 지속적으로 최적화해요
+
+> Go, gRPC, Redis, AWS DynamoDB, Kafka, GCP Pub/Sub, GCP BigQuery
+
+The posting does not state:
+
+- what computation is done per event, or whether it calls external APIs;
+- why both Kafka and GCP Pub/Sub are used;
+- which path the p99.9 30ms figure covers;
+- the role of DynamoDB or Redis, or how the two relate.
+
+## My assumptions
+
+1. 외부랑은 연관이 없어야겠지. 변동하는 외부에 의존적이면 p99.9 가 30ms 로 나오는게 사실상 불가능하니. 내부 자체 안정적인 플랫폼이어야 할 것 같아.
+2. 이벤트 각각은 어떤 식으로 처리하는지 알아야 해. 처리하는 것 자체가 가벼우면 사실상 병목은 코어 로직이 아니라 네트워크가 될 수 있으니까. 처리 연산이 적절하되, p99.9 기준 30ms 를 넘을 정도로 무겁지는 않아야 해. 이는 1에서 언급한 네트워크가 안정적이어야 한다는 것도 포함해. 그래서 질문은, 어떤 연산을 한다는거지? 연산은 단순한 cpu bounded 인가, 외부 api 호출도 있는 연산인가? 그리고 kafka 와 pub/sub 은 비동기 메세지 처리를 지원하는 같은 목표를 가진 서비스인데 두 개를 동시에 써야하나?
+3. 외부 api 연산이 있는데 30ms 는 불가능할 것 같아서 cpu bounded job 으로 생각할게.
+
+## My design (before feedback)
+
+그러면 go servies 들이 redis, dynamodb 이용해서 사용자 메세지를 처리하는 동시에 kafka 로 비동기 연산이 가능한 것들은 모두 흘려보내고 이를 kafka 가 받고 분석용 db 인 bigQueyr 에 적재하는 그림
+
+## Prediction
+
+각 컴포넌트의 healthcheck 가 0으로 꺼진다. 왜냐하면 어플리케이션 에러 등 발생할 수 있는 오류 때문에. 혹은 각 컴포넌트의 p99 가 30ms 를 넘는다. 네트워크 지연 등 때문에.
+
+## Counterexample → revision
+
+### 1. Redis restarts and comes back empty
+
+**Counterexample.** Read Redis as a cache in front of DynamoDB (the agent's reading; the design
+did not say). Redis restarts (deploy, OOM, node replacement) and its healthcheck goes 1 → 0 → 1.
+This stack runs Redis with `--save ""` and `--appendonly no`, so it returns empty. Assuming a 98%
+hit rate (an assumption, not a measurement), DynamoDB reads jump from ~2K to 100K per second, 50×.
+If DynamoDB capacity is sized for normal miss traffic, the excess is throttled (on-demand mode
+absorbs only up to double the previous peak at once) and SDK retries with backoff push those
+requests to tens or hundreds of milliseconds (estimate). Every healthcheck reads 1 meanwhile. The
+30ms p99.9 breaks after the healthcheck returns to 1, and the cause is a load shift, not network
+delay. With DynamoDB sized for normal load, the design as written cannot hold "p99.9 기준 30ms
+이하" until the cache refills.
+
+**Revision.** redis 는 dynamo 앞의 캐시가 아니라 rate limit, 글로벌 락 등의 부가 기능을 수행하는 컴포넌트라서 레디스의 down 여부는 dynamodb 에 50배 부하 쏠림과 같은 영향은 주지 않아
+
+### 2. A 90ms Redis stall on the rate-limit check
+
+**Counterexample.** Read the rate limiter as checking Redis on every request (the agent's
+reading). Redis stops answering for T ms (one slow command on its single thread, a persistence
+fork, a failover), and every request arriving meanwhile waits on the rate-limit check: at 100K rps,
+100 requests per millisecond. Over a one-minute window (an assumption; the posting states no
+window) there are 6,000,000 requests and p99.9 is the 6,000th slowest. Requests arriving in the
+first (T − 30) ms of the stall wait more than 30ms, so T ≥ 90ms breaks that minute's p99.9, before
+counting the backlog the stall leaves behind. Neither predicted signal fires: a 5s healthcheck
+interval misses a 90ms stall, and only 0.15% of Redis calls are delayed, so Redis's own p99 stays
+under 1ms. If Redis drops packets instead of refusing connections, every request waits for the
+client timeout (500ms in this repo's serving config, 3s go-redis default read timeout). While the
+rate-limit check waits on Redis per request, the design as written cannot hold "p99.9 기준 30ms 이하"
+through a single 90ms stall per minute.
+
+**Revision.** 레디스 클라이언트가 기다리는 타임아웃 시간을 10ms 정도로 작게 설정해둬야 하나?
+
+rate limit 이 fail-open 되면 결국 rate limit 에 맞춰놨던 뒷 단 인프라/로직들이 부하를 그대로 받게 되므로 장애가 전파되는 문제가 발생할 것 같아. 그러니까 거부하되, 그 로직이 재시도 불가능하고 한 번밖에 일어나지 않는 것이라면  비동기로 거부한 내역을 쌓아둬서 사후 처리 가능하게 하고(DLQ 처럼), 알람을 울려서 관리자가 확인 가능하게 해야 할 것 같아
+
+## Scope
+
+Decided (2026-12-06):
+
+- Feature store: Go serving reads features from DynamoDB Local and the seed writes there; the Kotlin
+  pipeline (Kafka → Redis) is off for this experiment.
+- DLQ: out of this experiment. A rejected request gets an error response and a rejection counter.
+- Alerting: Prometheus + Alertmanager.
+- Rate-limit key: per calling service (caller id in gRPC metadata).
+
+Pass/fail criteria:
+
+| # | Criterion | Threshold |
+| --- | --- | --- |
+| P1 | `GetFeatures` end-to-end p99.9 per one-minute window, rejected responses included | ≤ 30ms |
+| P2 | Rejection rate while Redis is healthy | ≤ 0.01% |
+| P3 | Requests rejected per 90ms Redis stall | recorded only |
+| P4 | Time from Redis stopping to answer until the alert fires | ≤ 15s |
+| P5 | Time from Redis recovering until the rejection rate is back to 0 | ≤ 5s |
+
+Config values. Chosen by the agent, on the instruction to use production settings rather than
+demo ones:
+
+| Setting | Value | Why |
+| --- | --- | --- |
+| Rate-limit Redis timeout | 10ms, as a context deadline over the whole check | the revision's value; a deadline caps pool wait, dial, write and read together |
+| go-redis `MaxRetries` | -1 (off) | default retries stretched a 10ms read timeout to ~180ms against an unresponsive server (measured in `ratelimit_test.go`'s setup) |
+| `DialTimeout`, `PoolTimeout` | 10ms | no phase of the check may outlast the budget |
+| Rate-limit Redis pool | 128 | in-flight checks during a 10ms stall at 10K rps ≈ 100 |
+| Rate limit | 2× normal per-caller load, 4 callers | headroom without letting a doubled load through |
+| Rate-limit window | 1s fixed (`INCR` + `EXPIRE` in one pipeline) | the common production shape |
+| Fault 1 | `DEBUG SLEEP 0.09` at +30s of every window except window 6 | counterexample 2's stall, once per one-minute window |
+| Fault 2 | `docker pause redis` for 30s in window 6 (+15s to +45s) | a failover-length outage where Redis accepts TCP but never answers |
+| Duration | 30s warm-up (excluded) + 10 one-minute windows | per-minute p99.9 for P1 |
+| DynamoDB Local | `-inMemory`, `-sharedDb`; SDK default retries; 128 idle connections | no laptop disk in the read path; DynamoDB failure handling is not part of this experiment |
+| Prometheus | 5s scrape and evaluation | P4 allows 15s in total |
+| Alert | rejections / requests over 15s > 1%, `for: 0s` | a Redis outage crosses it within a scrape; a single short stall is meant not to |
+| Load | 10,000 `GetFeatures`/s + 20 `BatchGetFeatures`/s (20 users) | chosen by the user after the baseline below: a production per-pod share of 100K rps, accepting that the baseline already misses P2 here |
+
+## Known measurement limits
+
+- k6, the Go service, DynamoDB Local (Java) and Redis share one Docker Desktop VM (12 vCPUs,
+  Apple M4 Pro). At 10K rps they used ~2.1, ~2.8, ~1.9 and ~0.2 cores. Production would not
+  co-locate the load generator or the database with the serving pod.
+- DynamoDB Local is a Java app over SQLite: no network hop to a regional endpoint, no throttling,
+  its own tail. Its latency stands in for DynamoDB's, it does not represent it.
+- `DEBUG SLEEP` stalls the Redis process; it is not network delay. `docker pause` freezes it while
+  the kernel keeps accepting TCP, so it models "connected but silent", not refused connections or
+  packet loss. One Redis, no replica, no failover.
+- Faults are issued from the host through `docker compose exec`/`pause`, which adds ~100ms of
+  uncertainty to when they start; P2/P3 windows are padded for it.
+- P4 can be no faster than one scrape plus one evaluation (≤ 10s).
+- Baseline without faults (harness smoke runs, one minute each, before the experiment):
+
+  | Load | `GetFeatures` p99.9 | Rejections while healthy |
+  | --- | --- | --- |
+  | 10,000 rps (two runs) | 47.6ms, 23.8ms | 0.052%, 0.067% |
+  | 5,000 rps | 17.5ms | 0.011% |
+  | 2,000 rps | 6.2ms | 0.006% |
+
+  Every rejection was `limiter_unavailable`: the Redis check ran past 10ms with no fault injected.
+
+## Known measurement limits
+
+<!-- commit here, before the first run -->
+
+## Result
+
+## First unexpected observation
+
+## Retro

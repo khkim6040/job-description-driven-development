@@ -1,0 +1,524 @@
+ Container karrot-ml-data-platform-dynamodb-local-1 Running 
+ Container karrot-ml-data-platform-redis-1 Running 
+ Container karrot-ml-data-platform-feature-serving-1 Running 
+ Container karrot-ml-data-platform-redis-1 Waiting 
+ Container karrot-ml-data-platform-redis-1 Healthy 
+ Container karrot-ml-data-platform-feature-serving-1 Waiting 
+ Container karrot-ml-data-platform-feature-serving-1 Healthy 
+ Container karrot-ml-data-platform-k6-run-99c4fee9a275 Creating 
+ Container karrot-ml-data-platform-k6-run-99c4fee9a275 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: loadtest/k6-script.js
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 600 max VUs, 2m0s max duration (incl. graceful stop):
+              * features_batch: 20.00 iterations/s for 1m30s (maxVUs: 10-100, exec: batchRead, gracefulStop: 30s)
+              * features_single: 10000.00 iterations/s for 1m30s (maxVUs: 200-500, exec: singleRead, gracefulStop: 30s)
+
+time="2026-12-06T06:23:28Z" level=info msg="T0 1796538208563" source=console
+
+running (0m00.9s), 006/215 VUs, 9311 complete and 0 interrupted iterations
+features_batch    [   1% ] 000/010 VUs  0m00.9s/1m30s  20.00 iters/s
+features_single   [   1% ] 007/205 VUs  0m00.9s/1m30s  10000.00 iters/s
+
+running (0m01.9s), 007/215 VUs, 19332 complete and 0 interrupted iterations
+features_batch    [   2% ] 000/010 VUs  0m01.9s/1m30s  20.00 iters/s
+features_single   [   2% ] 007/205 VUs  0m01.9s/1m30s  10000.00 iters/s
+
+running (0m02.9s), 005/215 VUs, 29351 complete and 0 interrupted iterations
+features_batch    [   3% ] 000/010 VUs  0m02.9s/1m30s  20.00 iters/s
+features_single   [   3% ] 005/205 VUs  0m02.9s/1m30s  10000.00 iters/s
+
+running (0m03.9s), 012/215 VUs, 39360 complete and 0 interrupted iterations
+features_batch    [   4% ] 000/010 VUs  0m03.9s/1m30s  20.00 iters/s
+features_single   [   4% ] 012/205 VUs  0m03.9s/1m30s  10000.00 iters/s
+
+running (0m04.9s), 015/215 VUs, 49375 complete and 0 interrupted iterations
+features_batch    [   5% ] 000/010 VUs  0m04.9s/1m30s  20.00 iters/s
+features_single   [   5% ] 016/205 VUs  0m04.9s/1m30s  10000.00 iters/s
+
+running (0m05.9s), 022/215 VUs, 59390 complete and 0 interrupted iterations
+features_batch    [   7% ] 000/010 VUs  0m05.9s/1m30s  20.00 iters/s
+features_single   [   7% ] 022/205 VUs  0m05.9s/1m30s  10000.00 iters/s
+
+running (0m06.9s), 006/215 VUs, 69427 complete and 0 interrupted iterations
+features_batch    [   8% ] 000/010 VUs  0m06.9s/1m30s  20.00 iters/s
+features_single   [   8% ] 006/205 VUs  0m06.9s/1m30s  10000.00 iters/s
+
+running (0m07.9s), 007/215 VUs, 79444 complete and 0 interrupted iterations
+features_batch    [   9% ] 000/010 VUs  0m07.9s/1m30s  20.00 iters/s
+features_single   [   9% ] 008/205 VUs  0m07.9s/1m30s  10000.00 iters/s
+
+running (0m08.9s), 032/215 VUs, 89435 complete and 0 interrupted iterations
+features_batch    [  10% ] 000/010 VUs  0m08.9s/1m30s  20.00 iters/s
+features_single   [  10% ] 031/205 VUs  0m08.9s/1m30s  10000.00 iters/s
+
+running (0m09.9s), 007/215 VUs, 99485 complete and 0 interrupted iterations
+features_batch    [  11% ] 000/010 VUs  0m09.9s/1m30s  20.00 iters/s
+features_single   [  11% ] 007/205 VUs  0m09.9s/1m30s  10000.00 iters/s
+
+running (0m10.9s), 013/215 VUs, 109500 complete and 0 interrupted iterations
+features_batch    [  12% ] 000/010 VUs  0m10.9s/1m30s  20.00 iters/s
+features_single   [  12% ] 013/205 VUs  0m10.9s/1m30s  10000.00 iters/s
+
+running (0m11.9s), 010/216 VUs, 119461 complete and 0 interrupted iterations
+features_batch    [  13% ] 000/010 VUs  0m11.9s/1m30s  20.00 iters/s
+features_single   [  13% ] 010/206 VUs  0m11.9s/1m30s  10000.00 iters/s
+
+running (0m12.9s), 017/216 VUs, 129465 complete and 0 interrupted iterations
+features_batch    [  14% ] 000/010 VUs  0m12.9s/1m30s  20.00 iters/s
+features_single   [  14% ] 017/206 VUs  0m12.9s/1m30s  10000.00 iters/s
+
+running (0m13.9s), 022/216 VUs, 139498 complete and 0 interrupted iterations
+features_batch    [  15% ] 000/010 VUs  0m13.9s/1m30s  20.00 iters/s
+features_single   [  15% ] 022/206 VUs  0m13.9s/1m30s  10000.00 iters/s
+
+running (0m14.9s), 008/216 VUs, 149515 complete and 0 interrupted iterations
+features_batch    [  17% ] 000/010 VUs  0m14.9s/1m30s  20.00 iters/s
+features_single   [  17% ] 007/206 VUs  0m14.9s/1m30s  10000.00 iters/s
+
+running (0m15.9s), 011/216 VUs, 159532 complete and 0 interrupted iterations
+features_batch    [  18% ] 000/010 VUs  0m15.9s/1m30s  20.00 iters/s
+features_single   [  18% ] 011/206 VUs  0m15.9s/1m30s  10000.00 iters/s
+
+running (0m16.9s), 010/217 VUs, 169519 complete and 0 interrupted iterations
+features_batch    [  19% ] 000/010 VUs  0m16.9s/1m30s  20.00 iters/s
+features_single   [  19% ] 010/207 VUs  0m16.9s/1m30s  10000.00 iters/s
+
+running (0m17.9s), 008/217 VUs, 179542 complete and 0 interrupted iterations
+features_batch    [  20% ] 000/010 VUs  0m17.9s/1m30s  20.00 iters/s
+features_single   [  20% ] 008/207 VUs  0m17.9s/1m30s  10000.00 iters/s
+
+running (0m18.9s), 008/217 VUs, 189561 complete and 0 interrupted iterations
+features_batch    [  21% ] 000/010 VUs  0m18.9s/1m30s  20.00 iters/s
+features_single   [  21% ] 007/207 VUs  0m18.9s/1m30s  10000.00 iters/s
+
+running (0m19.9s), 012/217 VUs, 199575 complete and 0 interrupted iterations
+features_batch    [  22% ] 000/010 VUs  0m19.9s/1m30s  20.00 iters/s
+features_single   [  22% ] 012/207 VUs  0m19.9s/1m30s  10000.00 iters/s
+
+running (0m20.9s), 031/219 VUs, 209465 complete and 0 interrupted iterations
+features_batch    [  23% ] 000/010 VUs  0m20.9s/1m30s  20.00 iters/s
+features_single   [  23% ] 030/209 VUs  0m20.9s/1m30s  10000.00 iters/s
+
+running (0m21.9s), 013/223 VUs, 219358 complete and 0 interrupted iterations
+features_batch    [  24% ] 000/010 VUs  0m21.9s/1m30s  20.00 iters/s
+features_single   [  24% ] 013/213 VUs  0m21.9s/1m30s  10000.00 iters/s
+
+running (0m22.9s), 019/223 VUs, 229369 complete and 0 interrupted iterations
+features_batch    [  25% ] 000/010 VUs  0m22.9s/1m30s  20.00 iters/s
+features_single   [  25% ] 020/213 VUs  0m22.9s/1m30s  10000.00 iters/s
+
+running (0m23.9s), 029/223 VUs, 239385 complete and 0 interrupted iterations
+features_batch    [  27% ] 000/010 VUs  0m23.9s/1m30s  20.00 iters/s
+features_single   [  27% ] 029/213 VUs  0m23.9s/1m30s  10000.00 iters/s
+
+running (0m24.9s), 012/223 VUs, 249420 complete and 0 interrupted iterations
+features_batch    [  28% ] 000/010 VUs  0m24.9s/1m30s  20.00 iters/s
+features_single   [  28% ] 011/213 VUs  0m24.9s/1m30s  10000.00 iters/s
+
+running (0m25.9s), 027/223 VUs, 259429 complete and 0 interrupted iterations
+features_batch    [  29% ] 000/010 VUs  0m25.9s/1m30s  20.00 iters/s
+features_single   [  29% ] 027/213 VUs  0m25.9s/1m30s  10000.00 iters/s
+
+running (0m26.9s), 024/223 VUs, 269446 complete and 0 interrupted iterations
+features_batch    [  30% ] 000/010 VUs  0m26.9s/1m30s  20.00 iters/s
+features_single   [  30% ] 024/213 VUs  0m26.9s/1m30s  10000.00 iters/s
+
+running (0m27.9s), 028/223 VUs, 279459 complete and 0 interrupted iterations
+features_batch    [  31% ] 000/010 VUs  0m27.9s/1m30s  20.00 iters/s
+features_single   [  31% ] 028/213 VUs  0m27.9s/1m30s  10000.00 iters/s
+
+running (0m28.9s), 005/223 VUs, 289494 complete and 0 interrupted iterations
+features_batch    [  32% ] 000/010 VUs  0m28.9s/1m30s  20.00 iters/s
+features_single   [  32% ] 006/213 VUs  0m28.9s/1m30s  10000.00 iters/s
+
+running (0m29.9s), 011/223 VUs, 299521 complete and 0 interrupted iterations
+features_batch    [  33% ] 000/010 VUs  0m29.9s/1m30s  20.00 iters/s
+features_single   [  33% ] 011/213 VUs  0m29.9s/1m30s  10000.00 iters/s
+
+running (0m30.9s), 008/223 VUs, 309545 complete and 0 interrupted iterations
+features_batch    [  34% ] 000/010 VUs  0m30.9s/1m30s  20.00 iters/s
+features_single   [  34% ] 008/213 VUs  0m30.9s/1m30s  10000.00 iters/s
+
+running (0m31.9s), 025/223 VUs, 319546 complete and 0 interrupted iterations
+features_batch    [  35% ] 000/010 VUs  0m31.9s/1m30s  20.00 iters/s
+features_single   [  35% ] 025/213 VUs  0m31.9s/1m30s  10000.00 iters/s
+
+running (0m32.9s), 008/223 VUs, 329588 complete and 0 interrupted iterations
+features_batch    [  37% ] 000/010 VUs  0m32.9s/1m30s  20.00 iters/s
+features_single   [  37% ] 010/213 VUs  0m32.9s/1m30s  10000.00 iters/s
+
+running (0m33.9s), 006/223 VUs, 339605 complete and 0 interrupted iterations
+features_batch    [  38% ] 000/010 VUs  0m33.9s/1m30s  20.00 iters/s
+features_single   [  38% ] 006/213 VUs  0m33.9s/1m30s  10000.00 iters/s
+
+running (0m34.9s), 036/223 VUs, 349585 complete and 0 interrupted iterations
+features_batch    [  39% ] 000/010 VUs  0m34.9s/1m30s  20.00 iters/s
+features_single   [  39% ] 039/213 VUs  0m34.9s/1m30s  10000.00 iters/s
+
+running (0m35.9s), 013/223 VUs, 359637 complete and 0 interrupted iterations
+features_batch    [  40% ] 000/010 VUs  0m35.9s/1m30s  20.00 iters/s
+features_single   [  40% ] 012/213 VUs  0m35.9s/1m30s  10000.00 iters/s
+
+running (0m36.9s), 001/223 VUs, 369639 complete and 0 interrupted iterations
+features_batch    [  41% ] 000/010 VUs  0m36.9s/1m30s  20.00 iters/s
+features_single   [  41% ] 002/213 VUs  0m36.9s/1m30s  10000.00 iters/s
+
+running (0m37.9s), 009/223 VUs, 379690 complete and 0 interrupted iterations
+features_batch    [  42% ] 000/010 VUs  0m37.9s/1m30s  20.00 iters/s
+features_single   [  42% ] 009/213 VUs  0m37.9s/1m30s  10000.00 iters/s
+
+running (0m38.9s), 007/223 VUs, 389703 complete and 0 interrupted iterations
+features_batch    [  43% ] 000/010 VUs  0m38.9s/1m30s  20.00 iters/s
+features_single   [  43% ] 007/213 VUs  0m38.9s/1m30s  10000.00 iters/s
+
+running (0m39.9s), 007/223 VUs, 399723 complete and 0 interrupted iterations
+features_batch    [  44% ] 000/010 VUs  0m39.9s/1m30s  20.00 iters/s
+features_single   [  44% ] 007/213 VUs  0m39.9s/1m30s  10000.00 iters/s
+
+running (0m40.9s), 012/223 VUs, 409739 complete and 0 interrupted iterations
+features_batch    [  45% ] 000/010 VUs  0m40.9s/1m30s  20.00 iters/s
+features_single   [  45% ] 012/213 VUs  0m40.9s/1m30s  10000.00 iters/s
+
+running (0m41.9s), 006/223 VUs, 419764 complete and 0 interrupted iterations
+features_batch    [  47% ] 000/010 VUs  0m41.9s/1m30s  20.00 iters/s
+features_single   [  47% ] 007/213 VUs  0m41.9s/1m30s  10000.00 iters/s
+
+running (0m42.9s), 016/224 VUs, 429771 complete and 0 interrupted iterations
+features_batch    [  48% ] 000/010 VUs  0m42.9s/1m30s  20.00 iters/s
+features_single   [  48% ] 015/214 VUs  0m42.9s/1m30s  10000.00 iters/s
+
+running (0m43.9s), 011/224 VUs, 439796 complete and 0 interrupted iterations
+features_batch    [  49% ] 000/010 VUs  0m43.9s/1m30s  20.00 iters/s
+features_single   [  49% ] 011/214 VUs  0m43.9s/1m30s  10000.00 iters/s
+
+running (0m45.0s), 009/224 VUs, 449825 complete and 0 interrupted iterations
+features_batch    [  50% ] 000/010 VUs  0m44.9s/1m30s  20.00 iters/s
+features_single   [  50% ] 011/214 VUs  0m44.9s/1m30s  10000.00 iters/s
+
+running (0m45.9s), 009/224 VUs, 459839 complete and 0 interrupted iterations
+features_batch    [  51% ] 000/010 VUs  0m45.9s/1m30s  20.00 iters/s
+features_single   [  51% ] 007/214 VUs  0m45.9s/1m30s  10000.00 iters/s
+
+running (0m46.9s), 021/224 VUs, 469857 complete and 0 interrupted iterations
+features_batch    [  52% ] 000/010 VUs  0m46.9s/1m30s  20.00 iters/s
+features_single   [  52% ] 020/214 VUs  0m46.9s/1m30s  10000.00 iters/s
+
+running (0m47.9s), 006/224 VUs, 479880 complete and 0 interrupted iterations
+features_batch    [  53% ] 000/010 VUs  0m47.9s/1m30s  20.00 iters/s
+features_single   [  53% ] 006/214 VUs  0m47.9s/1m30s  10000.00 iters/s
+
+running (0m48.9s), 009/224 VUs, 489898 complete and 0 interrupted iterations
+features_batch    [  54% ] 000/010 VUs  0m48.9s/1m30s  20.00 iters/s
+features_single   [  54% ] 009/214 VUs  0m48.9s/1m30s  10000.00 iters/s
+
+running (0m50.0s), 026/224 VUs, 499926 complete and 0 interrupted iterations
+features_batch    [  55% ] 000/010 VUs  0m49.9s/1m30s  20.00 iters/s
+features_single   [  55% ] 032/214 VUs  0m49.9s/1m30s  10000.00 iters/s
+
+running (0m50.9s), 032/225 VUs, 509901 complete and 0 interrupted iterations
+features_batch    [  57% ] 000/010 VUs  0m50.9s/1m30s  20.00 iters/s
+features_single   [  57% ] 033/215 VUs  0m50.9s/1m30s  10000.00 iters/s
+
+running (0m51.9s), 007/225 VUs, 519949 complete and 0 interrupted iterations
+features_batch    [  58% ] 000/010 VUs  0m51.9s/1m30s  20.00 iters/s
+features_single   [  58% ] 007/215 VUs  0m51.9s/1m30s  10000.00 iters/s
+
+running (0m52.9s), 007/225 VUs, 529971 complete and 0 interrupted iterations
+features_batch    [  59% ] 000/010 VUs  0m52.9s/1m30s  20.00 iters/s
+features_single   [  59% ] 007/215 VUs  0m52.9s/1m30s  10000.00 iters/s
+
+running (0m53.9s), 011/225 VUs, 539985 complete and 0 interrupted iterations
+features_batch    [  60% ] 000/010 VUs  0m53.9s/1m30s  20.00 iters/s
+features_single   [  60% ] 011/215 VUs  0m53.9s/1m30s  10000.00 iters/s
+
+running (0m54.9s), 011/225 VUs, 550006 complete and 0 interrupted iterations
+features_batch    [  61% ] 000/010 VUs  0m54.9s/1m30s  20.00 iters/s
+features_single   [  61% ] 012/215 VUs  0m54.9s/1m30s  10000.00 iters/s
+
+running (0m55.9s), 008/225 VUs, 560029 complete and 0 interrupted iterations
+features_batch    [  62% ] 000/010 VUs  0m55.9s/1m30s  20.00 iters/s
+features_single   [  62% ] 008/215 VUs  0m55.9s/1m30s  10000.00 iters/s
+
+running (0m56.9s), 008/225 VUs, 570050 complete and 0 interrupted iterations
+features_batch    [  63% ] 000/010 VUs  0m56.9s/1m30s  20.00 iters/s
+features_single   [  63% ] 008/215 VUs  0m56.9s/1m30s  10000.00 iters/s
+
+running (0m57.9s), 010/225 VUs, 580066 complete and 0 interrupted iterations
+features_batch    [  64% ] 000/010 VUs  0m57.9s/1m30s  20.00 iters/s
+features_single   [  64% ] 010/215 VUs  0m57.9s/1m30s  10000.00 iters/s
+
+running (0m58.9s), 002/225 VUs, 590097 complete and 0 interrupted iterations
+features_batch    [  65% ] 000/010 VUs  0m58.9s/1m30s  20.00 iters/s
+features_single   [  65% ] 002/215 VUs  0m58.9s/1m30s  10000.00 iters/s
+
+running (0m59.9s), 014/225 VUs, 600101 complete and 0 interrupted iterations
+features_batch    [  67% ] 000/010 VUs  0m59.9s/1m30s  20.00 iters/s
+features_single   [  67% ] 015/215 VUs  0m59.9s/1m30s  10000.00 iters/s
+
+running (1m00.9s), 009/225 VUs, 610128 complete and 0 interrupted iterations
+features_batch    [  68% ] 000/010 VUs  1m00.9s/1m30s  20.00 iters/s
+features_single   [  68% ] 009/215 VUs  1m00.9s/1m30s  10000.00 iters/s
+
+running (1m01.9s), 010/225 VUs, 620148 complete and 0 interrupted iterations
+features_batch    [  69% ] 000/010 VUs  1m01.9s/1m30s  20.00 iters/s
+features_single   [  69% ] 010/215 VUs  1m01.9s/1m30s  10000.00 iters/s
+
+running (1m02.9s), 008/231 VUs, 629971 complete and 0 interrupted iterations
+features_batch    [  70% ] 000/010 VUs  1m02.9s/1m30s  20.00 iters/s
+features_single   [  70% ] 008/221 VUs  1m02.9s/1m30s  10000.00 iters/s
+
+running (1m03.9s), 030/231 VUs, 639974 complete and 0 interrupted iterations
+features_batch    [  71% ] 000/010 VUs  1m03.9s/1m30s  20.00 iters/s
+features_single   [  71% ] 030/221 VUs  1m03.9s/1m30s  10000.00 iters/s
+
+running (1m04.9s), 005/231 VUs, 650013 complete and 0 interrupted iterations
+features_batch    [  72% ] 000/010 VUs  1m04.9s/1m30s  20.00 iters/s
+features_single   [  72% ] 006/221 VUs  1m04.9s/1m30s  10000.00 iters/s
+
+running (1m05.9s), 010/231 VUs, 660018 complete and 0 interrupted iterations
+features_batch    [  73% ] 000/010 VUs  1m05.9s/1m30s  20.00 iters/s
+features_single   [  73% ] 010/221 VUs  1m05.9s/1m30s  10000.00 iters/s
+
+running (1m06.9s), 008/231 VUs, 670051 complete and 0 interrupted iterations
+features_batch    [  74% ] 000/010 VUs  1m06.9s/1m30s  20.00 iters/s
+features_single   [  74% ] 008/221 VUs  1m06.9s/1m30s  10000.00 iters/s
+
+running (1m07.9s), 000/231 VUs, 680050 complete and 0 interrupted iterations
+features_batch    [  75% ] 000/010 VUs  1m07.9s/1m30s  20.00 iters/s
+features_single   [  75% ] 000/221 VUs  1m07.9s/1m30s  10000.00 iters/s
+
+running (1m08.9s), 008/231 VUs, 690090 complete and 0 interrupted iterations
+features_batch    [  77% ] 000/010 VUs  1m08.9s/1m30s  20.00 iters/s
+features_single   [  77% ] 008/221 VUs  1m08.9s/1m30s  10000.00 iters/s
+
+running (1m09.9s), 005/231 VUs, 700112 complete and 0 interrupted iterations
+features_batch    [  78% ] 000/010 VUs  1m09.9s/1m30s  20.00 iters/s
+features_single   [  78% ] 005/221 VUs  1m09.9s/1m30s  10000.00 iters/s
+
+running (1m10.9s), 000/231 VUs, 710137 complete and 0 interrupted iterations
+features_batch    [  79% ] 000/010 VUs  1m10.9s/1m30s  20.00 iters/s
+features_single   [  79% ] 001/221 VUs  1m10.9s/1m30s  10000.00 iters/s
+
+running (1m11.9s), 013/237 VUs, 719883 complete and 0 interrupted iterations
+features_batch    [  80% ] 000/010 VUs  1m11.9s/1m30s  20.00 iters/s
+features_single   [  80% ] 013/227 VUs  1m11.9s/1m30s  10000.00 iters/s
+
+running (1m12.9s), 010/239 VUs, 729879 complete and 0 interrupted iterations
+features_batch    [  81% ] 000/010 VUs  1m12.9s/1m30s  20.00 iters/s
+features_single   [  81% ] 010/229 VUs  1m12.9s/1m30s  10000.00 iters/s
+
+running (1m13.9s), 010/239 VUs, 739896 complete and 0 interrupted iterations
+features_batch    [  82% ] 000/010 VUs  1m13.9s/1m30s  20.00 iters/s
+features_single   [  82% ] 009/229 VUs  1m13.9s/1m30s  10000.00 iters/s
+
+running (1m14.9s), 026/239 VUs, 749900 complete and 0 interrupted iterations
+features_batch    [  83% ] 000/010 VUs  1m14.9s/1m30s  20.00 iters/s
+features_single   [  83% ] 026/229 VUs  1m14.9s/1m30s  10000.00 iters/s
+
+running (1m15.9s), 010/239 VUs, 759936 complete and 0 interrupted iterations
+features_batch    [  84% ] 000/010 VUs  1m15.9s/1m30s  20.00 iters/s
+features_single   [  84% ] 010/229 VUs  1m15.9s/1m30s  10000.00 iters/s
+
+running (1m16.9s), 017/239 VUs, 769955 complete and 0 interrupted iterations
+features_batch    [  85% ] 000/010 VUs  1m16.9s/1m30s  20.00 iters/s
+features_single   [  85% ] 016/229 VUs  1m16.9s/1m30s  10000.00 iters/s
+
+running (1m17.9s), 031/239 VUs, 779970 complete and 0 interrupted iterations
+features_batch    [  87% ] 000/010 VUs  1m17.9s/1m30s  20.00 iters/s
+features_single   [  87% ] 031/229 VUs  1m17.9s/1m30s  10000.00 iters/s
+
+running (1m18.9s), 012/239 VUs, 789994 complete and 0 interrupted iterations
+features_batch    [  88% ] 000/010 VUs  1m18.9s/1m30s  20.00 iters/s
+features_single   [  88% ] 011/229 VUs  1m18.9s/1m30s  10000.00 iters/s
+
+running (1m19.9s), 049/239 VUs, 799978 complete and 0 interrupted iterations
+features_batch    [  89% ] 000/010 VUs  1m19.9s/1m30s  20.00 iters/s
+features_single   [  89% ] 050/229 VUs  1m19.9s/1m30s  10000.00 iters/s
+
+running (1m20.9s), 005/239 VUs, 810045 complete and 0 interrupted iterations
+features_batch    [  90% ] 000/010 VUs  1m20.9s/1m30s  20.00 iters/s
+features_single   [  90% ] 005/229 VUs  1m20.9s/1m30s  10000.00 iters/s
+
+running (1m21.9s), 006/239 VUs, 820060 complete and 0 interrupted iterations
+features_batch    [  91% ] 000/010 VUs  1m21.9s/1m30s  20.00 iters/s
+features_single   [  91% ] 006/229 VUs  1m21.9s/1m30s  10000.00 iters/s
+
+running (1m22.9s), 006/239 VUs, 830080 complete and 0 interrupted iterations
+features_batch    [  92% ] 000/010 VUs  1m22.9s/1m30s  20.00 iters/s
+features_single   [  92% ] 006/229 VUs  1m22.9s/1m30s  10000.00 iters/s
+
+running (1m23.9s), 008/239 VUs, 840099 complete and 0 interrupted iterations
+features_batch    [  93% ] 000/010 VUs  1m23.9s/1m30s  20.00 iters/s
+features_single   [  93% ] 005/229 VUs  1m23.9s/1m30s  10000.00 iters/s
+
+running (1m24.9s), 010/239 VUs, 850115 complete and 0 interrupted iterations
+features_batch    [  94% ] 000/010 VUs  1m24.9s/1m30s  20.00 iters/s
+features_single   [  94% ] 012/229 VUs  1m24.9s/1m30s  10000.00 iters/s
+
+running (1m25.9s), 009/239 VUs, 860137 complete and 0 interrupted iterations
+features_batch    [  95% ] 000/010 VUs  1m25.9s/1m30s  20.00 iters/s
+features_single   [  95% ] 009/229 VUs  1m25.9s/1m30s  10000.00 iters/s
+
+running (1m26.9s), 021/239 VUs, 870146 complete and 0 interrupted iterations
+features_batch    [  97% ] 000/010 VUs  1m26.9s/1m30s  20.00 iters/s
+features_single   [  97% ] 020/229 VUs  1m26.9s/1m30s  10000.00 iters/s
+
+running (1m28.0s), 006/239 VUs, 880185 complete and 0 interrupted iterations
+features_batch    [  98% ] 000/010 VUs  1m27.9s/1m30s  20.00 iters/s
+features_single   [  98% ] 008/229 VUs  1m27.9s/1m30s  10000.00 iters/s
+
+running (1m28.9s), 009/239 VUs, 890196 complete and 0 interrupted iterations
+features_batch    [  99% ] 000/010 VUs  1m28.9s/1m30s  20.00 iters/s
+features_single   [  99% ] 009/229 VUs  1m28.9s/1m30s  10000.00 iters/s
+
+running (1m29.9s), 013/239 VUs, 900214 complete and 0 interrupted iterations
+features_batch    [ 100% ] 000/010 VUs  1m29.9s/1m30s  20.00 iters/s
+features_single   [ 100% ] 013/229 VUs  1m29.9s/1m30s  10000.00 iters/s
+{
+  "latency": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "max": 68.669125,
+      "avg": 1.2431950334600956,
+      "min": 0.150083,
+      "med": 0.754333,
+      "p(90)": 2.228583,
+      "p(95)": 3.585620499999995,
+      "p(99)": 8.29927158,
+      "p(99.9)": 25.307386984000207
+    }
+  },
+  "latencyByEndpoint": {
+    "grpc_req_duration{endpoint:features_single,window:0}": {
+      "p(99)": 7.914979999999996,
+      "p(99.9)": 23.796327588000267,
+      "max": 68.669125,
+      "avg": 1.2144249157346299,
+      "min": 0.258875,
+      "med": 0.749292,
+      "p(90)": 2.1455,
+      "p(95)": 3.49975
+    },
+    "grpc_req_duration": {
+      "p(99)": 8.29927158,
+      "p(99.9)": 25.307386984000207,
+      "max": 68.669125,
+      "avg": 1.2431950334600956,
+      "min": 0.150083,
+      "med": 0.754333,
+      "p(90)": 2.228583,
+      "p(95)": 3.585620499999995
+    },
+    "grpc_req_duration{endpoint:features_single}": {
+      "p(90)": 2.202445700000001,
+      "p(95)": 3.5695146999999983,
+      "p(99)": 8.268234229999997,
+      "p(99.9)": 25.273056607000054,
+      "max": 68.669125,
+      "avg": 1.2385826696411795,
+      "min": 0.150083,
+      "med": 0.753542
+    },
+    "grpc_req_duration{endpoint:features_batch}": {
+      "max": 55.963667,
+      "avg": 3.5454688545252604,
+      "min": 1.397167,
+      "med": 2.675625,
+      "p(90)": 5.49725,
+      "p(95)": 7.696542,
+      "p(99)": 15.062625,
+      "p(99.9)": 38.069633000000465
+    },
+    "grpc_req_duration{endpoint:features_batch,window:0}": {
+      "avg": 3.5372205816666655,
+      "min": 1.57725,
+      "med": 2.685896,
+      "p(90)": 5.6137744000000005,
+      "p(95)": 7.864781549999997,
+      "p(99)": 14.842341669999998,
+      "p(99.9)": 34.81762560800061,
+      "max": 55.963667
+    }
+  },
+  "rejectionsByTag": {
+    "grpc_rejections": 1020,
+    "grpc_rejections{endpoint:features_batch,window:0}": 2,
+    "grpc_rejections{endpoint:features_single,window:0}": 401
+  },
+  "checks": {
+    "type": "rate",
+    "contains": "default",
+    "values": {
+      "rate": 1,
+      "passes": 1799510,
+      "fails": 0
+    },
+    "thresholds": {
+      "rate>0.99": {
+        "ok": true
+      }
+    }
+  },
+  "thresholdsByMetric": {
+    "grpc_req_duration{endpoint:features_single}": {
+      "p(99.9)<30": {
+        "ok": true
+      }
+    },
+    "grpc_rejections{endpoint:features_batch,window:0}": {
+      "count>=0": {
+        "ok": true
+      }
+    },
+    "checks": {
+      "rate>0.99": {
+        "ok": true
+      }
+    },
+    "grpc_rejections{endpoint:features_single,window:0}": {
+      "count>=0": {
+        "ok": true
+      }
+    },
+    "grpc_req_duration{endpoint:features_batch}": {
+      "p(99.9)<30": {
+        "ok": false
+      }
+    },
+    "grpc_req_duration{endpoint:features_batch,window:0}": {
+      "p(99.9)<30": {
+        "ok": false
+      }
+    },
+    "grpc_req_duration{endpoint:features_single,window:0}": {
+      "p(99.9)<30": {
+        "ok": true
+      }
+    }
+  },
+  "failedThresholds": [
+    {
+      "metric": "grpc_req_duration{endpoint:features_batch}",
+      "threshold": "p(99.9)<30"
+    },
+    {
+      "metric": "grpc_req_duration{endpoint:features_batch,window:0}",
+      "threshold": "p(99.9)<30"
+    }
+  ]
+}
+running (1m30.0s), 000/239 VUs, 900775 complete and 0 interrupted iterations
+features_batch  ✓ [ 100% ] 000/010 VUs  1m30s  20.00 iters/s
+features_single ✓ [ 100% ] 000/229 VUs  1m30s  10000.00 iters/s
+time="2026-12-06T06:24:58Z" level=error msg="thresholds on metrics 'grpc_req_duration{endpoint:features_batch,window:0}, grpc_req_duration{endpoint:features_batch}' have been crossed"
+
