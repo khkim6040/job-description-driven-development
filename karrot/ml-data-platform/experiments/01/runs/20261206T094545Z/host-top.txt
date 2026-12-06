@@ -1,0 +1,3701 @@
+1796550353488 Processes: 607 total, 8 running, 2 stuck, 597 sleeping, 5885 threads 
+1796550353488 2026/12/06 18:45:53
+1796550353488 Load Avg: 10.65, 5.87, 5.32 
+1796550353488 CPU usage: 23.44% user, 23.90% sys, 52.64% idle 
+1796550353488 SharedLibs: 515M resident, 124M data, 87M linkedit.
+1796550353488 MemRegions: 1792590 total, 3048M resident, 138M private, 2647M shared.
+1796550353488 PhysMem: 23G used (5977M wired, 10G compressor), 245M unused.
+1796550353488 VM: 360T vsize, 6144M framework vsize, 31838307(0) swapins, 37448742(0) swapouts.
+1796550353488 Networks: packets: 280769061/406G in, 183414621/265G out.
+1796550353488 Disks: 273025426/5352G read, 114019782/2646G written.
+1796550353488 
+1796550353488 COMMAND          %CPU
+1796550353488 MIDIServer       0.0 
+1796550353488 GarageBand       0.0 
+1796550353488 usbaudiod        0.0 
+1796550353488 amsaccountsd     0.0 
+1796550353488 UserNotification 0.0 
+1796550353488 Google Chrome He 0.0 
+1796550353488 ThemeWidgetContr 0.0 
+1796550353488 node             0.0 
+1796550354648 Processes: 610 total, 4 running, 606 sleeping, 5902 threads 
+1796550354648 2026/12/06 18:45:54
+1796550354648 Load Avg: 10.65, 5.87, 5.32 
+1796550354648 CPU usage: 22.38% user, 14.21% sys, 63.39% idle 
+1796550354648 SharedLibs: 515M resident, 124M data, 87M linkedit.
+1796550354648 MemRegions: 1680 total, 130M resident, 138M private, 2662M shared.
+1796550354648 PhysMem: 23G used (5821M wired, 10G compressor), 227M unused.
+1796550354648 VM: 361T vsize, 6144M framework vsize, 31845536(7229) swapins, 37448742(0) swapouts.
+1796550354648 Networks: packets: 280769354/406G in, 183414897/265G out.
+1796550354648 Disks: 273029439/5353G read, 114020726/2646G written.
+1796550354648 
+1796550354648 COMMAND          %CPU
+1796550354648 com.apple.Virtua 75.4
+1796550354648 kernel_task      52.9
+1796550354648 WindowServer     43.8
+1796550354648 Code Helper      31.0
+1796550354648 iTerm2           10.9
+1796550354648 cloudd           10.7
+1796550354648 GarageBand       9.3 
+1796550354648 top              7.6 
+1796550355818 Processes: 612 total, 3 running, 609 sleeping, 5886 threads 
+1796550355818 2026/12/06 18:45:55
+1796550355818 Load Avg: 10.12, 5.83, 5.31 
+1796550355818 CPU usage: 28.37% user, 13.28% sys, 58.33% idle 
+1796550355818 SharedLibs: 515M resident, 124M data, 87M linkedit.
+1796550355818 MemRegions: 11955 total, 11M resident, 138M private, 2665M shared.
+1796550355818 PhysMem: 23G used (5980M wired, 10G compressor), 407M unused.
+1796550355818 VM: 364T vsize, 6144M framework vsize, 31845978(442) swapins, 37448742(0) swapouts.
+1796550355818 Networks: packets: 280769792/406G in, 183415184/265G out.
+1796550355818 Disks: 273030368/5353G read, 114020856/2646G written.
+1796550355818 
+1796550355818 COMMAND          %CPU 
+1796550355818 com.apple.Virtua 207.6
+1796550355818 WindowServer     46.1 
+1796550355818 kernel_task      36.0 
+1796550355818 Code Helper      33.5 
+1796550355818 Google Chrome    18.0 
+1796550355818 iTerm2           15.5 
+1796550355818 top              13.7 
+1796550355818 Google Chrome He 11.5 
+1796550356981 Processes: 612 total, 5 running, 607 sleeping, 5865 threads 
+1796550356981 2026/12/06 18:45:56
+1796550356981 Load Avg: 10.12, 5.83, 5.31 
+1796550356981 CPU usage: 31.19% user, 15.26% sys, 53.54% idle 
+1796550356981 SharedLibs: 515M resident, 124M data, 87M linkedit.
+1796550356981 MemRegions: 30 total, 448K resident, 138M private, 2665M shared.
+1796550356981 PhysMem: 23G used (6097M wired, 10G compressor), 373M unused.
+1796550356981 VM: 364T vsize, 6144M framework vsize, 31847450(1472) swapins, 37448742(0) swapouts.
+1796550356981 Networks: packets: 280774747/406G in, 183415701/265G out.
+1796550356981 Disks: 273031420/5353G read, 114021587/2646G written.
+1796550356981 
+1796550356981 COMMAND          %CPU 
+1796550356981 com.apple.Virtua 218.1
+1796550356981 Google Chrome He 50.2 
+1796550356981 WindowServer     43.6 
+1796550356981 kernel_task      40.9 
+1796550356981 Code Helper      33.5 
+1796550356981 Google Chrome    19.0 
+1796550356981 iTerm2           14.6 
+1796550356981 top              14.1 
+1796550358150 Processes: 612 total, 8 running, 604 sleeping, 5766 threads 
+1796550358150 2026/12/06 18:45:58
+1796550358150 Load Avg: 10.12, 5.83, 5.31 
+1796550358150 CPU usage: 34.22% user, 22.62% sys, 43.15% idle 
+1796550358150 SharedLibs: 515M resident, 124M data, 87M linkedit.
+1796550358150 MemRegions: 30 total, 448K resident, 138M private, 2665M shared.
+1796550358150 PhysMem: 23G used (6335M wired, 10G compressor), 382M unused.
+1796550358150 VM: 364T vsize, 6144M framework vsize, 31850297(2847) swapins, 37466070(17328) swapouts.
+1796550358150 Networks: packets: 280779904/406G in, 183416376/265G out.
+1796550358150 Disks: 273034402/5353G read, 114028081/2647G written.
+1796550358150 
+1796550358150 COMMAND          %CPU 
+1796550358150 com.apple.Virtua 222.9
+1796550358150 kernel_task      73.0 
+1796550358150 Discord Helper ( 55.2 
+1796550358150 WindowServer     38.0 
+1796550358150 Code Helper      32.4 
+1796550358150 cloudd           18.9 
+1796550358150 NotificationCent 15.4 
+1796550358150 iTerm2           15.0 
+1796550359310 Processes: 612 total, 7 running, 605 sleeping, 5743 threads 
+1796550359310 2026/12/06 18:45:59
+1796550359310 Load Avg: 10.12, 5.83, 5.31 
+1796550359310 CPU usage: 31.14% user, 18.4% sys, 50.80% idle 
+1796550359310 SharedLibs: 515M resident, 124M data, 87M linkedit.
+1796550359310 MemRegions: 30 total, 448K resident, 138M private, 2665M shared.
+1796550359310 PhysMem: 23G used (5938M wired, 10G compressor), 390M unused.
+1796550359310 VM: 364T vsize, 6144M framework vsize, 31850972(675) swapins, 37466070(0) swapouts.
+1796550359310 Networks: packets: 280782772/406G in, 183416948/265G out.
+1796550359310 Disks: 273034908/5353G read, 114030105/2647G written.
+1796550359310 
+1796550359310 COMMAND          %CPU 
+1796550359310 com.apple.Virtua 222.8
+1796550359310 kernel_task      57.7 
+1796550359310 WindowServer     43.3 
+1796550359310 Code Helper      33.2 
+1796550359310 Google Chrome He 25.3 
+1796550359310 Google Chrome    18.4 
+1796550359310 cloudd           15.0 
+1796550359310 fileproviderd    14.6 
+1796550360464 Processes: 610 total, 8 running, 602 sleeping, 5758 threads 
+1796550360464 2026/12/06 18:46:00
+1796550360464 Load Avg: 11.07, 6.10, 5.41 
+1796550360464 CPU usage: 35.59% user, 21.12% sys, 43.27% idle 
+1796550360464 SharedLibs: 515M resident, 124M data, 87M linkedit.
+1796550360464 MemRegions: 30 total, 448K resident, 138M private, 2665M shared.
+1796550360464 PhysMem: 23G used (6207M wired, 10G compressor), 282M unused.
+1796550360464 VM: 361T vsize, 6144M framework vsize, 31851252(280) swapins, 37466070(0) swapouts.
+1796550360464 Networks: packets: 280790646/406G in, 183417613/265G out.
+1796550360464 Disks: 273035900/5353G read, 114032561/2647G written.
+1796550360464 
+1796550360464 COMMAND          %CPU 
+1796550360464 com.apple.Virtua 226.7
+1796550360464 kernel_task      57.8 
+1796550360464 WindowServer     42.9 
+1796550360464 Google Chrome He 40.1 
+1796550360464 Code Helper      33.4 
+1796550360464 cloudd           31.3 
+1796550360464 Google Chrome    31.0 
+1796550360464 iTerm2           17.5 
+1796550361646 Processes: 611 total, 5 running, 1 stuck, 605 sleeping, 5792 threads 
+1796550361646 2026/12/06 18:46:01
+1796550361646 Load Avg: 11.07, 6.10, 5.41 
+1796550361646 CPU usage: 39.77% user, 22.81% sys, 37.41% idle 
+1796550361646 SharedLibs: 515M resident, 124M data, 87M linkedit.
+1796550361646 MemRegions: 1512 total, 124M resident, 138M private, 2667M shared.
+1796550361646 PhysMem: 23G used (6282M wired, 10G compressor), 125M unused.
+1796550361646 VM: 362T vsize, 6144M framework vsize, 31852140(888) swapins, 37466070(0) swapouts.
+1796550361646 Networks: packets: 280799849/406G in, 183418630/265G out.
+1796550361646 Disks: 273037053/5353G read, 114034799/2647G written.
+1796550361646 
+1796550361646 COMMAND          %CPU 
+1796550361646 com.apple.Virtua 242.5
+1796550361646 kernel_task      56.0 
+1796550361646 Google Chrome He 53.3 
+1796550361646 WindowServer     42.8 
+1796550361646 Code Helper      34.3 
+1796550361646 Google Chrome    33.5 
+1796550361646 cloudd           21.0 
+1796550361646 iTerm2           17.0 
+1796550362814 Processes: 610 total, 4 running, 606 sleeping, 5790 threads 
+1796550362814 2026/12/06 18:46:02
+1796550362814 Load Avg: 11.07, 6.10, 5.41 
+1796550362814 CPU usage: 28.44% user, 19.63% sys, 51.91% idle 
+1796550362814 SharedLibs: 515M resident, 124M data, 87M linkedit.
+1796550362814 MemRegions: 0 total, 0B resident, 138M private, 2667M shared.
+1796550362814 PhysMem: 23G used (6201M wired, 10G compressor), 101M unused.
+1796550362814 VM: 361T vsize, 6144M framework vsize, 31852276(136) swapins, 37466070(0) swapouts.
+1796550362814 Networks: packets: 280802722/406G in, 183419241/265G out.
+1796550362814 Disks: 273042711/5353G read, 114044115/2647G written.
+1796550362814 
+1796550362814 COMMAND          %CPU 
+1796550362814 com.apple.Virtua 198.9
+1796550362814 kernel_task      62.5 
+1796550362814 WindowServer     41.7 
+1796550362814 Code Helper      32.9 
+1796550362814 fseventsd        31.3 
+1796550362814 Google Chrome He 25.7 
+1796550362814 cloudd           16.4 
+1796550362814 Google Chrome He 14.5 
+1796550363980 Processes: 610 total, 3 running, 1 stuck, 606 sleeping, 5779 threads 
+1796550363980 2026/12/06 18:46:03
+1796550363980 Load Avg: 11.07, 6.10, 5.41 
+1796550363980 CPU usage: 26.65% user, 12.49% sys, 60.85% idle 
+1796550363980 SharedLibs: 515M resident, 124M data, 87M linkedit.
+1796550363980 MemRegions: 0 total, 0B resident, 138M private, 2667M shared.
+1796550363980 PhysMem: 23G used (5893M wired, 10G compressor), 103M unused.
+1796550363980 VM: 361T vsize, 6144M framework vsize, 31852768(492) swapins, 37466070(0) swapouts.
+1796550363980 Networks: packets: 280805918/406G in, 183419554/265G out.
+1796550363980 Disks: 273043047/5353G read, 114048002/2647G written.
+1796550363980 
+1796550363980 COMMAND          %CPU 
+1796550363980 com.apple.Virtua 195.8
+1796550363980 WindowServer     44.8 
+1796550363980 Code Helper      33.2 
+1796550363980 cloudd           31.4 
+1796550363980 kernel_task      29.9 
+1796550363980 top              13.6 
+1796550363980 iTerm2           13.2 
+1796550363980 GarageBand       10.4 
+1796550365165 Processes: 612 total, 3 running, 1 stuck, 608 sleeping, 5812 threads 
+1796550365165 2026/12/06 18:46:05
+1796550365165 Load Avg: 11.07, 6.10, 5.41 
+1796550365165 CPU usage: 27.20% user, 12.47% sys, 60.32% idle 
+1796550365165 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550365165 MemRegions: 11951 total, 11M resident, 1408K private, 2670M shared.
+1796550365165 PhysMem: 23G used (5592M wired, 10G compressor), 127M unused.
+1796550365165 VM: 364T vsize, 6144M framework vsize, 31852968(200) swapins, 37466070(0) swapouts.
+1796550365165 Networks: packets: 280811291/406G in, 183420031/265G out.
+1796550365165 Disks: 273043445/5353G read, 114052277/2647G written.
+1796550365165 
+1796550365165 COMMAND          %CPU 
+1796550365165 com.apple.Virtua 193.1
+1796550365165 WindowServer     46.3 
+1796550365165 cloudd           36.5 
+1796550365165 Code Helper      33.0 
+1796550365165 kernel_task      27.0 
+1796550365165 iTerm2           15.6 
+1796550365165 top              13.1 
+1796550365165 GarageBand       12.0 
+1796550366331 Processes: 612 total, 4 running, 608 sleeping, 5801 threads 
+1796550366331 2026/12/06 18:46:06
+1796550366331 Load Avg: 10.58, 6.08, 5.40 
+1796550366331 CPU usage: 31.60% user, 15.5% sys, 53.33% idle 
+1796550366331 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550366331 MemRegions: 30 total, 448K resident, 1408K private, 2670M shared.
+1796550366331 PhysMem: 23G used (5882M wired, 10G compressor), 110M unused.
+1796550366331 VM: 364T vsize, 6144M framework vsize, 31853359(391) swapins, 37466070(0) swapouts.
+1796550366331 Networks: packets: 280820639/406G in, 183421230/265G out.
+1796550366331 Disks: 273043830/5353G read, 114058504/2647G written.
+1796550366331 
+1796550366331 COMMAND          %CPU 
+1796550366331 com.apple.Virtua 203.6
+1796550366331 Google Chrome He 53.5 
+1796550366331 WindowServer     44.1 
+1796550366331 kernel_task      42.2 
+1796550366331 cloudd           34.4 
+1796550366331 Code Helper      33.8 
+1796550366331 top              15.7 
+1796550366331 iTerm2           14.0 
+1796550367485 Processes: 612 total, 4 running, 608 sleeping, 5732 threads 
+1796550367485 2026/12/06 18:46:07
+1796550367485 Load Avg: 10.58, 6.08, 5.40 
+1796550367485 CPU usage: 26.6% user, 12.7% sys, 61.85% idle 
+1796550367485 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550367485 MemRegions: 30 total, 448K resident, 1408K private, 2670M shared.
+1796550367485 PhysMem: 23G used (5858M wired, 10G compressor), 120M unused.
+1796550367485 VM: 364T vsize, 6144M framework vsize, 31853687(328) swapins, 37466070(0) swapouts.
+1796550367485 Networks: packets: 280828919/406G in, 183422160/265G out.
+1796550367485 Disks: 273044035/5353G read, 114062559/2647G written.
+1796550367485 
+1796550367485 COMMAND          %CPU 
+1796550367485 com.apple.Virtua 189.7
+1796550367485 WindowServer     45.0 
+1796550367485 Code Helper      33.6 
+1796550367485 kernel_task      25.7 
+1796550367485 cloudd           24.4 
+1796550367485 iTerm2           13.9 
+1796550367485 Google Chrome He 13.9 
+1796550367485 top              12.6 
+1796550368645 Processes: 612 total, 6 running, 606 sleeping, 5734 threads 
+1796550368645 2026/12/06 18:46:08
+1796550368645 Load Avg: 10.58, 6.08, 5.40 
+1796550368645 CPU usage: 27.70% user, 14.3% sys, 58.25% idle 
+1796550368645 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550368645 MemRegions: 30 total, 448K resident, 1408K private, 2670M shared.
+1796550368645 PhysMem: 23G used (5574M wired, 10G compressor), 104M unused.
+1796550368645 VM: 364T vsize, 6144M framework vsize, 31853879(192) swapins, 37466070(0) swapouts.
+1796550368645 Networks: packets: 280829628/406G in, 183422356/265G out.
+1796550368645 Disks: 273044166/5353G read, 114063873/2647G written.
+1796550368645 
+1796550368645 COMMAND          %CPU 
+1796550368645 com.apple.Virtua 193.0
+1796550368645 fseventsd        43.8 
+1796550368645 WindowServer     43.2 
+1796550368645 Code Helper      33.6 
+1796550368645 fileproviderd    17.9 
+1796550368645 kernel_task      16.0 
+1796550368645 iTerm2           13.8 
+1796550368645 top              13.6 
+1796550369806 Processes: 612 total, 3 running, 1 stuck, 608 sleeping, 5721 threads 
+1796550369806 2026/12/06 18:46:09
+1796550369806 Load Avg: 10.58, 6.08, 5.40 
+1796550369806 CPU usage: 25.27% user, 9.90% sys, 64.82% idle 
+1796550369806 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550369806 MemRegions: 30 total, 448K resident, 1408K private, 2670M shared.
+1796550369806 PhysMem: 23G used (5810M wired, 10G compressor), 95M unused.
+1796550369806 VM: 364T vsize, 6144M framework vsize, 31854059(180) swapins, 37466070(0) swapouts.
+1796550369806 Networks: packets: 280830336/406G in, 183422567/265G out.
+1796550369806 Disks: 273044287/5353G read, 114064778/2647G written.
+1796550369806 
+1796550369806 COMMAND          %CPU 
+1796550369806 com.apple.Virtua 192.3
+1796550369806 WindowServer     46.2 
+1796550369806 Code Helper      33.2 
+1796550369806 kernel_task      22.5 
+1796550369806 iTerm2           13.9 
+1796550369806 top              13.3 
+1796550369806 cloudd           11.9 
+1796550369806 GarageBand       11.1 
+1796550370969 Processes: 612 total, 5 running, 607 sleeping, 5707 threads 
+1796550370969 2026/12/06 18:46:10
+1796550370969 Load Avg: 9.82, 6.00, 5.38 
+1796550370969 CPU usage: 25.16% user, 10.51% sys, 64.32% idle 
+1796550370969 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550370969 MemRegions: 30 total, 448K resident, 1408K private, 2670M shared.
+1796550370969 PhysMem: 23G used (5710M wired, 10G compressor), 103M unused.
+1796550370969 VM: 364T vsize, 6144M framework vsize, 31854203(144) swapins, 37466070(0) swapouts.
+1796550370969 Networks: packets: 280831193/406G in, 183422796/265G out.
+1796550370969 Disks: 273044510/5353G read, 114067035/2647G written.
+1796550370969 
+1796550370969 COMMAND          %CPU 
+1796550370969 com.apple.Virtua 191.5
+1796550370969 WindowServer     43.2 
+1796550370969 Code Helper      33.5 
+1796550370969 kernel_task      18.9 
+1796550370969 top              13.8 
+1796550370969 iTerm2           13.4 
+1796550370969 cloudd           12.4 
+1796550370969 fseventsd        11.3 
+1796550372131 Processes: 611 total, 5 running, 606 sleeping, 5686 threads 
+1796550372131 2026/12/06 18:46:12
+1796550372131 Load Avg: 9.82, 6.00, 5.38 
+1796550372131 CPU usage: 24.32% user, 8.61% sys, 67.5% idle 
+1796550372131 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550372131 MemRegions: 0 total, 0B resident, 1408K private, 2670M shared.
+1796550372131 PhysMem: 23G used (5831M wired, 9982M compressor), 78M unused.
+1796550372131 VM: 363T vsize, 6144M framework vsize, 31854339(136) swapins, 37466070(0) swapouts.
+1796550372131 Networks: packets: 280831819/406G in, 183423030/265G out.
+1796550372131 Disks: 273044676/5353G read, 114068214/2647G written.
+1796550372131 
+1796550372131 COMMAND          %CPU 
+1796550372131 com.apple.Virtua 191.7
+1796550372131 WindowServer     45.2 
+1796550372131 Code Helper      33.6 
+1796550372131 iTerm2           14.4 
+1796550372131 kernel_task      14.3 
+1796550372131 top              13.5 
+1796550372131 cloudd           11.7 
+1796550372131 GarageBand       10.9 
+1796550373289 Processes: 612 total, 4 running, 608 sleeping, 5708 threads 
+1796550373289 2026/12/06 18:46:13
+1796550373289 Load Avg: 9.82, 6.00, 5.38 
+1796550373289 CPU usage: 26.53% user, 16.90% sys, 56.55% idle 
+1796550373289 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550373289 MemRegions: 30 total, 448K resident, 1408K private, 2670M shared.
+1796550373289 PhysMem: 23G used (5988M wired, 10G compressor), 101M unused.
+1796550373289 VM: 364T vsize, 6144M framework vsize, 31854464(125) swapins, 37466070(0) swapouts.
+1796550373289 Networks: packets: 280831998/406G in, 183423219/265G out.
+1796550373289 Disks: 273053187/5353G read, 114068640/2647G written.
+1796550373289 
+1796550373289 COMMAND          %CPU 
+1796550373289 com.apple.Virtua 197.4
+1796550373289 claude.exe       44.3 
+1796550373289 WindowServer     44.2 
+1796550373289 Code Helper      33.6 
+1796550373289 kernel_task      26.2 
+1796550373289 fileproviderd    19.1 
+1796550373289 top              13.1 
+1796550373289 iTerm2           13.0 
+1796550374438 Processes: 612 total, 5 running, 607 sleeping, 5716 threads 
+1796550374438 2026/12/06 18:46:14
+1796550374438 Load Avg: 9.82, 6.00, 5.38 
+1796550374438 CPU usage: 24.57% user, 32.27% sys, 43.15% idle 
+1796550374438 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550374438 MemRegions: 30 total, 448K resident, 1408K private, 2670M shared.
+1796550374438 PhysMem: 23G used (5811M wired, 10G compressor), 109M unused.
+1796550374438 VM: 364T vsize, 6144M framework vsize, 31854600(136) swapins, 37466070(0) swapouts.
+1796550374438 Networks: packets: 280832149/406G in, 183423370/265G out.
+1796550374438 Disks: 273085898/5353G read, 114069367/2647G written.
+1796550374438 
+1796550374438 COMMAND          %CPU 
+1796550374438 claude.exe       239.9
+1796550374438 com.apple.Virtua 209.5
+1796550374438 kernel_task      61.4 
+1796550374438 WindowServer     36.8 
+1796550374438 Code Helper      32.5 
+1796550374438 sandboxd         21.1 
+1796550374438 top              12.5 
+1796550374438 GarageBand       10.0 
+1796550375584 Processes: 612 total, 4 running, 2 stuck, 606 sleeping, 5712 threads 
+1796550375584 2026/12/06 18:46:15
+1796550375584 Load Avg: 9.75, 6.05, 5.40 
+1796550375584 CPU usage: 23.19% user, 17.76% sys, 59.3% idle 
+1796550375584 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550375584 MemRegions: 30 total, 448K resident, 1408K private, 2670M shared.
+1796550375584 PhysMem: 23G used (5572M wired, 10G compressor), 131M unused.
+1796550375584 VM: 364T vsize, 6144M framework vsize, 31854728(128) swapins, 37466070(0) swapouts.
+1796550375584 Networks: packets: 280832310/406G in, 183423532/265G out.
+1796550375584 Disks: 273106004/5353G read, 114069367/2647G written.
+1796550375584 
+1796550375584 COMMAND          %CPU 
+1796550375584 com.apple.Virtua 187.8
+1796550375584 claude.exe       97.7 
+1796550375584 WindowServer     42.5 
+1796550375584 kernel_task      41.1 
+1796550375584 Code Helper      32.9 
+1796550375584 top              12.5 
+1796550375584 GarageBand       10.5 
+1796550375584 iTerm2           7.0  
+1796550376776 Processes: 612 total, 8 running, 604 sleeping, 5707 threads 
+1796550376776 2026/12/06 18:46:16
+1796550376776 Load Avg: 9.75, 6.05, 5.40 
+1796550376776 CPU usage: 26.43% user, 16.29% sys, 57.27% idle 
+1796550376776 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550376776 MemRegions: 30 total, 448K resident, 304K private, 2670M shared.
+1796550376776 PhysMem: 23G used (5882M wired, 9988M compressor), 101M unused.
+1796550376776 VM: 364T vsize, 6144M framework vsize, 31854867(139) swapins, 37466070(0) swapouts.
+1796550376776 Networks: packets: 280834736/406G in, 183424028/265G out.
+1796550376776 Disks: 273122226/5353G read, 114071142/2647G written.
+1796550376776 
+1796550376776 COMMAND          %CPU 
+1796550376776 com.apple.Virtua 198.8
+1796550376776 claude.exe       59.2 
+1796550376776 WindowServer     41.5 
+1796550376776 kernel_task      37.2 
+1796550376776 Code Helper      34.0 
+1796550376776 Google Chrome He 27.3 
+1796550376776 top              14.3 
+1796550376776 GarageBand       10.6 
+1796550377938 Processes: 612 total, 6 running, 1 stuck, 605 sleeping, 5711 threads 
+1796550377938 2026/12/06 18:46:17
+1796550377938 Load Avg: 9.75, 6.05, 5.40 
+1796550377938 CPU usage: 27.73% user, 12.29% sys, 59.97% idle 
+1796550377938 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550377938 MemRegions: 30 total, 448K resident, 304K private, 2670M shared.
+1796550377938 PhysMem: 23G used (5868M wired, 9982M compressor), 110M unused.
+1796550377938 VM: 364T vsize, 6144M framework vsize, 31854989(122) swapins, 37466070(0) swapouts.
+1796550377938 Networks: packets: 280841822/406G in, 183425041/265G out.
+1796550377938 Disks: 273122944/5353G read, 114073430/2647G written.
+1796550377938 
+1796550377938 COMMAND          %CPU 
+1796550377938 com.apple.Virtua 193.6
+1796550377938 WindowServer     42.8 
+1796550377938 Code Helper      33.4 
+1796550377938 kernel_task      21.5 
+1796550377938 Google Chrome He 20.0 
+1796550377938 spotlightknowled 19.6 
+1796550377938 fileproviderd    17.9 
+1796550377938 top              15.4 
+1796550379102 Processes: 612 total, 5 running, 607 sleeping, 5704 threads 
+1796550379102 2026/12/06 18:46:19
+1796550379102 Load Avg: 9.75, 6.05, 5.40 
+1796550379102 CPU usage: 25.85% user, 9.12% sys, 65.2% idle 
+1796550379102 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550379102 MemRegions: 30 total, 448K resident, 304K private, 2670M shared.
+1796550379102 PhysMem: 23G used (5595M wired, 9980M compressor), 163M unused.
+1796550379102 VM: 364T vsize, 6144M framework vsize, 31855102(113) swapins, 37466070(0) swapouts.
+1796550379102 Networks: packets: 280841979/406G in, 183425193/265G out.
+1796550379102 Disks: 273123616/5353G read, 114073477/2647G written.
+1796550379102 
+1796550379102 COMMAND          %CPU 
+1796550379102 com.apple.Virtua 188.1
+1796550379102 WindowServer     43.4 
+1796550379102 Code Helper      33.3 
+1796550379102 fileproviderd    17.5 
+1796550379102 iTerm2           14.0 
+1796550379102 top              13.4 
+1796550379102 spotlightknowled 12.8 
+1796550379102 kernel_task      11.1 
+1796550380267 Processes: 611 total, 7 running, 604 sleeping, 5694 threads 
+1796550380267 2026/12/06 18:46:20
+1796550380267 Load Avg: 9.13, 5.98, 5.38 
+1796550380267 CPU usage: 25.59% user, 9.71% sys, 64.68% idle 
+1796550380267 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550380267 MemRegions: 0 total, 0B resident, 304K private, 2670M shared.
+1796550380267 PhysMem: 23G used (5602M wired, 9949M compressor), 142M unused.
+1796550380267 VM: 363T vsize, 6144M framework vsize, 31855201(99) swapins, 37466070(0) swapouts.
+1796550380267 Networks: packets: 280842151/406G in, 183425359/265G out.
+1796550380267 Disks: 273125106/5353G read, 114073495/2647G written.
+1796550380267 
+1796550380267 COMMAND          %CPU 
+1796550380267 com.apple.Virtua 196.1
+1796550380267 WindowServer     42.8 
+1796550380267 Code Helper      33.1 
+1796550380267 fileproviderd    14.8 
+1796550380267 iTerm2           13.9 
+1796550380267 top              13.7 
+1796550380267 kernel_task      13.2 
+1796550380267 spotlightknowled 10.1 
+1796550381422 Processes: 612 total, 5 running, 607 sleeping, 5689 threads 
+1796550381422 2026/12/06 18:46:21
+1796550381422 Load Avg: 9.13, 5.98, 5.38 
+1796550381422 CPU usage: 27.59% user, 13.25% sys, 59.15% idle 
+1796550381422 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550381422 MemRegions: 30 total, 448K resident, 304K private, 2670M shared.
+1796550381422 PhysMem: 23G used (5972M wired, 10G compressor), 136M unused.
+1796550381422 VM: 364T vsize, 6144M framework vsize, 31855321(120) swapins, 37466070(0) swapouts.
+1796550381422 Networks: packets: 280842365/406G in, 183425541/265G out.
+1796550381422 Disks: 273127299/5353G read, 114074221/2647G written.
+1796550381422 
+1796550381422 COMMAND          %CPU 
+1796550381422 com.apple.Virtua 195.5
+1796550381422 WindowServer     45.1 
+1796550381422 Code Helper      33.0 
+1796550381422 kernel_task      29.6 
+1796550381422 fileproviderd    19.8 
+1796550381422 spotlightknowled 16.1 
+1796550381422 iTerm2           13.6 
+1796550381422 top              13.2 
+1796550382574 Processes: 611 total, 3 running, 608 sleeping, 5689 threads 
+1796550382574 2026/12/06 18:46:22
+1796550382574 Load Avg: 9.13, 5.98, 5.38 
+1796550382574 CPU usage: 26.68% user, 9.1% sys, 64.29% idle 
+1796550382574 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550382574 MemRegions: 30 total, 448K resident, 304K private, 2670M shared.
+1796550382574 PhysMem: 23G used (5717M wired, 10G compressor), 122M unused.
+1796550382574 VM: 363T vsize, 6144M framework vsize, 31855484(163) swapins, 37466070(0) swapouts.
+1796550382574 Networks: packets: 280842550/406G in, 183425721/265G out.
+1796550382574 Disks: 273127441/5353G read, 114074249/2647G written.
+1796550382574 
+1796550382574 COMMAND          %CPU 
+1796550382574 com.apple.Virtua 199.7
+1796550382574 WindowServer     45.6 
+1796550382574 Code Helper      33.1 
+1796550382574 iTerm2           14.8 
+1796550382574 top              13.0 
+1796550382574 kernel_task      10.4 
+1796550382574 GarageBand       10.4 
+1796550382574 fileproviderd    9.9  
+1796550383728 Processes: 612 total, 7 running, 2 stuck, 603 sleeping, 5700 threads 
+1796550383728 2026/12/06 18:46:23
+1796550383728 Load Avg: 9.13, 5.98, 5.38 
+1796550383728 CPU usage: 27.1% user, 22.24% sys, 50.73% idle 
+1796550383728 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550383728 MemRegions: 72 total, 1328K resident, 304K private, 2671M shared.
+1796550383728 PhysMem: 23G used (5942M wired, 10G compressor), 99M unused.
+1796550383728 VM: 364T vsize, 6144M framework vsize, 31855556(72) swapins, 37466070(0) swapouts.
+1796550383728 Networks: packets: 280842761/406G in, 183425898/265G out.
+1796550383728 Disks: 273143293/5353G read, 114074269/2647G written.
+1796550383728 
+1796550383728 COMMAND          %CPU 
+1796550383728 com.apple.Virtua 202.5
+1796550383728 claude.exe       130.0
+1796550383728 WindowServer     43.6 
+1796550383728 Code Helper      33.0 
+1796550383728 kernel_task      33.0 
+1796550383728 Google Chrome He 14.0 
+1796550383728 top              12.9 
+1796550383728 Google Chrome    12.1 
+1796550384874 Processes: 614 total, 5 running, 1 stuck, 608 sleeping, 5812 threads 
+1796550384874 2026/12/06 18:46:24
+1796550384874 Load Avg: 9.13, 5.98, 5.38 
+1796550384874 CPU usage: 31.89% user, 34.86% sys, 33.23% idle 
+1796550384874 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550384874 MemRegions: 143 total, 5968K resident, 304K private, 2672M shared.
+1796550384874 PhysMem: 23G used (5953M wired, 10G compressor), 104M unused.
+1796550384874 VM: 365T vsize, 6144M framework vsize, 31855870(314) swapins, 37466070(0) swapouts.
+1796550384874 Networks: packets: 280842979/406G in, 183426075/265G out.
+1796550384874 Disks: 273175745/5353G read, 114074294/2647G written.
+1796550384874 
+1796550384874 COMMAND          %CPU 
+1796550384874 com.apple.Virtua 232.4
+1796550384874 claude.exe       204.7
+1796550384874 kernel_task      80.2 
+1796550384874 WindowServer     43.2 
+1796550384874 Code Helper      33.2 
+1796550384874 Google Chrome He 27.5 
+1796550384874 top              12.5 
+1796550384874 GarageBand       9.6  
+1796550386022 Processes: 614 total, 4 running, 1 stuck, 609 sleeping, 5811 threads 
+1796550386022 2026/12/06 18:46:26
+1796550386022 Load Avg: 9.20, 6.05, 5.41 
+1796550386022 CPU usage: 26.84% user, 33.40% sys, 39.74% idle 
+1796550386022 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550386022 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550386022 PhysMem: 23G used (5833M wired, 10G compressor), 109M unused.
+1796550386022 VM: 365T vsize, 6144M framework vsize, 31855970(100) swapins, 37466070(0) swapouts.
+1796550386022 Networks: packets: 280843136/406G in, 183426230/265G out.
+1796550386022 Disks: 273206221/5354G read, 114075492/2647G written.
+1796550386022 
+1796550386022 COMMAND          %CPU 
+1796550386022 claude.exe       251.0
+1796550386022 com.apple.Virtua 220.8
+1796550386022 kernel_task      61.7 
+1796550386022 WindowServer     41.5 
+1796550386022 Code Helper      32.8 
+1796550386022 Google Chrome He 22.7 
+1796550386022 top              12.7 
+1796550386022 GarageBand       9.6  
+1796550387169 Processes: 614 total, 4 running, 610 sleeping, 5808 threads 
+1796550387169 2026/12/06 18:46:27
+1796550387169 Load Avg: 9.20, 6.05, 5.41 
+1796550387169 CPU usage: 24.37% user, 16.66% sys, 58.96% idle 
+1796550387169 SharedLibs: 504M resident, 123M data, 87M linkedit.
+1796550387169 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550387169 PhysMem: 23G used (5562M wired, 10G compressor), 157M unused.
+1796550387169 VM: 365T vsize, 6144M framework vsize, 31856502(532) swapins, 37466070(0) swapouts.
+1796550387169 Networks: packets: 280843309/406G in, 183426404/265G out.
+1796550387169 Disks: 273220493/5354G read, 114075507/2647G written.
+1796550387169 
+1796550387169 COMMAND          %CPU 
+1796550387169 com.apple.Virtua 194.8
+1796550387169 claude.exe       78.5 
+1796550387169 kernel_task      44.0 
+1796550387169 WindowServer     42.7 
+1796550387169 Code Helper      33.5 
+1796550387169 Google Chrome    12.5 
+1796550387169 top              12.4 
+1796550387169 GarageBand       9.8  
+1796550388343 Processes: 614 total, 5 running, 3 stuck, 606 sleeping, 5807 threads 
+1796550388343 2026/12/06 18:46:28
+1796550388343 Load Avg: 9.20, 6.05, 5.41 
+1796550388343 CPU usage: 25.42% user, 19.88% sys, 54.69% idle 
+1796550388343 SharedLibs: 507M resident, 123M data, 87M linkedit.
+1796550388343 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550388343 PhysMem: 23G used (5944M wired, 10G compressor), 84M unused.
+1796550388343 VM: 365T vsize, 6144M framework vsize, 31856526(24) swapins, 37466070(0) swapouts.
+1796550388343 Networks: packets: 280843504/406G in, 183426579/265G out.
+1796550388343 Disks: 273244445/5354G read, 114075545/2647G written.
+1796550388343 
+1796550388343 COMMAND          %CPU 
+1796550388343 com.apple.Virtua 193.8
+1796550388343 claude.exe       95.3 
+1796550388343 WindowServer     46.6 
+1796550388343 kernel_task      43.3 
+1796550388343 Code Helper      34.3 
+1796550388343 Google Chrome He 16.8 
+1796550388343 top              12.8 
+1796550388343 Google Chrome    11.7 
+1796550389507 Processes: 613 total, 5 running, 1 stuck, 607 sleeping, 5765 threads 
+1796550389507 2026/12/06 18:46:29
+1796550389507 Load Avg: 9.20, 6.05, 5.41 
+1796550389507 CPU usage: 28.43% user, 11.97% sys, 59.58% idle 
+1796550389507 SharedLibs: 507M resident, 123M data, 87M linkedit.
+1796550389507 MemRegions: 0 total, 0B resident, 304K private, 2672M shared.
+1796550389507 PhysMem: 23G used (5870M wired, 10G compressor), 107M unused.
+1796550389507 VM: 364T vsize, 6144M framework vsize, 31856850(324) swapins, 37466070(0) swapouts.
+1796550389507 Networks: packets: 280843670/406G in, 183426742/265G out.
+1796550389507 Disks: 273246043/5354G read, 114075595/2647G written.
+1796550389507 
+1796550389507 COMMAND          %CPU 
+1796550389507 com.apple.Virtua 204.9
+1796550389507 WindowServer     43.9 
+1796550389507 Code Helper      34.2 
+1796550389507 kernel_task      23.5 
+1796550389507 fileproviderd    21.0 
+1796550389507 spotlightknowled 17.7 
+1796550389507 top              15.8 
+1796550389507 iTerm2           13.4 
+1796550390659 Processes: 614 total, 5 running, 609 sleeping, 5744 threads 
+1796550390659 2026/12/06 18:46:30
+1796550390659 Load Avg: 8.62, 5.98, 5.39 
+1796550390659 CPU usage: 25.45% user, 10.12% sys, 64.41% idle 
+1796550390659 SharedLibs: 507M resident, 123M data, 87M linkedit.
+1796550390659 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550390659 PhysMem: 23G used (5697M wired, 10G compressor), 99M unused.
+1796550390659 VM: 365T vsize, 6144M framework vsize, 31856862(12) swapins, 37466070(0) swapouts.
+1796550390659 Networks: packets: 280843825/406G in, 183426897/265G out.
+1796550390659 Disks: 273246202/5354G read, 114075725/2647G written.
+1796550390659 
+1796550390659 COMMAND          %CPU 
+1796550390659 com.apple.Virtua 187.8
+1796550390659 WindowServer     44.7 
+1796550390659 Code Helper      33.0 
+1796550390659 fileproviderd    18.1 
+1796550390659 kernel_task      17.9 
+1796550390659 iTerm2           13.9 
+1796550390659 spotlightknowled 13.3 
+1796550390659 top              12.9 
+1796550391817 Processes: 611 total, 5 running, 606 sleeping, 5706 threads 
+1796550391817 2026/12/06 18:46:31
+1796550391817 Load Avg: 8.62, 5.98, 5.39 
+1796550391817 CPU usage: 25.43% user, 10.61% sys, 63.95% idle 
+1796550391817 SharedLibs: 507M resident, 123M data, 87M linkedit.
+1796550391817 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550391817 PhysMem: 23G used (5690M wired, 10G compressor), 147M unused.
+1796550391817 VM: 359T vsize, 6144M framework vsize, 31857010(148) swapins, 37466070(0) swapouts.
+1796550391817 Networks: packets: 280843994/406G in, 183427068/265G out.
+1796550391817 Disks: 273246626/5354G read, 114075784/2647G written.
+1796550391817 
+1796550391817 COMMAND          %CPU 
+1796550391817 com.apple.Virtua 196.4
+1796550391817 WindowServer     43.6 
+1796550391817 Code Helper      33.6 
+1796550391817 kernel_task      24.2 
+1796550391817 fileproviderd    17.8 
+1796550391817 spotlightknowled 15.6 
+1796550391817 iTerm2           14.2 
+1796550391817 top              13.6 
+1796550392963 Processes: 611 total, 4 running, 607 sleeping, 5744 threads 
+1796550392963 2026/12/06 18:46:32
+1796550392963 Load Avg: 8.62, 5.98, 5.39 
+1796550392963 CPU usage: 28.20% user, 14.65% sys, 57.14% idle 
+1796550392963 SharedLibs: 507M resident, 123M data, 87M linkedit.
+1796550392963 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550392963 PhysMem: 23G used (6019M wired, 10G compressor), 101M unused.
+1796550392963 VM: 359T vsize, 6144M framework vsize, 31857138(128) swapins, 37466070(0) swapouts.
+1796550392963 Networks: packets: 280844165/406G in, 183427242/265G out.
+1796550392963 Disks: 273247253/5354G read, 114076809/2647G written.
+1796550392963 
+1796550392963 COMMAND          %CPU 
+1796550392963 com.apple.Virtua 203.0
+1796550392963 WindowServer     42.3 
+1796550392963 kernel_task      41.4 
+1796550392963 Code Helper      33.1 
+1796550392963 spotlightknowled 20.0 
+1796550392963 iTerm2           19.9 
+1796550392963 fileproviderd    18.5 
+1796550392963 top              12.1 
+1796550394104 Processes: 611 total, 3 running, 608 sleeping, 5729 threads 
+1796550394104 2026/12/06 18:46:34
+1796550394104 Load Avg: 8.62, 5.98, 5.39 
+1796550394104 CPU usage: 26.22% user, 10.25% sys, 63.52% idle 
+1796550394104 SharedLibs: 507M resident, 123M data, 87M linkedit.
+1796550394104 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550394104 PhysMem: 23G used (5901M wired, 10G compressor), 132M unused.
+1796550394104 VM: 359T vsize, 6144M framework vsize, 31857166(28) swapins, 37466070(0) swapouts.
+1796550394104 Networks: packets: 280844317/406G in, 183427394/265G out.
+1796550394104 Disks: 273249124/5354G read, 114076872/2647G written.
+1796550394104 
+1796550394104 COMMAND          %CPU 
+1796550394104 com.apple.Virtua 196.4
+1796550394104 WindowServer     44.5 
+1796550394104 Code Helper      34.8 
+1796550394104 fileproviderd    21.5 
+1796550394104 iTerm2           19.6 
+1796550394104 kernel_task      18.1 
+1796550394104 spotlightknowled 16.0 
+1796550394104 top              12.2 
+1796550395257 Processes: 609 total, 15 running, 594 sleeping, 5688 threads 
+1796550395257 2026/12/06 18:46:35
+1796550395257 Load Avg: 8.73, 6.05, 5.41 
+1796550395257 CPU usage: 27.1% user, 10.98% sys, 62.0% idle 
+1796550395257 SharedLibs: 507M resident, 123M data, 87M linkedit.
+1796550395257 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550395257 PhysMem: 23G used (5768M wired, 10G compressor), 103M unused.
+1796550395257 VM: 355T vsize, 6144M framework vsize, 31857324(158) swapins, 37466070(0) swapouts.
+1796550395257 Networks: packets: 280844471/406G in, 183427550/265G out.
+1796550395257 Disks: 273249270/5354G read, 114076936/2647G written.
+1796550395257 
+1796550395257 COMMAND          %CPU 
+1796550395257 com.apple.Virtua 196.4
+1796550395257 WindowServer     44.8 
+1796550395257 Code Helper      33.7 
+1796550395257 fileproviderd    18.4 
+1796550395257 spotlightknowled 15.8 
+1796550395257 top              13.0 
+1796550395257 kernel_task      11.7 
+1796550395257 GarageBand       10.4 
+1796550396410 Processes: 609 total, 4 running, 605 sleeping, 5719 threads 
+1796550396410 2026/12/06 18:46:36
+1796550396410 Load Avg: 8.73, 6.05, 5.41 
+1796550396410 CPU usage: 25.80% user, 9.50% sys, 64.69% idle 
+1796550396410 SharedLibs: 507M resident, 123M data, 87M linkedit.
+1796550396410 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550396410 PhysMem: 23G used (5634M wired, 10G compressor), 109M unused.
+1796550396410 VM: 355T vsize, 6144M framework vsize, 31857359(35) swapins, 37466070(0) swapouts.
+1796550396410 Networks: packets: 280844644/406G in, 183427719/265G out.
+1796550396410 Disks: 273249848/5354G read, 114077021/2647G written.
+1796550396410 
+1796550396410 COMMAND          %CPU 
+1796550396410 com.apple.Virtua 191.7
+1796550396410 WindowServer     44.8 
+1796550396410 Code Helper      32.1 
+1796550396410 fileproviderd    21.3 
+1796550396410 spotlightknowled 16.2 
+1796550396410 kernel_task      14.3 
+1796550396410 top              12.8 
+1796550396410 GarageBand       10.6 
+1796550397555 Processes: 608 total, 5 running, 603 sleeping, 5718 threads 
+1796550397555 2026/12/06 18:46:37
+1796550397555 Load Avg: 8.73, 6.05, 5.41 
+1796550397555 CPU usage: 25.51% user, 10.54% sys, 63.93% idle 
+1796550397555 SharedLibs: 507M resident, 123M data, 87M linkedit.
+1796550397555 MemRegions: 0 total, 0B resident, 304K private, 2672M shared.
+1796550397555 PhysMem: 23G used (5992M wired, 10G compressor), 101M unused.
+1796550397555 VM: 355T vsize, 6144M framework vsize, 31857607(248) swapins, 37466070(0) swapouts.
+1796550397555 Networks: packets: 280844813/406G in, 183427890/265G out.
+1796550397555 Disks: 273250109/5354G read, 114077141/2647G written.
+1796550397555 
+1796550397555 COMMAND          %CPU 
+1796550397555 com.apple.Virtua 194.4
+1796550397555 WindowServer     43.4 
+1796550397555 Code Helper      33.6 
+1796550397555 fileproviderd    22.7 
+1796550397555 kernel_task      22.3 
+1796550397555 spotlightknowled 16.6 
+1796550397555 top              12.3 
+1796550397555 GarageBand       10.3 
+1796550398701 Processes: 608 total, 5 running, 603 sleeping, 5705 threads 
+1796550398701 2026/12/06 18:46:38
+1796550398701 Load Avg: 8.73, 6.05, 5.41 
+1796550398701 CPU usage: 24.59% user, 9.37% sys, 66.2% idle 
+1796550398701 SharedLibs: 507M resident, 123M data, 87M linkedit.
+1796550398701 MemRegions: 0 total, 0B resident, 304K private, 2672M shared.
+1796550398701 PhysMem: 23G used (5762M wired, 10G compressor), 100M unused.
+1796550398701 VM: 355T vsize, 6144M framework vsize, 31857667(60) swapins, 37466070(0) swapouts.
+1796550398701 Networks: packets: 280844963/406G in, 183428040/265G out.
+1796550398701 Disks: 273250351/5354G read, 114077543/2647G written.
+1796550398701 
+1796550398701 COMMAND          %CPU 
+1796550398701 com.apple.Virtua 190.6
+1796550398701 WindowServer     43.5 
+1796550398701 Code Helper      33.9 
+1796550398701 fileproviderd    21.8 
+1796550398701 spotlightknowled 16.3 
+1796550398701 kernel_task      15.1 
+1796550398701 top              12.5 
+1796550398701 GarageBand       10.2 
+1796550399869 Processes: 609 total, 3 running, 606 sleeping, 5693 threads 
+1796550399869 2026/12/06 18:46:39
+1796550399869 Load Avg: 8.73, 6.05, 5.41 
+1796550399869 CPU usage: 25.33% user, 8.98% sys, 65.68% idle 
+1796550399869 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550399869 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550399869 PhysMem: 23G used (5647M wired, 10G compressor), 141M unused.
+1796550399869 VM: 355T vsize, 6144M framework vsize, 31857843(176) swapins, 37466070(0) swapouts.
+1796550399869 Networks: packets: 280845129/406G in, 183428211/265G out.
+1796550399869 Disks: 273250526/5354G read, 114077648/2647G written.
+1796550399869 
+1796550399869 COMMAND          %CPU 
+1796550399869 com.apple.Virtua 196.5
+1796550399869 WindowServer     44.3 
+1796550399869 Code Helper      34.6 
+1796550399869 fileproviderd    22.0 
+1796550399869 spotlightknowled 16.3 
+1796550399869 top              12.5 
+1796550399869 kernel_task      10.8 
+1796550399869 GarageBand       10.6 
+1796550401046 Processes: 610 total, 8 running, 3 stuck, 599 sleeping, 5722 threads 
+1796550401046 2026/12/06 18:46:41
+1796550401046 Load Avg: 11.08, 6.58, 5.60 
+1796550401046 CPU usage: 31.41% user, 25.72% sys, 42.86% idle 
+1796550401046 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550401046 MemRegions: 70 total, 1392K resident, 304K private, 2672M shared.
+1796550401046 PhysMem: 23G used (6114M wired, 10G compressor), 95M unused.
+1796550401046 VM: 356T vsize, 6144M framework vsize, 31858106(263) swapins, 37466070(0) swapouts.
+1796550401046 Networks: packets: 280845287/406G in, 183428371/265G out.
+1796550401046 Disks: 273252652/5354G read, 114077772/2647G written.
+1796550401046 
+1796550401046 COMMAND          %CPU 
+1796550401046 com.apple.Virtua 227.2
+1796550401046 kernel_task      82.7 
+1796550401046 WindowServer     44.1 
+1796550401046 Code Helper      34.6 
+1796550401046 Google Chrome He 24.2 
+1796550401046 fileproviderd    16.0 
+1796550401046 Google Chrome    15.4 
+1796550401046 top              14.8 
+1796550402208 Processes: 610 total, 5 running, 605 sleeping, 5754 threads 
+1796550402208 2026/12/06 18:46:42
+1796550402208 Load Avg: 11.08, 6.58, 5.60 
+1796550402208 CPU usage: 41.92% user, 20.63% sys, 37.43% idle 
+1796550402208 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550402208 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550402208 PhysMem: 23G used (6084M wired, 10G compressor), 109M unused.
+1796550402208 VM: 356T vsize, 6144M framework vsize, 31859032(926) swapins, 37466070(0) swapouts.
+1796550402208 Networks: packets: 280847289/406G in, 183428849/265G out.
+1796550402208 Disks: 273253777/5354G read, 114078208/2647G written.
+1796550402208 
+1796550402208 COMMAND          %CPU 
+1796550402208 com.apple.Virtua 234.1
+1796550402208 kernel_task      53.1 
+1796550402208 Google Chrome He 52.1 
+1796550402208 Google Chrome He 44.9 
+1796550402208 WindowServer     42.1 
+1796550402208 Code Helper      31.8 
+1796550402208 fileproviderd    27.1 
+1796550402208 spotlightknowled 23.9 
+1796550403369 Processes: 610 total, 2 running, 608 sleeping, 5756 threads 
+1796550403369 2026/12/06 18:46:43
+1796550403369 Load Avg: 11.08, 6.58, 5.60 
+1796550403369 CPU usage: 27.40% user, 11.73% sys, 60.86% idle 
+1796550403369 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550403369 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550403369 PhysMem: 23G used (5585M wired, 9987M compressor), 125M unused.
+1796550403369 VM: 356T vsize, 6144M framework vsize, 31859084(52) swapins, 37466070(0) swapouts.
+1796550403369 Networks: packets: 280852999/406G in, 183429655/265G out.
+1796550403369 Disks: 273254234/5354G read, 114079513/2647G written.
+1796550403369 
+1796550403369 COMMAND          %CPU 
+1796550403369 com.apple.Virtua 187.9
+1796550403369 WindowServer     44.0 
+1796550403369 Code Helper      33.1 
+1796550403369 kernel_task      23.3 
+1796550403369 Google Chrome He 22.6 
+1796550403369 fileproviderd    21.9 
+1796550403369 spotlightknowled 16.6 
+1796550403369 Google Chrome He 15.3 
+1796550404543 Processes: 610 total, 5 running, 605 sleeping, 5758 threads 
+1796550404543 2026/12/06 18:46:44
+1796550404543 Load Avg: 11.08, 6.58, 5.60 
+1796550404543 CPU usage: 25.86% user, 9.87% sys, 64.26% idle 
+1796550404543 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550404543 MemRegions: 30 total, 464K resident, 304K private, 2672M shared.
+1796550404543 PhysMem: 23G used (5592M wired, 9852M compressor), 125M unused.
+1796550404543 VM: 356T vsize, 6144M framework vsize, 31859248(164) swapins, 37466070(0) swapouts.
+1796550404543 Networks: packets: 280853157/406G in, 183429809/265G out.
+1796550404543 Disks: 273254370/5354G read, 114079592/2647G written.
+1796550404543 
+1796550404543 COMMAND          %CPU 
+1796550404543 com.apple.Virtua 201.4
+1796550404543 WindowServer     43.4 
+1796550404543 Code Helper      34.3 
+1796550404543 fileproviderd    22.3 
+1796550404543 spotlightknowled 16.0 
+1796550404543 top              13.4 
+1796550404543 kernel_task      11.5 
+1796550404543 GarageBand       11.4 
+1796550405707 Processes: 610 total, 6 running, 604 sleeping, 5758 threads 
+1796550405707 2026/12/06 18:46:45
+1796550405707 Load Avg: 10.99, 6.63, 5.63 
+1796550405707 CPU usage: 24.52% user, 9.47% sys, 65.99% idle 
+1796550405707 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550405707 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550405707 PhysMem: 23G used (5776M wired, 9965M compressor), 118M unused.
+1796550405707 VM: 356T vsize, 6144M framework vsize, 31859280(32) swapins, 37466070(0) swapouts.
+1796550405707 Networks: packets: 280853323/406G in, 183429976/265G out.
+1796550405707 Disks: 273254432/5354G read, 114079692/2647G written.
+1796550405707 
+1796550405707 COMMAND          %CPU 
+1796550405707 com.apple.Virtua 187.6
+1796550405707 WindowServer     46.0 
+1796550405707 Code Helper      32.4 
+1796550405707 kernel_task      17.7 
+1796550405707 fileproviderd    14.0 
+1796550405707 top              13.5 
+1796550405707 GarageBand       11.6 
+1796550405707 spotlightknowled 9.4  
+1796550406867 Processes: 609 total, 6 running, 603 sleeping, 5707 threads 
+1796550406867 2026/12/06 18:46:46
+1796550406867 Load Avg: 10.99, 6.63, 5.63 
+1796550406867 CPU usage: 24.81% user, 9.63% sys, 65.54% idle 
+1796550406867 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550406867 MemRegions: 0 total, 0B resident, 304K private, 2672M shared.
+1796550406867 PhysMem: 23G used (5701M wired, 9963M compressor), 116M unused.
+1796550406867 VM: 355T vsize, 6144M framework vsize, 31859307(27) swapins, 37466070(0) swapouts.
+1796550406867 Networks: packets: 280853477/406G in, 183430133/265G out.
+1796550406867 Disks: 273256537/5354G read, 114079743/2647G written.
+1796550406867 
+1796550406867 COMMAND          %CPU 
+1796550406867 com.apple.Virtua 192.1
+1796550406867 WindowServer     43.9 
+1796550406867 Code Helper      33.3 
+1796550406867 fileproviderd    17.4 
+1796550406867 kernel_task      16.1 
+1796550406867 top              13.6 
+1796550406867 spotlightknowled 11.6 
+1796550406867 GarageBand       11.0 
+1796550408030 Processes: 610 total, 6 running, 604 sleeping, 5657 threads 
+1796550408030 2026/12/06 18:46:48
+1796550408030 Load Avg: 10.99, 6.63, 5.63 
+1796550408030 CPU usage: 29.56% user, 11.23% sys, 59.20% idle 
+1796550408030 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550408030 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550408030 PhysMem: 23G used (5680M wired, 9900M compressor), 86M unused.
+1796550408030 VM: 356T vsize, 6144M framework vsize, 31859447(140) swapins, 37466070(0) swapouts.
+1796550408030 Networks: packets: 280853648/406G in, 183430302/265G out.
+1796550408030 Disks: 273256620/5354G read, 114079784/2647G written.
+1796550408030 
+1796550408030 COMMAND          %CPU 
+1796550408030 com.apple.Virtua 203.2
+1796550408030 Google Chrome He 53.2 
+1796550408030 WindowServer     44.2 
+1796550408030 Code Helper      33.8 
+1796550408030 kernel_task      19.1 
+1796550408030 fileproviderd    13.6 
+1796550408030 top              13.5 
+1796550408030 GarageBand       11.9 
+1796550409188 Processes: 610 total, 4 running, 606 sleeping, 5649 threads 
+1796550409188 2026/12/06 18:46:49
+1796550409188 Load Avg: 10.99, 6.63, 5.63 
+1796550409188 CPU usage: 27.95% user, 10.80% sys, 61.24% idle 
+1796550409188 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550409188 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550409188 PhysMem: 23G used (5538M wired, 9897M compressor), 127M unused.
+1796550409188 VM: 356T vsize, 6144M framework vsize, 31859695(248) swapins, 37466070(0) swapouts.
+1796550409188 Networks: packets: 280853811/406G in, 183430465/265G out.
+1796550409188 Disks: 273256778/5354G read, 114079832/2647G written.
+1796550409188 
+1796550409188 COMMAND          %CPU 
+1796550409188 com.apple.Virtua 230.4
+1796550409188 WindowServer     43.0 
+1796550409188 Code Helper      32.5 
+1796550409188 kernel_task      19.3 
+1796550409188 fileproviderd    13.8 
+1796550409188 top              13.1 
+1796550409188 Google Chrome    13.1 
+1796550409188 Google Chrome He 12.2 
+1796550410350 Processes: 610 total, 7 running, 603 sleeping, 5634 threads 
+1796550410350 2026/12/06 18:46:50
+1796550410350 Load Avg: 10.59, 6.62, 5.63 
+1796550410350 CPU usage: 28.5% user, 11.77% sys, 60.17% idle 
+1796550410350 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550410350 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550410350 PhysMem: 23G used (5943M wired, 10G compressor), 95M unused.
+1796550410350 VM: 356T vsize, 6144M framework vsize, 31859731(36) swapins, 37466070(0) swapouts.
+1796550410350 Networks: packets: 280854089/406G in, 183430634/265G out.
+1796550410350 Disks: 273256887/5354G read, 114080190/2647G written.
+1796550410350 
+1796550410350 COMMAND          %CPU 
+1796550410350 com.apple.Virtua 215.3
+1796550410350 WindowServer     42.7 
+1796550410350 Code Helper      33.9 
+1796550410350 kernel_task      29.2 
+1796550410350 Google Chrome He 25.7 
+1796550410350 fileproviderd    13.4 
+1796550410350 top              13.3 
+1796550410350 GarageBand       10.3 
+1796550411525 Processes: 610 total, 4 running, 606 sleeping, 5632 threads 
+1796550411525 2026/12/06 18:46:51
+1796550411525 Load Avg: 10.59, 6.62, 5.63 
+1796550411525 CPU usage: 26.15% user, 10.84% sys, 63.0% idle 
+1796550411525 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550411525 MemRegions: 30 total, 448K resident, 304K private, 2672M shared.
+1796550411525 PhysMem: 23G used (5610M wired, 10G compressor), 112M unused.
+1796550411525 VM: 356T vsize, 6144M framework vsize, 31859747(16) swapins, 37466070(0) swapouts.
+1796550411525 Networks: packets: 280854297/406G in, 183430828/265G out.
+1796550411525 Disks: 273257028/5354G read, 114080724/2647G written.
+1796550411525 
+1796550411525 COMMAND          %CPU 
+1796550411525 com.apple.Virtua 193.5
+1796550411525 WindowServer     43.1 
+1796550411525 Code Helper      33.7 
+1796550411525 Google Chrome He 20.1 
+1796550411525 kernel_task      15.0 
+1796550411525 fileproviderd    13.1 
+1796550411525 top              13.1 
+1796550411525 launchd          11.7 
+1796550412685 Processes: 613 total, 4 running, 609 sleeping, 5719 threads 
+1796550412685 2026/12/06 18:46:52
+1796550412685 Load Avg: 10.59, 6.62, 5.63 
+1796550412685 CPU usage: 27.92% user, 10.92% sys, 61.14% idle 
+1796550412685 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550412685 MemRegions: 180 total, 9552K resident, 304K private, 2673M shared.
+1796550412685 PhysMem: 23G used (5654M wired, 9974M compressor), 93M unused.
+1796550412685 VM: 357T vsize, 6144M framework vsize, 31859859(112) swapins, 37466070(0) swapouts.
+1796550412685 Networks: packets: 280854453/406G in, 183430985/265G out.
+1796550412685 Disks: 273257476/5354G read, 114080767/2647G written.
+1796550412685 
+1796550412685 COMMAND          %CPU 
+1796550412685 com.apple.Virtua 199.9
+1796550412685 WindowServer     44.2 
+1796550412685 Code Helper      33.4 
+1796550412685 top              15.3 
+1796550412685 spotlightknowled 12.8 
+1796550412685 fileproviderd    12.2 
+1796550412685 kernel_task      11.8 
+1796550412685 Google Chrome    10.6 
+1796550413842 Processes: 612 total, 5 running, 607 sleeping, 5706 threads 
+1796550413842 2026/12/06 18:46:53
+1796550413842 Load Avg: 10.59, 6.62, 5.63 
+1796550413842 CPU usage: 25.38% user, 9.80% sys, 64.81% idle 
+1796550413842 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550413842 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550413842 PhysMem: 23G used (5877M wired, 10G compressor), 107M unused.
+1796550413842 VM: 357T vsize, 6144M framework vsize, 31859883(24) swapins, 37466070(0) swapouts.
+1796550413842 Networks: packets: 280854609/406G in, 183431141/265G out.
+1796550413842 Disks: 273259513/5354G read, 114080793/2647G written.
+1796550413842 
+1796550413842 COMMAND          %CPU 
+1796550413842 com.apple.Virtua 191.4
+1796550413842 WindowServer     43.4 
+1796550413842 Code Helper      33.0 
+1796550413842 kernel_task      21.4 
+1796550413842 fileproviderd    16.0 
+1796550413842 top              13.2 
+1796550413842 spotlightknowled 11.3 
+1796550413842 GarageBand       10.1 
+1796550415001 Processes: 611 total, 3 running, 608 sleeping, 5700 threads 
+1796550415001 2026/12/06 18:46:55
+1796550415001 Load Avg: 10.59, 6.62, 5.63 
+1796550415001 CPU usage: 26.56% user, 9.9% sys, 64.33% idle 
+1796550415001 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550415001 MemRegions: 0 total, 0B resident, 304K private, 2673M shared.
+1796550415001 PhysMem: 23G used (5706M wired, 10G compressor), 102M unused.
+1796550415001 VM: 356T vsize, 6144M framework vsize, 31859963(80) swapins, 37466070(0) swapouts.
+1796550415001 Networks: packets: 280854754/406G in, 183431287/265G out.
+1796550415001 Disks: 273259585/5354G read, 114080818/2647G written.
+1796550415001 
+1796550415001 COMMAND          %CPU 
+1796550415001 com.apple.Virtua 204.7
+1796550415001 WindowServer     43.5 
+1796550415001 Code Helper      34.1 
+1796550415001 top              13.5 
+1796550415001 fileproviderd    13.5 
+1796550415001 kernel_task      13.1 
+1796550415001 GarageBand       11.0 
+1796550415001 spotlightknowled 9.7  
+1796550416145 Processes: 612 total, 3 running, 609 sleeping, 5703 threads 
+1796550416145 2026/12/06 18:46:56
+1796550416145 Load Avg: 10.14, 6.60, 5.63 
+1796550416145 CPU usage: 25.22% user, 9.31% sys, 65.45% idle 
+1796550416145 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550416145 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550416145 PhysMem: 23G used (5588M wired, 10G compressor), 153M unused.
+1796550416145 VM: 357T vsize, 6144M framework vsize, 31860027(64) swapins, 37466070(0) swapouts.
+1796550416145 Networks: packets: 280854893/406G in, 183431426/265G out.
+1796550416145 Disks: 273259912/5354G read, 114081025/2647G written.
+1796550416145 
+1796550416145 COMMAND          %CPU 
+1796550416145 com.apple.Virtua 185.9
+1796550416145 WindowServer     41.5 
+1796550416145 Code Helper      33.3 
+1796550416145 fileproviderd    13.1 
+1796550416145 kernel_task      12.7 
+1796550416145 top              12.1 
+1796550416145 GarageBand       10.6 
+1796550416145 spotlightknowled 9.5  
+1796550417326 Processes: 612 total, 6 running, 606 sleeping, 5695 threads 
+1796550417326 2026/12/06 18:46:57
+1796550417326 Load Avg: 10.14, 6.60, 5.63 
+1796550417326 CPU usage: 26.76% user, 10.42% sys, 62.81% idle 
+1796550417326 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550417326 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550417326 PhysMem: 23G used (5904M wired, 10G compressor), 107M unused.
+1796550417326 VM: 357T vsize, 6144M framework vsize, 31860047(20) swapins, 37466070(0) swapouts.
+1796550417326 Networks: packets: 280855191/406G in, 183431611/265G out.
+1796550417326 Disks: 273260010/5354G read, 114081089/2647G written.
+1796550417326 
+1796550417326 COMMAND          %CPU 
+1796550417326 com.apple.Virtua 202.3
+1796550417326 WindowServer     44.0 
+1796550417326 Code Helper      34.2 
+1796550417326 top              14.3 
+1796550417326 fileproviderd    13.3 
+1796550417326 Google Chrome    11.6 
+1796550417326 GarageBand       10.8 
+1796550417326 Google Chrome He 10.8 
+1796550418488 Processes: 612 total, 4 running, 1 stuck, 607 sleeping, 5682 threads 
+1796550418488 2026/12/06 18:46:58
+1796550418488 Load Avg: 10.14, 6.60, 5.63 
+1796550418488 CPU usage: 27.16% user, 10.48% sys, 62.34% idle 
+1796550418488 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550418488 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550418488 PhysMem: 23G used (5935M wired, 10G compressor), 106M unused.
+1796550418488 VM: 357T vsize, 6144M framework vsize, 31860051(4) swapins, 37466070(0) swapouts.
+1796550418488 Networks: packets: 280855342/406G in, 183431763/265G out.
+1796550418488 Disks: 273260082/5354G read, 114081132/2647G written.
+1796550418488 
+1796550418488 COMMAND          %CPU 
+1796550418488 com.apple.Virtua 196.6
+1796550418488 WindowServer     45.4 
+1796550418488 Code Helper      32.7 
+1796550418488 kernel_task      26.7 
+1796550418488 Google Chrome He 17.4 
+1796550418488 fileproviderd    14.0 
+1796550418488 top              13.6 
+1796550418488 spotlightknowled 12.2 
+1796550419653 Processes: 612 total, 6 running, 606 sleeping, 5701 threads 
+1796550419653 2026/12/06 18:46:59
+1796550419653 Load Avg: 10.14, 6.60, 5.63 
+1796550419653 CPU usage: 26.19% user, 9.98% sys, 63.82% idle 
+1796550419653 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550419653 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550419653 PhysMem: 23G used (5589M wired, 10G compressor), 102M unused.
+1796550419653 VM: 357T vsize, 6144M framework vsize, 31860091(40) swapins, 37466070(0) swapouts.
+1796550419653 Networks: packets: 280855482/406G in, 183431903/265G out.
+1796550419653 Disks: 273260544/5354G read, 114081158/2647G written.
+1796550419653 
+1796550419653 COMMAND          %CPU 
+1796550419653 com.apple.Virtua 196.1
+1796550419653 WindowServer     46.1 
+1796550419653 Code Helper      33.7 
+1796550419653 claude.exe       15.8 
+1796550419653 fileproviderd    13.7 
+1796550419653 top              13.4 
+1796550419653 kernel_task      12.7 
+1796550419653 spotlightknowled 11.3 
+1796550420811 Processes: 612 total, 4 running, 608 sleeping, 5671 threads 
+1796550420811 2026/12/06 18:47:00
+1796550420811 Load Avg: 9.73, 6.57, 5.62 
+1796550420811 CPU usage: 25.58% user, 8.96% sys, 65.45% idle 
+1796550420811 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550420811 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550420811 PhysMem: 23G used (5542M wired, 10G compressor), 108M unused.
+1796550420811 VM: 357T vsize, 6144M framework vsize, 31860111(20) swapins, 37466070(0) swapouts.
+1796550420811 Networks: packets: 280855645/406G in, 183432064/265G out.
+1796550420811 Disks: 273260564/5354G read, 114081210/2647G written.
+1796550420811 
+1796550420811 COMMAND          %CPU 
+1796550420811 com.apple.Virtua 193.5
+1796550420811 WindowServer     45.1 
+1796550420811 Code Helper      34.1 
+1796550420811 Google Chrome He 18.8 
+1796550420811 top              13.5 
+1796550420811 fileproviderd    13.3 
+1796550420811 GarageBand       11.7 
+1796550420811 kernel_task      10.7 
+1796550421965 Processes: 612 total, 3 running, 2 stuck, 607 sleeping, 5658 threads 
+1796550421965 2026/12/06 18:47:01
+1796550421965 Load Avg: 9.73, 6.57, 5.62 
+1796550421965 CPU usage: 26.42% user, 10.2% sys, 63.54% idle 
+1796550421965 SharedLibs: 506M resident, 123M data, 87M linkedit.
+1796550421965 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550421965 PhysMem: 23G used (5841M wired, 10G compressor), 95M unused.
+1796550421965 VM: 357T vsize, 6144M framework vsize, 31860127(16) swapins, 37466070(0) swapouts.
+1796550421965 Networks: packets: 280855884/406G in, 183432231/265G out.
+1796550421965 Disks: 273262236/5354G read, 114081274/2647G written.
+1796550421965 
+1796550421965 COMMAND          %CPU 
+1796550421965 com.apple.Virtua 190.4
+1796550421965 WindowServer     45.5 
+1796550421965 Code Helper      34.1 
+1796550421965 Google Chrome He 15.9 
+1796550421965 kernel_task      15.0 
+1796550421965 top              13.0 
+1796550421965 fileproviderd    12.5 
+1796550421965 spotlightknowled 11.4 
+1796550423145 Processes: 612 total, 4 running, 608 sleeping, 5650 threads 
+1796550423145 2026/12/06 18:47:03
+1796550423145 Load Avg: 9.73, 6.57, 5.62 
+1796550423145 CPU usage: 26.21% user, 9.68% sys, 64.9% idle 
+1796550423145 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550423145 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550423145 PhysMem: 23G used (5842M wired, 10G compressor), 102M unused.
+1796550423145 VM: 357T vsize, 6144M framework vsize, 31860155(28) swapins, 37466070(0) swapouts.
+1796550423145 Networks: packets: 280856051/406G in, 183432398/265G out.
+1796550423145 Disks: 273262291/5354G read, 114081322/2647G written.
+1796550423145 
+1796550423145 COMMAND          %CPU 
+1796550423145 com.apple.Virtua 195.5
+1796550423145 WindowServer     44.5 
+1796550423145 Code Helper      33.1 
+1796550423145 Google Chrome He 19.4 
+1796550423145 fileproviderd    16.3 
+1796550423145 kernel_task      15.8 
+1796550423145 top              13.4 
+1796550423145 GarageBand       10.3 
+1796550424303 Processes: 611 total, 3 running, 608 sleeping, 5646 threads 
+1796550424303 2026/12/06 18:47:04
+1796550424303 Load Avg: 9.73, 6.57, 5.62 
+1796550424303 CPU usage: 24.39% user, 8.68% sys, 66.92% idle 
+1796550424303 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550424303 MemRegions: 0 total, 0B resident, 304K private, 2673M shared.
+1796550424303 PhysMem: 23G used (5583M wired, 10G compressor), 127M unused.
+1796550424303 VM: 356T vsize, 6144M framework vsize, 31860179(24) swapins, 37466070(0) swapouts.
+1796550424303 Networks: packets: 280856214/406G in, 183432561/265G out.
+1796550424303 Disks: 273262314/5354G read, 114081348/2647G written.
+1796550424303 
+1796550424303 COMMAND          %CPU 
+1796550424303 com.apple.Virtua 191.3
+1796550424303 WindowServer     44.2 
+1796550424303 Code Helper      33.2 
+1796550424303 top              15.0 
+1796550424303 fileproviderd    13.5 
+1796550424303 kernel_task      11.2 
+1796550424303 GarageBand       10.6 
+1796550424303 spotlightknowled 9.6  
+1796550425463 Processes: 612 total, 5 running, 607 sleeping, 5645 threads 
+1796550425463 2026/12/06 18:47:05
+1796550425463 Load Avg: 9.11, 6.49, 5.60 
+1796550425463 CPU usage: 24.81% user, 8.73% sys, 66.44% idle 
+1796550425463 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550425463 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550425463 PhysMem: 23G used (5773M wired, 10G compressor), 107M unused.
+1796550425463 VM: 357T vsize, 6144M framework vsize, 31860183(4) swapins, 37466070(0) swapouts.
+1796550425463 Networks: packets: 280856373/406G in, 183432720/265G out.
+1796550425463 Disks: 273262329/5354G read, 114081379/2647G written.
+1796550425463 
+1796550425463 COMMAND          %CPU 
+1796550425463 com.apple.Virtua 191.7
+1796550425463 WindowServer     45.4 
+1796550425463 Code Helper      34.0 
+1796550425463 fileproviderd    13.8 
+1796550425463 top              13.5 
+1796550425463 GarageBand       11.7 
+1796550425463 kernel_task      10.3 
+1796550425463 spotlightknowled 9.8  
+1796550426606 Processes: 612 total, 3 running, 2 stuck, 607 sleeping, 5646 threads 
+1796550426606 2026/12/06 18:47:06
+1796550426606 Load Avg: 9.11, 6.49, 5.60 
+1796550426606 CPU usage: 23.8% user, 13.51% sys, 63.40% idle 
+1796550426606 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550426606 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550426606 PhysMem: 23G used (5768M wired, 10G compressor), 93M unused.
+1796550426606 VM: 357T vsize, 6144M framework vsize, 31860183(0) swapins, 37466070(0) swapouts.
+1796550426606 Networks: packets: 280856527/406G in, 183432872/265G out.
+1796550426606 Disks: 273270899/5354G read, 114081389/2647G written.
+1796550426606 
+1796550426606 COMMAND          %CPU 
+1796550426606 com.apple.Virtua 186.2
+1796550426606 claude.exe       60.3 
+1796550426606 WindowServer     43.5 
+1796550426606 Code Helper      32.1 
+1796550426606 kernel_task      24.5 
+1796550426606 top              11.9 
+1796550426606 GarageBand       10.0 
+1796550426606 Google Chrome He 9.2  
+1796550427746 Processes: 612 total, 4 running, 608 sleeping, 5644 threads 
+1796550427746 2026/12/06 18:47:07
+1796550427746 Load Avg: 9.11, 6.49, 5.60 
+1796550427746 CPU usage: 21.17% user, 16.33% sys, 62.49% idle 
+1796550427746 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550427746 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550427746 PhysMem: 23G used (5553M wired, 10G compressor), 128M unused.
+1796550427746 VM: 357T vsize, 6144M framework vsize, 31860207(24) swapins, 37466070(0) swapouts.
+1796550427746 Networks: packets: 280856680/406G in, 183433023/265G out.
+1796550427746 Disks: 273288807/5354G read, 114081389/2647G written.
+1796550427746 
+1796550427746 COMMAND          %CPU 
+1796550427746 com.apple.Virtua 185.9
+1796550427746 claude.exe       87.6 
+1796550427746 WindowServer     41.4 
+1796550427746 kernel_task      35.2 
+1796550427746 Code Helper      33.1 
+1796550427746 top              12.0 
+1796550427746 GarageBand       10.9 
+1796550427746 Google Chrome He 5.0  
+1796550428887 Processes: 612 total, 5 running, 607 sleeping, 5651 threads 
+1796550428887 2026/12/06 18:47:08
+1796550428887 Load Avg: 9.11, 6.49, 5.60 
+1796550428887 CPU usage: 22.32% user, 16.51% sys, 61.16% idle 
+1796550428887 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550428887 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550428887 PhysMem: 23G used (5565M wired, 10G compressor), 112M unused.
+1796550428887 VM: 357T vsize, 6144M framework vsize, 31860219(12) swapins, 37466070(0) swapouts.
+1796550428887 Networks: packets: 280856843/406G in, 183433187/265G out.
+1796550428887 Disks: 273303294/5354G read, 114081437/2647G written.
+1796550428887 
+1796550428887 COMMAND          %CPU 
+1796550428887 com.apple.Virtua 182.1
+1796550428887 claude.exe       91.5 
+1796550428887 WindowServer     40.6 
+1796550428887 kernel_task      37.1 
+1796550428887 Code Helper      33.7 
+1796550428887 top              12.0 
+1796550428887 GarageBand       11.0 
+1796550428887 Google Chrome He 6.0  
+1796550430031 Processes: 612 total, 3 running, 1 stuck, 608 sleeping, 5638 threads 
+1796550430031 2026/12/06 18:47:10
+1796550430031 Load Avg: 9.11, 6.49, 5.60 
+1796550430031 CPU usage: 23.45% user, 15.14% sys, 61.39% idle 
+1796550430031 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550430031 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550430031 PhysMem: 23G used (5788M wired, 10G compressor), 71M unused.
+1796550430031 VM: 357T vsize, 6144M framework vsize, 31860239(20) swapins, 37466070(0) swapouts.
+1796550430031 Networks: packets: 280856994/406G in, 183433338/265G out.
+1796550430031 Disks: 273314671/5354G read, 114081451/2647G written.
+1796550430031 
+1796550430031 COMMAND          %CPU 
+1796550430031 com.apple.Virtua 190.0
+1796550430031 claude.exe       70.5 
+1796550430031 WindowServer     46.8 
+1796550430031 Code Helper      34.5 
+1796550430031 kernel_task      32.8 
+1796550430031 top              12.1 
+1796550430031 GarageBand       10.6 
+1796550430031 Google Chrome He 10.5 
+1796550431170 Processes: 612 total, 4 running, 2 stuck, 606 sleeping, 5621 threads 
+1796550431170 2026/12/06 18:47:11
+1796550431170 Load Avg: 9.90, 6.70, 5.68 
+1796550431170 CPU usage: 22.62% user, 14.71% sys, 62.65% idle 
+1796550431170 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550431170 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550431170 PhysMem: 23G used (5575M wired, 10G compressor), 101M unused.
+1796550431170 VM: 357T vsize, 6144M framework vsize, 31860387(148) swapins, 37466070(0) swapouts.
+1796550431170 Networks: packets: 280857142/406G in, 183433484/265G out.
+1796550431170 Disks: 273333383/5354G read, 114082216/2647G written.
+1796550431170 
+1796550431170 COMMAND          %CPU 
+1796550431170 com.apple.Virtua 187.4
+1796550431170 claude.exe       62.0 
+1796550431170 WindowServer     45.8 
+1796550431170 kernel_task      34.0 
+1796550431170 Code Helper      33.2 
+1796550431170 top              12.1 
+1796550431170 GarageBand       10.6 
+1796550431170 Google Chrome He 7.4  
+1796550432312 Processes: 611 total, 5 running, 606 sleeping, 5614 threads 
+1796550432312 2026/12/06 18:47:12
+1796550432312 Load Avg: 9.90, 6.70, 5.68 
+1796550432312 CPU usage: 22.85% user, 18.24% sys, 58.89% idle 
+1796550432312 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550432312 MemRegions: 0 total, 0B resident, 304K private, 2673M shared.
+1796550432312 PhysMem: 23G used (5528M wired, 10G compressor), 82M unused.
+1796550432312 VM: 356T vsize, 6144M framework vsize, 31860508(121) swapins, 37466070(0) swapouts.
+1796550432312 Networks: packets: 280857296/406G in, 183433638/265G out.
+1796550432312 Disks: 273347777/5354G read, 114082220/2647G written.
+1796550432312 
+1796550432312 COMMAND          %CPU 
+1796550432312 com.apple.Virtua 190.8
+1796550432312 claude.exe       108.7
+1796550432312 WindowServer     39.5 
+1796550432312 Code Helper      33.8 
+1796550432312 kernel_task      33.5 
+1796550432312 top              12.2 
+1796550432312 GarageBand       9.5  
+1796550432312 Google Chrome    8.5  
+1796550433462 Processes: 611 total, 4 running, 5 stuck, 602 sleeping, 5591 threads 
+1796550433462 2026/12/06 18:47:13
+1796550433462 Load Avg: 9.90, 6.70, 5.68 
+1796550433462 CPU usage: 24.70% user, 20.57% sys, 54.71% idle 
+1796550433462 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550433462 MemRegions: 0 total, 0B resident, 304K private, 2673M shared.
+1796550433462 PhysMem: 23G used (5854M wired, 10G compressor), 72M unused.
+1796550433462 VM: 356T vsize, 6144M framework vsize, 31860556(48) swapins, 37466070(0) swapouts.
+1796550433462 Networks: packets: 280857531/406G in, 183433823/265G out.
+1796550433462 Disks: 273360785/5354G read, 114082789/2647G written.
+1796550433462 
+1796550433462 COMMAND          %CPU 
+1796550433462 com.apple.Virtua 200.3
+1796550433462 claude.exe       115.4
+1796550433462 kernel_task      43.7 
+1796550433462 WindowServer     41.9 
+1796550433462 Code Helper      33.2 
+1796550433462 top              12.4 
+1796550433462 Google Chrome He 10.9 
+1796550433462 GarageBand       10.0 
+1796550434628 Processes: 612 total, 2 running, 3 stuck, 607 sleeping, 5607 threads 
+1796550434628 2026/12/06 18:47:14
+1796550434628 Load Avg: 9.90, 6.70, 5.68 
+1796550434628 CPU usage: 23.8% user, 15.93% sys, 60.98% idle 
+1796550434628 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550434628 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550434628 PhysMem: 23G used (5907M wired, 10G compressor), 61M unused.
+1796550434628 VM: 357T vsize, 6144M framework vsize, 31860560(4) swapins, 37466070(0) swapouts.
+1796550434628 Networks: packets: 280857684/406G in, 183433976/265G out.
+1796550434628 Disks: 273377215/5354G read, 114083092/2647G written.
+1796550434628 
+1796550434628 COMMAND          %CPU 
+1796550434628 com.apple.Virtua 190.1
+1796550434628 claude.exe       67.8 
+1796550434628 WindowServer     45.0 
+1796550434628 kernel_task      39.5 
+1796550434628 Code Helper      33.6 
+1796550434628 top              12.0 
+1796550434628 Google Chrome He 10.7 
+1796550434628 GarageBand       10.1 
+1796550435768 Processes: 612 total, 7 running, 1 stuck, 604 sleeping, 5614 threads 
+1796550435768 2026/12/06 18:47:15
+1796550435768 Load Avg: 9.35, 6.64, 5.66 
+1796550435768 CPU usage: 22.50% user, 18.64% sys, 58.84% idle 
+1796550435768 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550435768 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550435768 PhysMem: 23G used (5556M wired, 10G compressor), 94M unused.
+1796550435768 VM: 357T vsize, 6144M framework vsize, 31860612(52) swapins, 37466070(0) swapouts.
+1796550435768 Networks: packets: 280857829/406G in, 183434122/265G out.
+1796550435768 Disks: 273392816/5354G read, 114083616/2647G written.
+1796550435768 
+1796550435768 COMMAND          %CPU 
+1796550435768 com.apple.Virtua 193.4
+1796550435768 claude.exe       105.1
+1796550435768 kernel_task      43.0 
+1796550435768 WindowServer     36.9 
+1796550435768 Code Helper      33.8 
+1796550435768 top              13.8 
+1796550435768 GarageBand       10.3 
+1796550435768 Google Chrome He 4.7  
+1796550436908 Processes: 612 total, 5 running, 607 sleeping, 5613 threads 
+1796550436908 2026/12/06 18:47:16
+1796550436908 Load Avg: 9.35, 6.64, 5.66 
+1796550436908 CPU usage: 21.19% user, 15.44% sys, 63.35% idle 
+1796550436908 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550436908 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550436908 PhysMem: 23G used (5557M wired, 10G compressor), 112M unused.
+1796550436908 VM: 357T vsize, 6144M framework vsize, 31860616(4) swapins, 37466070(0) swapouts.
+1796550436908 Networks: packets: 280857982/406G in, 183434275/265G out.
+1796550436908 Disks: 273406805/5355G read, 114083616/2647G written.
+1796550436908 
+1796550436908 COMMAND          %CPU 
+1796550436908 com.apple.Virtua 180.2
+1796550436908 claude.exe       83.8 
+1796550436908 WindowServer     43.7 
+1796550436908 Code Helper      33.8 
+1796550436908 kernel_task      31.4 
+1796550436908 top              12.1 
+1796550436908 GarageBand       11.0 
+1796550436908 Google Chrome He 4.9  
+1796550438050 Processes: 612 total, 6 running, 1 stuck, 605 sleeping, 5616 threads 
+1796550438050 2026/12/06 18:47:18
+1796550438050 Load Avg: 9.35, 6.64, 5.66 
+1796550438050 CPU usage: 23.47% user, 19.46% sys, 57.5% idle 
+1796550438050 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550438050 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550438050 PhysMem: 23G used (5793M wired, 10G compressor), 76M unused.
+1796550438050 VM: 357T vsize, 6144M framework vsize, 31860624(8) swapins, 37466070(0) swapouts.
+1796550438050 Networks: packets: 280858129/406G in, 183434422/265G out.
+1796550438050 Disks: 273430620/5355G read, 114083625/2647G written.
+1796550438050 
+1796550438050 COMMAND          %CPU 
+1796550438050 com.apple.Virtua 192.8
+1796550438050 claude.exe       116.2
+1796550438050 kernel_task      42.7 
+1796550438050 WindowServer     41.3 
+1796550438050 Code Helper      33.9 
+1796550438050 Google Chrome He 19.9 
+1796550438050 top              12.1 
+1796550438050 GarageBand       10.3 
+1796550439191 Processes: 612 total, 4 running, 1 stuck, 607 sleeping, 5604 threads 
+1796550439191 2026/12/06 18:47:19
+1796550439191 Load Avg: 9.35, 6.64, 5.66 
+1796550439191 CPU usage: 23.77% user, 16.91% sys, 59.31% idle 
+1796550439191 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550439191 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550439191 PhysMem: 23G used (5579M wired, 10G compressor), 117M unused.
+1796550439191 VM: 357T vsize, 6144M framework vsize, 31860636(12) swapins, 37466070(0) swapouts.
+1796550439191 Networks: packets: 280858277/406G in, 183434570/265G out.
+1796550439191 Disks: 273449156/5355G read, 114083625/2647G written.
+1796550439191 
+1796550439191 COMMAND          %CPU 
+1796550439191 com.apple.Virtua 187.5
+1796550439191 claude.exe       89.5 
+1796550439191 WindowServer     43.9 
+1796550439191 kernel_task      36.3 
+1796550439191 Code Helper      33.0 
+1796550439191 Google Chrome    12.6 
+1796550439191 top              12.2 
+1796550439191 Google Chrome He 9.9  
+1796550440330 Processes: 612 total, 3 running, 1 stuck, 608 sleeping, 5605 threads 
+1796550440330 2026/12/06 18:47:20
+1796550440330 Load Avg: 8.76, 6.56, 5.64 
+1796550440330 CPU usage: 23.76% user, 20.17% sys, 56.5% idle 
+1796550440330 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550440330 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550440330 PhysMem: 23G used (5955M wired, 10G compressor), 65M unused.
+1796550440330 VM: 357T vsize, 6144M framework vsize, 31860640(4) swapins, 37466070(0) swapouts.
+1796550440330 Networks: packets: 280858491/406G in, 183434732/265G out.
+1796550440330 Disks: 273465864/5355G read, 114083651/2647G written.
+1796550440330 
+1796550440330 COMMAND          %CPU 
+1796550440330 com.apple.Virtua 204.5
+1796550440330 claude.exe       106.9
+1796550440330 kernel_task      47.9 
+1796550440330 WindowServer     41.0 
+1796550440330 Code Helper      34.0 
+1796550440330 top              12.1 
+1796550440330 Google Chrome He 11.8 
+1796550440330 GarageBand       10.2 
+1796550441470 Processes: 611 total, 6 running, 605 sleeping, 5599 threads 
+1796550441470 2026/12/06 18:47:21
+1796550441470 Load Avg: 8.76, 6.56, 5.64 
+1796550441470 CPU usage: 22.85% user, 17.49% sys, 59.64% idle 
+1796550441470 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550441470 MemRegions: 0 total, 0B resident, 304K private, 2673M shared.
+1796550441470 PhysMem: 23G used (5784M wired, 10G compressor), 78M unused.
+1796550441470 VM: 356T vsize, 6144M framework vsize, 31860640(0) swapins, 37466070(0) swapouts.
+1796550441470 Networks: packets: 280858646/406G in, 183434886/265G out.
+1796550441470 Disks: 273480079/5355G read, 114084256/2647G written.
+1796550441470 
+1796550441470 COMMAND          %CPU 
+1796550441470 com.apple.Virtua 182.7
+1796550441470 claude.exe       86.5 
+1796550441470 WindowServer     43.4 
+1796550441470 kernel_task      36.3 
+1796550441470 Code Helper      33.9 
+1796550441470 top              12.3 
+1796550441470 launchd          10.5 
+1796550441470 GarageBand       10.2 
+1796550442612 Processes: 612 total, 4 running, 1 stuck, 607 sleeping, 5601 threads 
+1796550442612 2026/12/06 18:47:22
+1796550442612 Load Avg: 8.76, 6.56, 5.64 
+1796550442612 CPU usage: 22.56% user, 14.7% sys, 63.36% idle 
+1796550442612 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550442612 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550442612 PhysMem: 23G used (5767M wired, 10G compressor), 62M unused.
+1796550442612 VM: 357T vsize, 6144M framework vsize, 31860640(0) swapins, 37466070(0) swapouts.
+1796550442612 Networks: packets: 280858793/406G in, 183435032/265G out.
+1796550442612 Disks: 273494844/5355G read, 114084256/2647G written.
+1796550442612 
+1796550442612 COMMAND          %CPU 
+1796550442612 com.apple.Virtua 186.2
+1796550442612 claude.exe       66.8 
+1796550442612 WindowServer     43.8 
+1796550442612 Code Helper      33.2 
+1796550442612 kernel_task      30.8 
+1796550442612 top              12.1 
+1796550442612 GarageBand       11.0 
+1796550442612 Google Chrome He 7.9  
+1796550443751 Processes: 612 total, 3 running, 1 stuck, 608 sleeping, 5579 threads 
+1796550443751 2026/12/06 18:47:23
+1796550443751 Load Avg: 8.76, 6.56, 5.64 
+1796550443751 CPU usage: 23.28% user, 20.68% sys, 56.2% idle 
+1796550443751 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550443751 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550443751 PhysMem: 23G used (5855M wired, 10G compressor), 70M unused.
+1796550443751 VM: 357T vsize, 6144M framework vsize, 31860648(8) swapins, 37466070(0) swapouts.
+1796550443751 Networks: packets: 280858937/406G in, 183435176/265G out.
+1796550443751 Disks: 273511734/5355G read, 114084256/2647G written.
+1796550443751 
+1796550443751 COMMAND          %CPU 
+1796550443751 com.apple.Virtua 188.2
+1796550443751 claude.exe       133.4
+1796550443751 WindowServer     43.4 
+1796550443751 kernel_task      40.5 
+1796550443751 Code Helper      33.7 
+1796550443751 top              12.1 
+1796550443751 Google Chrome He 11.1 
+1796550443751 GarageBand       10.1 
+1796550444998 Processes: 612 total, 4 running, 10 stuck, 598 sleeping, 5639 threads 
+1796550444998 2026/12/06 18:47:24
+1796550444998 Load Avg: 8.76, 6.56, 5.64 
+1796550444998 CPU usage: 27.63% user, 26.61% sys, 45.74% idle 
+1796550444998 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550444998 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550444998 PhysMem: 23G used (6031M wired, 10G compressor), 69M unused.
+1796550444998 VM: 357T vsize, 6144M framework vsize, 31860764(116) swapins, 37466070(0) swapouts.
+1796550444998 Networks: packets: 280859113/406G in, 183435355/265G out.
+1796550444998 Disks: 273535796/5355G read, 114084280/2647G written.
+1796550444998 
+1796550444998 COMMAND          %CPU 
+1796550444998 com.apple.Virtua 229.3
+1796550444998 claude.exe       134.6
+1796550444998 kernel_task      46.1 
+1796550444998 WindowServer     44.1 
+1796550444998 Code Helper      36.5 
+1796550444998 Google Chrome    16.6 
+1796550444998 top              14.4 
+1796550444998 GarageBand       11.0 
+1796550446166 Processes: 612 total, 4 running, 608 sleeping, 5648 threads 
+1796550446166 2026/12/06 18:47:26
+1796550446166 Load Avg: 8.46, 6.54, 5.64 
+1796550446166 CPU usage: 23.21% user, 20.47% sys, 56.30% idle 
+1796550446166 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550446166 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550446166 PhysMem: 23G used (5835M wired, 10G compressor), 95M unused.
+1796550446166 VM: 357T vsize, 6144M framework vsize, 31860764(0) swapins, 37466070(0) swapouts.
+1796550446166 Networks: packets: 280859268/406G in, 183435511/265G out.
+1796550446166 Disks: 273555976/5355G read, 114084587/2647G written.
+1796550446166 
+1796550446166 COMMAND          %CPU 
+1796550446166 com.apple.Virtua 184.1
+1796550446166 claude.exe       106.2
+1796550446166 kernel_task      64.6 
+1796550446166 WindowServer     38.5 
+1796550446166 Code Helper      31.0 
+1796550446166 top              11.1 
+1796550446166 GarageBand       9.1  
+1796550446166 Google Chrome He 7.4  
+1796550447310 Processes: 612 total, 5 running, 2 stuck, 605 sleeping, 5652 threads 
+1796550447310 2026/12/06 18:47:27
+1796550447310 Load Avg: 8.46, 6.54, 5.64 
+1796550447310 CPU usage: 24.67% user, 25.32% sys, 50.0% idle 
+1796550447310 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550447310 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550447310 PhysMem: 23G used (5692M wired, 10G compressor), 69M unused.
+1796550447310 VM: 357T vsize, 6144M framework vsize, 31861395(631) swapins, 37466070(0) swapouts.
+1796550447310 Networks: packets: 280859426/406G in, 183435676/265G out.
+1796550447310 Disks: 273578620/5355G read, 114084589/2647G written.
+1796550447310 
+1796550447310 COMMAND          %CPU 
+1796550447310 com.apple.Virtua 200.1
+1796550447310 claude.exe       172.0
+1796550447310 kernel_task      50.2 
+1796550447310 WindowServer     40.8 
+1796550447310 Code Helper      33.3 
+1796550447310 iTerm2           14.6 
+1796550447310 top              14.0 
+1796550447310 GarageBand       9.7  
+1796550448455 Processes: 612 total, 5 running, 607 sleeping, 5663 threads 
+1796550448455 2026/12/06 18:47:28
+1796550448455 Load Avg: 8.46, 6.54, 5.64 
+1796550448455 CPU usage: 25.98% user, 40.83% sys, 33.18% idle 
+1796550448455 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550448455 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550448455 PhysMem: 23G used (5655M wired, 10G compressor), 78M unused.
+1796550448455 VM: 357T vsize, 6144M framework vsize, 31861415(20) swapins, 37466070(0) swapouts.
+1796550448455 Networks: packets: 280859624/406G in, 183435855/265G out.
+1796550448455 Disks: 273613979/5355G read, 114084594/2647G written.
+1796550448455 
+1796550448455 COMMAND          %CPU 
+1796550448455 claude.exe       351.0
+1796550448455 com.apple.Virtua 223.9
+1796550448455 kernel_task      68.2 
+1796550448455 WindowServer     37.9 
+1796550448455 Code Helper      33.8 
+1796550448455 top              12.5 
+1796550448455 GarageBand       9.5  
+1796550448455 iTerm2           8.5  
+1796550449602 Processes: 606 total, 3 running, 603 sleeping, 5659 threads 
+1796550449602 2026/12/06 18:47:29
+1796550449602 Load Avg: 8.46, 6.54, 5.64 
+1796550449602 CPU usage: 27.70% user, 43.3% sys, 29.25% idle 
+1796550449602 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550449602 MemRegions: 0 total, 0B resident, 304K private, 2673M shared.
+1796550449602 PhysMem: 23G used (5862M wired, 10G compressor), 71M unused.
+1796550449602 VM: 354T vsize, 6144M framework vsize, 31861423(8) swapins, 37466070(0) swapouts.
+1796550449602 Networks: packets: 280859785/406G in, 183436018/265G out.
+1796550449602 Disks: 273627787/5355G read, 114084610/2647G written.
+1796550449602 
+1796550449602 COMMAND          %CPU 
+1796550449602 com.apple.Virtua 225.2
+1796550449602 kernel_task      65.1 
+1796550449602 WindowServer     40.0 
+1796550449602 Code Helper      34.2 
+1796550449602 top              12.7 
+1796550449602 GarageBand       9.4  
+1796550449602 claude.exe       9.0  
+1796550449602 iTerm2           9.0  
+1796550450743 Processes: 607 total, 5 running, 602 sleeping, 5654 threads 
+1796550450743 2026/12/06 18:47:30
+1796550450743 Load Avg: 8.10, 6.49, 5.63 
+1796550450743 CPU usage: 24.75% user, 10.93% sys, 64.30% idle 
+1796550450743 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550450743 MemRegions: 30 total, 448K resident, 304K private, 2673M shared.
+1796550450743 PhysMem: 23G used (5738M wired, 10G compressor), 72M unused.
+1796550450743 VM: 355T vsize, 6144M framework vsize, 31861435(12) swapins, 37466070(0) swapouts.
+1796550450743 Networks: packets: 280859943/406G in, 183436166/265G out.
+1796550450743 Disks: 273628648/5355G read, 114084659/2647G written.
+1796550450743 
+1796550450743 COMMAND          %CPU 
+1796550450743 com.apple.Virtua 194.1
+1796550450743 WindowServer     45.7 
+1796550450743 Code Helper      34.4 
+1796550450743 duetexpertd      33.8 
+1796550450743 kernel_task      32.5 
+1796550450743 iTerm2           13.8 
+1796550450743 top              12.0 
+1796550450743 GarageBand       11.0 
+1796550451890 Processes: 608 total, 17 running, 591 sleeping, 5678 threads 
+1796550451890 2026/12/06 18:47:31
+1796550451890 Load Avg: 8.10, 6.49, 5.63 
+1796550451890 CPU usage: 29.41% user, 11.1% sys, 59.57% idle 
+1796550451890 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550451890 MemRegions: 80 total, 2432K resident, 304K private, 2674M shared.
+1796550451890 PhysMem: 23G used (5692M wired, 10G compressor), 93M unused.
+1796550451890 VM: 355T vsize, 6144M framework vsize, 31861479(44) swapins, 37466070(0) swapouts.
+1796550451890 Networks: packets: 280860109/406G in, 183436331/265G out.
+1796550451890 Disks: 273629772/5355G read, 114084663/2647G written.
+1796550451890 
+1796550451890 COMMAND          %CPU 
+1796550451890 com.apple.Virtua 187.9
+1796550451890 duetexpertd      77.4 
+1796550451890 WindowServer     44.2 
+1796550451890 Code Helper      33.9 
+1796550451890 kernel_task      17.8 
+1796550451890 iTerm2           13.5 
+1796550451890 top              12.5 
+1796550451890 GarageBand       10.5 
+1796550453037 Processes: 608 total, 6 running, 602 sleeping, 5712 threads 
+1796550453037 2026/12/06 18:47:33
+1796550453037 Load Avg: 8.10, 6.49, 5.63 
+1796550453037 CPU usage: 31.93% user, 11.74% sys, 56.31% idle 
+1796550453037 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550453037 MemRegions: 30 total, 448K resident, 304K private, 2674M shared.
+1796550453037 PhysMem: 23G used (5782M wired, 10G compressor), 111M unused.
+1796550453037 VM: 355T vsize, 6144M framework vsize, 31861567(88) swapins, 37466070(0) swapouts.
+1796550453037 Networks: packets: 280860323/406G in, 183436537/265G out.
+1796550453037 Disks: 273632025/5355G read, 114085263/2647G written.
+1796550453037 
+1796550453037 COMMAND          %CPU 
+1796550453037 com.apple.Virtua 197.0
+1796550453037 duetexpertd      68.4 
+1796550453037 WindowServer     45.1 
+1796550453037 Code Helper      34.7 
+1796550453037 kernel_task      30.4 
+1796550453037 WeatherWidget    17.0 
+1796550453037 top              12.5 
+1796550453037 GarageBand       10.9 
+1796550454189 Processes: 608 total, 8 running, 600 sleeping, 5745 threads 
+1796550454189 2026/12/06 18:47:34
+1796550454189 Load Avg: 8.10, 6.49, 5.63 
+1796550454189 CPU usage: 30.81% user, 11.27% sys, 57.90% idle 
+1796550454189 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550454189 MemRegions: 30 total, 448K resident, 304K private, 2674M shared.
+1796550454189 PhysMem: 23G used (5833M wired, 10G compressor), 161M unused.
+1796550454189 VM: 355T vsize, 6144M framework vsize, 31861627(60) swapins, 37466070(0) swapouts.
+1796550454189 Networks: packets: 280860505/406G in, 183436715/265G out.
+1796550454189 Disks: 273632890/5355G read, 114085365/2647G written.
+1796550454189 
+1796550454189 COMMAND          %CPU 
+1796550454189 com.apple.Virtua 197.0
+1796550454189 duetexpertd      83.9 
+1796550454189 WindowServer     46.0 
+1796550454189 Code Helper      34.0 
+1796550454189 kernel_task      29.8 
+1796550454189 top              12.7 
+1796550454189 iTerm2           12.0 
+1796550454189 GarageBand       10.8 
+1796550455334 Processes: 608 total, 3 running, 1 stuck, 604 sleeping, 5752 threads 
+1796550455334 2026/12/06 18:47:35
+1796550455334 Load Avg: 7.93, 6.48, 5.63 
+1796550455334 CPU usage: 23.13% user, 8.5% sys, 68.81% idle 
+1796550455334 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550455334 MemRegions: 30 total, 448K resident, 304K private, 2674M shared.
+1796550455334 PhysMem: 23G used (5647M wired, 10G compressor), 139M unused.
+1796550455334 VM: 355T vsize, 6144M framework vsize, 31861651(24) swapins, 37466070(0) swapouts.
+1796550455334 Networks: packets: 280860670/406G in, 183436881/265G out.
+1796550455334 Disks: 273633947/5355G read, 114085517/2647G written.
+1796550455334 
+1796550455334 COMMAND          %CPU 
+1796550455334 com.apple.Virtua 194.1
+1796550455334 WindowServer     43.2 
+1796550455334 Code Helper      33.9 
+1796550455334 kernel_task      13.5 
+1796550455334 top              12.1 
+1796550455334 iTerm2           10.3 
+1796550455334 GarageBand       9.9  
+1796550455334 claude.exe       6.1  
+1796550456477 Processes: 617 total, 5 running, 3 stuck, 609 sleeping, 5804 threads 
+1796550456477 2026/12/06 18:47:36
+1796550456477 Load Avg: 7.93, 6.48, 5.63 
+1796550456477 CPU usage: 28.37% user, 17.33% sys, 54.29% idle 
+1796550456477 SharedLibs: 509M resident, 123M data, 88M linkedit.
+1796550456477 MemRegions: 399 total, 12M resident, 304K private, 2679M shared.
+1796550456477 PhysMem: 23G used (5672M wired, 10G compressor), 166M unused.
+1796550456477 VM: 359T vsize, 6144M framework vsize, 31862518(867) swapins, 37466070(0) swapouts.
+1796550456477 Networks: packets: 280860831/406G in, 183437043/265G out.
+1796550456477 Disks: 273641600/5356G read, 114085602/2647G written.
+1796550456477 
+1796550456477 COMMAND          %CPU 
+1796550456477 com.apple.Virtua 189.7
+1796550456477 WindowServer     44.4 
+1796550456477 Code Helper      33.4 
+1796550456477 kernel_task      19.2 
+1796550456477 top              12.2 
+1796550456477 GarageBand       10.6 
+1796550456477 iTerm2           8.9  
+1796550456477 launchservicesd  5.2  
+1796550457640 Processes: 614 total, 5 running, 609 sleeping, 5802 threads 
+1796550457640 2026/12/06 18:47:37
+1796550457640 Load Avg: 7.93, 6.48, 5.63 
+1796550457640 CPU usage: 21.61% user, 12.95% sys, 65.43% idle 
+1796550457640 SharedLibs: 525M resident, 124M data, 90M linkedit.
+1796550457640 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550457640 PhysMem: 23G used (5858M wired, 10G compressor), 117M unused.
+1796550457640 VM: 357T vsize, 6144M framework vsize, 31862618(100) swapins, 37466070(0) swapouts.
+1796550457640 Networks: packets: 280860987/406G in, 183437207/265G out.
+1796550457640 Disks: 273647218/5356G read, 114085605/2647G written.
+1796550457640 
+1796550457640 COMMAND          %CPU 
+1796550457640 com.apple.Virtua 181.8
+1796550457640 WindowServer     44.6 
+1796550457640 Code Helper      33.2 
+1796550457640 kernel_task      21.2 
+1796550457640 top              12.3 
+1796550457640 GarageBand       9.9  
+1796550457640 iTerm2           8.2  
+1796550457640 Google Chrome He 7.0  
+1796550458787 Processes: 614 total, 4 running, 610 sleeping, 5814 threads 
+1796550458787 2026/12/06 18:47:38
+1796550458787 Load Avg: 7.93, 6.48, 5.63 
+1796550458787 CPU usage: 23.14% user, 13.20% sys, 63.64% idle 
+1796550458787 SharedLibs: 525M resident, 124M data, 90M linkedit.
+1796550458787 MemRegions: 211 total, 44M resident, 304K private, 2679M shared.
+1796550458787 PhysMem: 23G used (5786M wired, 10G compressor), 110M unused.
+1796550458787 VM: 357T vsize, 6144M framework vsize, 31862634(16) swapins, 37466070(0) swapouts.
+1796550458787 Networks: packets: 280861214/406G in, 183437427/265G out.
+1796550458787 Disks: 273652778/5356G read, 114085611/2647G written.
+1796550458787 
+1796550458787 COMMAND          %CPU 
+1796550458787 com.apple.Virtua 182.9
+1796550458787 WindowServer     42.8 
+1796550458787 Code Helper      33.9 
+1796550458787 kernel_task      15.8 
+1796550458787 top              14.0 
+1796550458787 GarageBand       10.0 
+1796550458787 iTerm2           7.7  
+1796550458787 Google Chrome He 5.7  
+1796550459930 Processes: 614 total, 5 running, 609 sleeping, 5768 threads 
+1796550459930 2026/12/06 18:47:39
+1796550459930 Load Avg: 7.93, 6.48, 5.63 
+1796550459930 CPU usage: 27.81% user, 12.72% sys, 59.46% idle 
+1796550459930 SharedLibs: 525M resident, 124M data, 90M linkedit.
+1796550459930 MemRegions: 123 total, 2608K resident, 304K private, 2679M shared.
+1796550459930 PhysMem: 23G used (5659M wired, 10G compressor), 241M unused.
+1796550459930 VM: 357T vsize, 6144M framework vsize, 31862722(88) swapins, 37466070(0) swapouts.
+1796550459930 Networks: packets: 280861363/406G in, 183437576/265G out.
+1796550459930 Disks: 273660665/5356G read, 114085613/2647G written.
+1796550459930 
+1796550459930 COMMAND          %CPU 
+1796550459930 com.apple.Virtua 188.9
+1796550459930 steam_osx        60.3 
+1796550459930 WindowServer     43.8 
+1796550459930 Code Helper      33.7 
+1796550459930 kernel_task      16.9 
+1796550459930 top              12.2 
+1796550459930 GarageBand       10.4 
+1796550459930 iTerm2           8.6  
+1796550461074 Processes: 614 total, 6 running, 1 stuck, 607 sleeping, 5741 threads 
+1796550461074 2026/12/06 18:47:41
+1796550461074 Load Avg: 9.86, 6.91, 5.78 
+1796550461074 CPU usage: 35.54% user, 28.83% sys, 35.61% idle 
+1796550461074 SharedLibs: 525M resident, 124M data, 90M linkedit.
+1796550461074 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550461074 PhysMem: 23G used (5665M wired, 9855M compressor), 137M unused.
+1796550461074 VM: 357T vsize, 6144M framework vsize, 31862834(112) swapins, 37466070(0) swapouts.
+1796550461074 Networks: packets: 280861505/406G in, 183437718/265G out.
+1796550461074 Disks: 273667025/5356G read, 114085627/2647G written.
+1796550461074 
+1796550461074 COMMAND          %CPU 
+1796550461074 com.apple.Virtua 208.0
+1796550461074 kernel_task      98.7 
+1796550461074 steam_osx        96.9 
+1796550461074 Google Chrome He 47.9 
+1796550461074 du               47.4 
+1796550461074 Google Chrome He 47.1 
+1796550461074 WindowServer     43.1 
+1796550461074 Code Helper      34.1 
+1796550462215 Processes: 614 total, 4 running, 2 stuck, 608 sleeping, 5717 threads 
+1796550462215 2026/12/06 18:47:42
+1796550462215 Load Avg: 9.86, 6.91, 5.78 
+1796550462215 CPU usage: 33.8% user, 16.91% sys, 50.0% idle 
+1796550462215 SharedLibs: 525M resident, 124M data, 90M linkedit.
+1796550462215 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550462215 PhysMem: 23G used (5876M wired, 9965M compressor), 72M unused.
+1796550462215 VM: 357T vsize, 6144M framework vsize, 31862854(20) swapins, 37466070(0) swapouts.
+1796550462215 Networks: packets: 280861660/406G in, 183437872/265G out.
+1796550462215 Disks: 273673807/5356G read, 114085889/2647G written.
+1796550462215 
+1796550462215 COMMAND          %CPU 
+1796550462215 com.apple.Virtua 193.8
+1796550462215 steam_osx        97.3 
+1796550462215 du               45.5 
+1796550462215 WindowServer     44.0 
+1796550462215 kernel_task      36.6 
+1796550462215 Code Helper      34.6 
+1796550462215 Google Chrome He 29.8 
+1796550462215 Google Chrome He 28.4 
+1796550463354 Processes: 610 total, 5 running, 605 sleeping, 5681 threads 
+1796550463354 2026/12/06 18:47:43
+1796550463354 Load Avg: 9.86, 6.91, 5.78 
+1796550463354 CPU usage: 29.0% user, 13.79% sys, 57.19% idle 
+1796550463354 SharedLibs: 525M resident, 124M data, 90M linkedit.
+1796550463354 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550463354 PhysMem: 23G used (5647M wired, 9858M compressor), 69M unused.
+1796550463354 VM: 356T vsize, 6144M framework vsize, 31862866(12) swapins, 37466070(0) swapouts.
+1796550463354 Networks: packets: 280861837/406G in, 183438061/265G out.
+1796550463354 Disks: 273678783/5356G read, 114085894/2647G written.
+1796550463354 
+1796550463354 COMMAND          %CPU 
+1796550463354 com.apple.Virtua 191.0
+1796550463354 steam_osx        99.8 
+1796550463354 WindowServer     42.6 
+1796550463354 Code Helper      33.5 
+1796550463354 kernel_task      20.8 
+1796550463354 claude.exe       14.2 
+1796550463354 top              12.2 
+1796550463354 GarageBand       10.5 
+1796550464499 Processes: 610 total, 4 running, 1 stuck, 605 sleeping, 5620 threads 
+1796550464499 2026/12/06 18:47:44
+1796550464499 Load Avg: 9.86, 6.91, 5.78 
+1796550464499 CPU usage: 28.50% user, 9.45% sys, 62.3% idle 
+1796550464499 SharedLibs: 525M resident, 124M data, 90M linkedit.
+1796550464499 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550464499 PhysMem: 23G used (5671M wired, 9790M compressor), 69M unused.
+1796550464499 VM: 356T vsize, 6144M framework vsize, 31862870(4) swapins, 37466070(0) swapouts.
+1796550464499 Networks: packets: 280861988/406G in, 183438213/265G out.
+1796550464499 Disks: 273678791/5356G read, 114085895/2647G written.
+1796550464499 
+1796550464499 COMMAND          %CPU 
+1796550464499 com.apple.Virtua 184.9
+1796550464499 steam_osx        100.3
+1796550464499 WindowServer     44.2 
+1796550464499 Code Helper      33.8 
+1796550464499 kernel_task      12.7 
+1796550464499 iTerm2           12.6 
+1796550464499 top              12.5 
+1796550464499 GarageBand       10.5 
+1796550465649 Processes: 611 total, 6 running, 605 sleeping, 5732 threads 
+1796550465649 2026/12/06 18:47:45
+1796550465649 Load Avg: 9.79, 6.94, 5.80 
+1796550465649 CPU usage: 31.96% user, 13.97% sys, 54.5% idle 
+1796550465649 SharedLibs: 525M resident, 124M data, 90M linkedit.
+1796550465649 MemRegions: 320 total, 64M resident, 304K private, 2679M shared.
+1796550465649 PhysMem: 23G used (5840M wired, 10G compressor), 76M unused.
+1796550465649 VM: 356T vsize, 6144M framework vsize, 31862986(116) swapins, 37466070(0) swapouts.
+1796550465649 Networks: packets: 280862184/406G in, 183438406/265G out.
+1796550465649 Disks: 273678877/5356G read, 114085962/2647G written.
+1796550465649 
+1796550465649 COMMAND          %CPU 
+1796550465649 com.apple.Virtua 204.2
+1796550465649 steam_osx        98.9 
+1796550465649 WindowServer     43.6 
+1796550465649 Code Helper      31.8 
+1796550465649 kernel_task      26.8 
+1796550465649 top              12.5 
+1796550465649 iTerm2           11.4 
+1796550465649 GarageBand       10.3 
+1796550466794 Processes: 610 total, 4 running, 606 sleeping, 5721 threads 
+1796550466794 2026/12/06 18:47:46
+1796550466794 Load Avg: 9.79, 6.94, 5.80 
+1796550466794 CPU usage: 29.45% user, 9.40% sys, 61.13% idle 
+1796550466794 SharedLibs: 525M resident, 124M data, 90M linkedit.
+1796550466794 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550466794 PhysMem: 23G used (5792M wired, 10G compressor), 151M unused.
+1796550466794 VM: 356T vsize, 6144M framework vsize, 31863006(20) swapins, 37466070(0) swapouts.
+1796550466794 Networks: packets: 280862359/406G in, 183438580/265G out.
+1796550466794 Disks: 273678924/5356G read, 114085994/2647G written.
+1796550466794 
+1796550466794 COMMAND          %CPU 
+1796550466794 com.apple.Virtua 188.9
+1796550466794 steam_osx        100.2
+1796550466794 WindowServer     45.1 
+1796550466794 Code Helper      33.7 
+1796550466794 kernel_task      15.8 
+1796550466794 iTerm2           13.5 
+1796550466794 top              12.4 
+1796550466794 GarageBand       10.3 
+1796550467941 Processes: 609 total, 5 running, 604 sleeping, 5722 threads 
+1796550467941 2026/12/06 18:47:47
+1796550467941 Load Avg: 9.79, 6.94, 5.80 
+1796550467941 CPU usage: 29.32% user, 9.35% sys, 61.31% idle 
+1796550467941 SharedLibs: 525M resident, 124M data, 90M linkedit.
+1796550467941 MemRegions: 0 total, 0B resident, 304K private, 2679M shared.
+1796550467941 PhysMem: 23G used (5648M wired, 10G compressor), 160M unused.
+1796550467941 VM: 355T vsize, 6144M framework vsize, 31863078(72) swapins, 37466070(0) swapouts.
+1796550467941 Networks: packets: 280862528/406G in, 183438749/265G out.
+1796550467941 Disks: 273678966/5356G read, 114085994/2647G written.
+1796550467941 
+1796550467941 COMMAND          %CPU 
+1796550467941 com.apple.Virtua 192.1
+1796550467941 steam_osx        100.1
+1796550467941 WindowServer     44.2 
+1796550467941 Code Helper      34.1 
+1796550467941 top              12.5 
+1796550467941 iTerm2           11.6 
+1796550467941 kernel_task      10.0 
+1796550467941 GarageBand       10.0 
+1796550469106 Processes: 610 total, 4 running, 606 sleeping, 5724 threads 
+1796550469106 2026/12/06 18:47:49
+1796550469106 Load Avg: 9.79, 6.94, 5.80 
+1796550469106 CPU usage: 38.32% user, 14.23% sys, 47.44% idle 
+1796550469106 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550469106 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550469106 PhysMem: 23G used (5665M wired, 10G compressor), 148M unused.
+1796550469106 VM: 356T vsize, 6144M framework vsize, 31868722(5644) swapins, 37466070(0) swapouts.
+1796550469106 Networks: packets: 280862707/406G in, 183438927/265G out.
+1796550469106 Disks: 273683181/5356G read, 114086006/2647G written.
+1796550469106 
+1796550469106 COMMAND          %CPU 
+1796550469106 com.apple.Virtua 270.5
+1796550469106 steam_osx        99.2 
+1796550469106 WindowServer     42.4 
+1796550469106 Code Helper      34.7 
+1796550469106 kernel_task      21.7 
+1796550469106 top              12.1 
+1796550469106 GarageBand       10.4 
+1796550469106 claude.exe       10.0 
+1796550470254 Processes: 610 total, 8 running, 602 sleeping, 5723 threads 
+1796550470254 2026/12/06 18:47:50
+1796550470254 Load Avg: 9.65, 6.96, 5.82 
+1796550470254 CPU usage: 32.7% user, 11.51% sys, 56.40% idle 
+1796550470254 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550470254 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550470254 PhysMem: 23G used (5887M wired, 10G compressor), 145M unused.
+1796550470254 VM: 356T vsize, 6144M framework vsize, 31868781(59) swapins, 37466070(0) swapouts.
+1796550470254 Networks: packets: 280862858/406G in, 183439081/265G out.
+1796550470254 Disks: 273683216/5356G read, 114086011/2647G written.
+1796550470254 
+1796550470254 COMMAND          %CPU 
+1796550470254 com.apple.Virtua 194.7
+1796550470254 steam_osx        100.4
+1796550470254 WindowServer     44.5 
+1796550470254 Code Helper      33.8 
+1796550470254 kernel_task      20.2 
+1796550470254 top              14.3 
+1796550470254 iTerm2           12.6 
+1796550470254 GarageBand       10.1 
+1796550471397 Processes: 611 total, 16 running, 595 sleeping, 5732 threads 
+1796550471397 2026/12/06 18:47:51
+1796550471397 Load Avg: 9.65, 6.96, 5.82 
+1796550471397 CPU usage: 30.60% user, 11.50% sys, 57.89% idle 
+1796550471397 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550471397 MemRegions: 241 total, 45M resident, 304K private, 2679M shared.
+1796550471397 PhysMem: 23G used (5652M wired, 10G compressor), 86M unused.
+1796550471397 VM: 356T vsize, 6144M framework vsize, 31868809(28) swapins, 37466070(0) swapouts.
+1796550471397 Networks: packets: 280863038/406G in, 183439259/265G out.
+1796550471397 Disks: 273683334/5356G read, 114086497/2647G written.
+1796550471397 
+1796550471397 COMMAND          %CPU 
+1796550471397 com.apple.Virtua 189.8
+1796550471397 steam_osx        99.3 
+1796550471397 WindowServer     43.6 
+1796550471397 Code Helper      33.4 
+1796550471397 top              12.2 
+1796550471397 kernel_task      11.7 
+1796550471397 iTerm2           11.5 
+1796550471397 launchd          11.2 
+1796550472538 Processes: 609 total, 5 running, 604 sleeping, 5713 threads 
+1796550472538 2026/12/06 18:47:52
+1796550472538 Load Avg: 9.65, 6.96, 5.82 
+1796550472538 CPU usage: 30.84% user, 9.74% sys, 59.40% idle 
+1796550472538 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550472538 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550472538 PhysMem: 23G used (5686M wired, 10G compressor), 158M unused.
+1796550472538 VM: 355T vsize, 6144M framework vsize, 31868817(8) swapins, 37466070(0) swapouts.
+1796550472538 Networks: packets: 280863201/406G in, 183439424/265G out.
+1796550472538 Disks: 273683348/5356G read, 114086503/2647G written.
+1796550472538 
+1796550472538 COMMAND          %CPU 
+1796550472538 com.apple.Virtua 192.1
+1796550472538 steam_osx        99.8 
+1796550472538 WindowServer     44.5 
+1796550472538 Code Helper      34.0 
+1796550472538 top              12.1 
+1796550472538 iTerm2           11.5 
+1796550472538 kernel_task      10.8 
+1796550472538 GarageBand       10.3 
+1796550473682 Processes: 609 total, 5 running, 604 sleeping, 5701 threads 
+1796550473682 2026/12/06 18:47:53
+1796550473682 Load Avg: 9.65, 6.96, 5.82 
+1796550473682 CPU usage: 31.80% user, 10.94% sys, 57.24% idle 
+1796550473682 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550473682 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550473682 PhysMem: 23G used (5841M wired, 10G compressor), 63M unused.
+1796550473682 VM: 355T vsize, 6144M framework vsize, 31868833(16) swapins, 37466070(0) swapouts.
+1796550473682 Networks: packets: 280863363/406G in, 183439588/265G out.
+1796550473682 Disks: 273683365/5356G read, 114086506/2647G written.
+1796550473682 
+1796550473682 COMMAND          %CPU 
+1796550473682 com.apple.Virtua 188.3
+1796550473682 steam_osx        100.4
+1796550473682 WindowServer     44.4 
+1796550473682 Code Helper      34.9 
+1796550473682 kernel_task      15.0 
+1796550473682 top              12.5 
+1796550473682 GarageBand       10.7 
+1796550473682 iTerm2           9.5  
+1796550474823 Processes: 609 total, 7 running, 602 sleeping, 5699 threads 
+1796550474823 2026/12/06 18:47:54
+1796550474823 Load Avg: 9.65, 6.96, 5.82 
+1796550474823 CPU usage: 30.86% user, 10.36% sys, 58.77% idle 
+1796550474823 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550474823 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550474823 PhysMem: 23G used (5788M wired, 10G compressor), 67M unused.
+1796550474823 VM: 355T vsize, 6144M framework vsize, 31868869(36) swapins, 37466070(0) swapouts.
+1796550474823 Networks: packets: 280863534/406G in, 183439756/265G out.
+1796550474823 Disks: 273683452/5356G read, 114086513/2647G written.
+1796550474823 
+1796550474823 COMMAND          %CPU 
+1796550474823 com.apple.Virtua 192.9
+1796550474823 steam_osx        99.3 
+1796550474823 WindowServer     43.8 
+1796550474823 Code Helper      33.7 
+1796550474823 kernel_task      15.7 
+1796550474823 claude.exe       13.5 
+1796550474823 iTerm2           12.6 
+1796550474823 top              12.0 
+1796550475965 Processes: 609 total, 5 running, 604 sleeping, 5697 threads 
+1796550475965 2026/12/06 18:47:55
+1796550475965 Load Avg: 9.92, 7.06, 5.86 
+1796550475965 CPU usage: 32.0% user, 10.56% sys, 57.42% idle 
+1796550475965 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550475965 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550475965 PhysMem: 23G used (5640M wired, 10G compressor), 192M unused.
+1796550475965 VM: 355T vsize, 6144M framework vsize, 31868945(76) swapins, 37466070(0) swapouts.
+1796550475965 Networks: packets: 280863692/406G in, 183439916/265G out.
+1796550475965 Disks: 273683503/5356G read, 114086516/2647G written.
+1796550475965 
+1796550475965 COMMAND          %CPU 
+1796550475965 com.apple.Virtua 196.1
+1796550475965 steam_osx        100.2
+1796550475965 WindowServer     43.1 
+1796550475965 Code Helper      34.0 
+1796550475965 top              12.3 
+1796550475965 kernel_task      11.5 
+1796550475965 GarageBand       10.7 
+1796550475965 iTerm2           9.4  
+1796550477112 Processes: 608 total, 3 running, 605 sleeping, 5687 threads 
+1796550477112 2026/12/06 18:47:57
+1796550477112 Load Avg: 9.92, 7.06, 5.86 
+1796550477112 CPU usage: 28.11% user, 9.22% sys, 62.65% idle 
+1796550477112 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550477112 MemRegions: 0 total, 0B resident, 304K private, 2679M shared.
+1796550477112 PhysMem: 23G used (5670M wired, 10G compressor), 91M unused.
+1796550477112 VM: 355T vsize, 6144M framework vsize, 31868953(8) swapins, 37466070(0) swapouts.
+1796550477112 Networks: packets: 280863863/406G in, 183440085/265G out.
+1796550477112 Disks: 273683520/5356G read, 114086524/2647G written.
+1796550477112 
+1796550477112 COMMAND          %CPU 
+1796550477112 com.apple.Virtua 181.8
+1796550477112 steam_osx        99.8 
+1796550477112 WindowServer     43.7 
+1796550477112 Code Helper      34.4 
+1796550477112 iTerm2           14.6 
+1796550477112 top              12.4 
+1796550477112 GarageBand       10.2 
+1796550477112 kernel_task      9.3  
+1796550478255 Processes: 609 total, 8 running, 601 sleeping, 5689 threads 
+1796550478255 2026/12/06 18:47:58
+1796550478255 Load Avg: 9.92, 7.06, 5.86 
+1796550478255 CPU usage: 29.42% user, 10.98% sys, 59.58% idle 
+1796550478255 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550478255 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550478255 PhysMem: 23G used (5842M wired, 10G compressor), 68M unused.
+1796550478255 VM: 355T vsize, 6144M framework vsize, 31868961(8) swapins, 37466070(0) swapouts.
+1796550478255 Networks: packets: 280864009/406G in, 183440231/265G out.
+1796550478255 Disks: 273683541/5356G read, 114086551/2647G written.
+1796550478255 
+1796550478255 COMMAND          %CPU 
+1796550478255 com.apple.Virtua 190.7
+1796550478255 steam_osx        99.3 
+1796550478255 WindowServer     44.4 
+1796550478255 Code Helper      33.5 
+1796550478255 kernel_task      20.9 
+1796550478255 top              12.1 
+1796550478255 iTerm2           12.0 
+1796550478255 GarageBand       10.3 
+1796550479401 Processes: 609 total, 4 running, 605 sleeping, 5681 threads 
+1796550479401 2026/12/06 18:47:59
+1796550479401 Load Avg: 9.92, 7.06, 5.86 
+1796550479401 CPU usage: 28.11% user, 9.7% sys, 62.80% idle 
+1796550479401 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550479401 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550479401 PhysMem: 23G used (5647M wired, 10G compressor), 90M unused.
+1796550479401 VM: 355T vsize, 6144M framework vsize, 31868969(8) swapins, 37466070(0) swapouts.
+1796550479401 Networks: packets: 280864148/406G in, 183440370/265G out.
+1796550479401 Disks: 273683550/5356G read, 114086551/2647G written.
+1796550479401 
+1796550479401 COMMAND          %CPU 
+1796550479401 com.apple.Virtua 182.0
+1796550479401 steam_osx        99.8 
+1796550479401 WindowServer     44.4 
+1796550479401 Code Helper      34.0 
+1796550479401 iTerm2           13.4 
+1796550479401 top              12.6 
+1796550479401 kernel_task      11.8 
+1796550479401 GarageBand       10.2 
+1796550480571 Processes: 609 total, 4 running, 605 sleeping, 5617 threads 
+1796550480571 2026/12/06 18:48:00
+1796550480571 Load Avg: 9.36, 6.99, 5.84 
+1796550480571 CPU usage: 28.86% user, 9.94% sys, 61.19% idle 
+1796550480571 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550480571 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550480571 PhysMem: 23G used (5671M wired, 10G compressor), 65M unused.
+1796550480571 VM: 355T vsize, 6144M framework vsize, 31869025(56) swapins, 37466070(0) swapouts.
+1796550480571 Networks: packets: 280864295/406G in, 183440516/265G out.
+1796550480571 Disks: 273683579/5356G read, 114086554/2647G written.
+1796550480571 
+1796550480571 COMMAND          %CPU 
+1796550480571 com.apple.Virtua 195.4
+1796550480571 steam_osx        99.9 
+1796550480571 WindowServer     44.0 
+1796550480571 Code Helper      33.7 
+1796550480571 top              12.5 
+1796550480571 iTerm2           12.3 
+1796550480571 kernel_task      10.8 
+1796550480571 GarageBand       10.4 
+1796550481719 Processes: 609 total, 4 running, 605 sleeping, 5601 threads 
+1796550481719 2026/12/06 18:48:01
+1796550481719 Load Avg: 9.36, 6.99, 5.84 
+1796550481719 CPU usage: 28.86% user, 10.53% sys, 60.60% idle 
+1796550481719 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550481719 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550481719 PhysMem: 23G used (5871M wired, 10G compressor), 63M unused.
+1796550481719 VM: 355T vsize, 6144M framework vsize, 31869029(4) swapins, 37466070(0) swapouts.
+1796550481719 Networks: packets: 280864460/406G in, 183440682/265G out.
+1796550481719 Disks: 273683620/5356G read, 114086587/2647G written.
+1796550481719 
+1796550481719 COMMAND          %CPU 
+1796550481719 com.apple.Virtua 183.5
+1796550481719 steam_osx        99.9 
+1796550481719 WindowServer     44.0 
+1796550481719 Code Helper      33.8 
+1796550481719 kernel_task      19.8 
+1796550481719 top              14.0 
+1796550481719 iTerm2           12.0 
+1796550481719 GarageBand       10.3 
+1796550482868 Processes: 609 total, 6 running, 603 sleeping, 5616 threads 
+1796550482868 2026/12/06 18:48:02
+1796550482868 Load Avg: 9.36, 6.99, 5.84 
+1796550482868 CPU usage: 28.64% user, 10.23% sys, 61.11% idle 
+1796550482868 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550482868 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550482868 PhysMem: 23G used (5797M wired, 10G compressor), 60M unused.
+1796550482868 VM: 355T vsize, 6144M framework vsize, 31869045(16) swapins, 37466070(0) swapouts.
+1796550482868 Networks: packets: 280864627/406G in, 183440847/265G out.
+1796550482868 Disks: 273683663/5356G read, 114086589/2647G written.
+1796550482868 
+1796550482868 COMMAND          %CPU 
+1796550482868 com.apple.Virtua 188.4
+1796550482868 steam_osx        99.7 
+1796550482868 WindowServer     44.0 
+1796550482868 Code Helper      33.7 
+1796550482868 kernel_task      15.9 
+1796550482868 top              12.5 
+1796550482868 iTerm2           12.2 
+1796550482868 GarageBand       10.1 
+1796550484013 Processes: 609 total, 5 running, 604 sleeping, 5620 threads 
+1796550484013 2026/12/06 18:48:04
+1796550484013 Load Avg: 9.36, 6.99, 5.84 
+1796550484013 CPU usage: 27.92% user, 9.18% sys, 62.89% idle 
+1796550484013 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550484013 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550484013 PhysMem: 23G used (5619M wired, 10G compressor), 96M unused.
+1796550484013 VM: 355T vsize, 6144M framework vsize, 31869045(0) swapins, 37466070(0) swapouts.
+1796550484013 Networks: packets: 280864814/406G in, 183441034/265G out.
+1796550484013 Disks: 273683733/5356G read, 114086589/2647G written.
+1796550484013 
+1796550484013 COMMAND          %CPU 
+1796550484013 com.apple.Virtua 184.1
+1796550484013 steam_osx        99.8 
+1796550484013 WindowServer     43.8 
+1796550484013 Code Helper      33.0 
+1796550484013 iTerm2           13.3 
+1796550484013 top              12.5 
+1796550484013 GarageBand       10.5 
+1796550484013 kernel_task      10.3 
+1796550485155 Processes: 608 total, 5 running, 603 sleeping, 5620 threads 
+1796550485155 2026/12/06 18:48:05
+1796550485155 Load Avg: 9.36, 6.99, 5.84 
+1796550485155 CPU usage: 28.79% user, 9.17% sys, 62.2% idle 
+1796550485155 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550485155 MemRegions: 0 total, 0B resident, 304K private, 2679M shared.
+1796550485155 PhysMem: 23G used (5649M wired, 10G compressor), 132M unused.
+1796550485155 VM: 355T vsize, 6144M framework vsize, 31869053(8) swapins, 37466070(0) swapouts.
+1796550485155 Networks: packets: 280864966/406G in, 183441186/265G out.
+1796550485155 Disks: 273683739/5356G read, 114086589/2647G written.
+1796550485155 
+1796550485155 COMMAND          %CPU 
+1796550485155 com.apple.Virtua 191.4
+1796550485155 steam_osx        99.6 
+1796550485155 WindowServer     44.2 
+1796550485155 Code Helper      33.5 
+1796550485155 iTerm2           12.8 
+1796550485155 top              12.2 
+1796550485155 GarageBand       10.4 
+1796550485155 kernel_task      9.3  
+1796550486295 Processes: 609 total, 5 running, 604 sleeping, 5619 threads 
+1796550486295 2026/12/06 18:48:06
+1796550486295 Load Avg: 9.09, 6.98, 5.84 
+1796550486295 CPU usage: 28.71% user, 9.25% sys, 62.2% idle 
+1796550486295 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550486295 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550486295 PhysMem: 23G used (5865M wired, 10G compressor), 63M unused.
+1796550486295 VM: 355T vsize, 6144M framework vsize, 31869097(44) swapins, 37466070(0) swapouts.
+1796550486295 Networks: packets: 280865116/406G in, 183441334/265G out.
+1796550486295 Disks: 273683788/5356G read, 114086592/2647G written.
+1796550486295 
+1796550486295 COMMAND          %CPU 
+1796550486295 com.apple.Virtua 182.3
+1796550486295 steam_osx        99.7 
+1796550486295 WindowServer     43.8 
+1796550486295 Code Helper      32.9 
+1796550486295 iTerm2           13.9 
+1796550486295 kernel_task      12.1 
+1796550486295 top              11.9 
+1796550486295 GarageBand       10.1 
+1796550487439 Processes: 609 total, 5 running, 604 sleeping, 5617 threads 
+1796550487439 2026/12/06 18:48:07
+1796550487439 Load Avg: 9.09, 6.98, 5.84 
+1796550487439 CPU usage: 28.11% user, 9.29% sys, 62.58% idle 
+1796550487439 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550487439 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550487439 PhysMem: 23G used (5648M wired, 10G compressor), 114M unused.
+1796550487439 VM: 355T vsize, 6144M framework vsize, 31869105(8) swapins, 37466070(0) swapouts.
+1796550487439 Networks: packets: 280865271/406G in, 183441487/265G out.
+1796550487439 Disks: 273683990/5356G read, 114086901/2647G written.
+1796550487439 
+1796550487439 COMMAND          %CPU 
+1796550487439 com.apple.Virtua 182.8
+1796550487439 steam_osx        100.5
+1796550487439 WindowServer     43.9 
+1796550487439 Code Helper      33.6 
+1796550487439 iTerm2           13.1 
+1796550487439 top              12.5 
+1796550487439 kernel_task      12.0 
+1796550487439 GarageBand       10.2 
+1796550488584 Processes: 609 total, 6 running, 603 sleeping, 5613 threads 
+1796550488584 2026/12/06 18:48:08
+1796550488584 Load Avg: 9.09, 6.98, 5.84 
+1796550488584 CPU usage: 28.70% user, 9.0% sys, 62.28% idle 
+1796550488584 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550488584 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550488584 PhysMem: 23G used (5672M wired, 10G compressor), 118M unused.
+1796550488584 VM: 355T vsize, 6144M framework vsize, 31869109(4) swapins, 37466070(0) swapouts.
+1796550488584 Networks: packets: 280865448/406G in, 183441667/265G out.
+1796550488584 Disks: 273683993/5356G read, 114086903/2647G written.
+1796550488584 
+1796550488584 COMMAND          %CPU 
+1796550488584 com.apple.Virtua 185.3
+1796550488584 steam_osx        99.8 
+1796550488584 WindowServer     44.9 
+1796550488584 Code Helper      33.6 
+1796550488584 iTerm2           12.9 
+1796550488584 top              12.3 
+1796550488584 GarageBand       10.5 
+1796550488584 kernel_task      9.3  
+1796550489731 Processes: 609 total, 4 running, 605 sleeping, 5591 threads 
+1796550489731 2026/12/06 18:48:09
+1796550489731 Load Avg: 9.09, 6.98, 5.84 
+1796550489731 CPU usage: 28.35% user, 9.5% sys, 62.59% idle 
+1796550489731 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550489731 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550489731 PhysMem: 23G used (5834M wired, 10G compressor), 69M unused.
+1796550489731 VM: 355T vsize, 6144M framework vsize, 31869109(0) swapins, 37466070(0) swapouts.
+1796550489731 Networks: packets: 280865608/406G in, 183441826/265G out.
+1796550489731 Disks: 273684016/5356G read, 114086911/2647G written.
+1796550489731 
+1796550489731 COMMAND          %CPU 
+1796550489731 com.apple.Virtua 183.4
+1796550489731 steam_osx        100.0
+1796550489731 WindowServer     44.0 
+1796550489731 Code Helper      33.6 
+1796550489731 iTerm2           14.2 
+1796550489731 top              12.5 
+1796550489731 kernel_task      10.9 
+1796550489731 GarageBand       10.3 
+1796550490874 Processes: 609 total, 6 running, 603 sleeping, 5581 threads 
+1796550490874 2026/12/06 18:48:10
+1796550490874 Load Avg: 8.68, 6.93, 5.83 
+1796550490874 CPU usage: 29.9% user, 10.26% sys, 60.63% idle 
+1796550490874 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550490874 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550490874 PhysMem: 23G used (5798M wired, 10G compressor), 73M unused.
+1796550490874 VM: 355T vsize, 6144M framework vsize, 31869113(4) swapins, 37466070(0) swapouts.
+1796550490874 Networks: packets: 280865764/406G in, 183441979/265G out.
+1796550490874 Disks: 273684036/5356G read, 114086913/2647G written.
+1796550490874 
+1796550490874 COMMAND          %CPU 
+1796550490874 com.apple.Virtua 188.5
+1796550490874 steam_osx        97.8 
+1796550490874 WindowServer     42.5 
+1796550490874 Code Helper      32.6 
+1796550490874 Code Helper (Ren 21.7 
+1796550490874 kernel_task      16.1 
+1796550490874 iTerm2           13.8 
+1796550490874 top              12.2 
+1796550492043 Processes: 609 total, 6 running, 603 sleeping, 5582 threads 
+1796550492043 2026/12/06 18:48:12
+1796550492043 Load Avg: 8.68, 6.93, 5.83 
+1796550492043 CPU usage: 28.37% user, 9.21% sys, 62.41% idle 
+1796550492043 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550492043 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550492043 PhysMem: 23G used (5627M wired, 10G compressor), 73M unused.
+1796550492043 VM: 355T vsize, 6144M framework vsize, 31869145(32) swapins, 37466070(0) swapouts.
+1796550492043 Networks: packets: 280865924/406G in, 183442139/265G out.
+1796550492043 Disks: 273684067/5356G read, 114086921/2647G written.
+1796550492043 
+1796550492043 COMMAND          %CPU 
+1796550492043 com.apple.Virtua 184.5
+1796550492043 steam_osx        100.3
+1796550492043 WindowServer     44.9 
+1796550492043 Code Helper      31.5 
+1796550492043 iTerm2           13.9 
+1796550492043 top              12.5 
+1796550492043 kernel_task      10.3 
+1796550492043 GarageBand       10.1 
+1796550493190 Processes: 609 total, 5 running, 604 sleeping, 5595 threads 
+1796550493190 2026/12/06 18:48:13
+1796550493190 Load Avg: 8.68, 6.93, 5.83 
+1796550493190 CPU usage: 28.35% user, 9.30% sys, 62.33% idle 
+1796550493190 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550493190 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550493190 PhysMem: 23G used (5681M wired, 10G compressor), 77M unused.
+1796550493190 VM: 355T vsize, 6144M framework vsize, 31869181(36) swapins, 37466070(0) swapouts.
+1796550493190 Networks: packets: 280866089/406G in, 183442312/265G out.
+1796550493190 Disks: 273684099/5356G read, 114086922/2647G written.
+1796550493190 
+1796550493190 COMMAND          %CPU 
+1796550493190 com.apple.Virtua 185.5
+1796550493190 steam_osx        99.9 
+1796550493190 WindowServer     43.6 
+1796550493190 Code Helper      34.0 
+1796550493190 top              14.2 
+1796550493190 iTerm2           12.4 
+1796550493190 GarageBand       10.2 
+1796550493190 kernel_task      9.3  
+1796550494332 Processes: 608 total, 4 running, 1 stuck, 603 sleeping, 5598 threads 
+1796550494332 2026/12/06 18:48:14
+1796550494332 Load Avg: 8.68, 6.93, 5.83 
+1796550494332 CPU usage: 30.28% user, 10.24% sys, 59.46% idle 
+1796550494332 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550494332 MemRegions: 0 total, 0B resident, 304K private, 2679M shared.
+1796550494332 PhysMem: 23G used (5850M wired, 10G compressor), 67M unused.
+1796550494332 VM: 355T vsize, 6144M framework vsize, 31869213(32) swapins, 37466070(0) swapouts.
+1796550494332 Networks: packets: 280866232/406G in, 183442458/265G out.
+1796550494332 Disks: 273684151/5356G read, 114087141/2647G written.
+1796550494332 
+1796550494332 COMMAND          %CPU 
+1796550494332 com.apple.Virtua 195.5
+1796550494332 steam_osx        98.6 
+1796550494332 WindowServer     43.0 
+1796550494332 Code Helper      33.0 
+1796550494332 Google Chrome He 24.3 
+1796550494332 kernel_task      19.0 
+1796550494332 iTerm2           13.2 
+1796550494332 top              12.0 
+1796550495470 Processes: 609 total, 5 running, 604 sleeping, 5598 threads 
+1796550495470 2026/12/06 18:48:15
+1796550495470 Load Avg: 8.39, 6.89, 5.82 
+1796550495470 CPU usage: 29.28% user, 9.48% sys, 61.23% idle 
+1796550495470 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550495470 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550495470 PhysMem: 23G used (5694M wired, 10G compressor), 73M unused.
+1796550495470 VM: 355T vsize, 6144M framework vsize, 31869233(20) swapins, 37466070(0) swapouts.
+1796550495470 Networks: packets: 280866400/406G in, 183442618/265G out.
+1796550495470 Disks: 273684167/5356G read, 114087142/2647G written.
+1796550495470 
+1796550495470 COMMAND          %CPU 
+1796550495470 com.apple.Virtua 188.7
+1796550495470 steam_osx        99.9 
+1796550495470 WindowServer     43.8 
+1796550495470 Code Helper      34.3 
+1796550495470 iTerm2           13.6 
+1796550495470 top              12.0 
+1796550495470 kernel_task      11.3 
+1796550495470 GarageBand       10.3 
+1796550496614 Processes: 609 total, 4 running, 605 sleeping, 5705 threads 
+1796550496614 2026/12/06 18:48:16
+1796550496614 Load Avg: 8.39, 6.89, 5.82 
+1796550496614 CPU usage: 32.15% user, 12.38% sys, 55.45% idle 
+1796550496614 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550496614 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550496614 PhysMem: 23G used (5651M wired, 10G compressor), 154M unused.
+1796550496614 VM: 355T vsize, 6144M framework vsize, 31869249(16) swapins, 37466070(0) swapouts.
+1796550496614 Networks: packets: 280866589/406G in, 183442804/265G out.
+1796550496614 Disks: 273686508/5356G read, 114087162/2647G written.
+1796550496614 
+1796550496614 COMMAND          %CPU 
+1796550496614 com.apple.Virtua 187.6
+1796550496614 steam_osx        99.7 
+1796550496614 WindowServer     44.8 
+1796550496614 Code Helper      33.4 
+1796550496614 kernel_task      20.5 
+1796550496614 top              12.1 
+1796550496614 GarageBand       11.0 
+1796550496614 iTerm2           6.4  
+1796550497761 Processes: 610 total, 4 running, 606 sleeping, 5723 threads 
+1796550497761 2026/12/06 18:48:17
+1796550497761 Load Avg: 8.39, 6.89, 5.82 
+1796550497761 CPU usage: 33.94% user, 14.61% sys, 51.43% idle 
+1796550497761 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550497761 MemRegions: 67 total, 1408K resident, 304K private, 2679M shared.
+1796550497761 PhysMem: 23G used (5976M wired, 10G compressor), 116M unused.
+1796550497761 VM: 356T vsize, 6144M framework vsize, 31869257(8) swapins, 37466070(0) swapouts.
+1796550497761 Networks: packets: 280866749/406G in, 183442966/265G out.
+1796550497761 Disks: 273687070/5356G read, 114087170/2647G written.
+1796550497761 
+1796550497761 COMMAND          %CPU 
+1796550497761 com.apple.Virtua 213.5
+1796550497761 steam_osx        98.8 
+1796550497761 WindowServer     39.8 
+1796550497761 Code Helper      33.6 
+1796550497761 kernel_task      32.1 
+1796550497761 top              12.5 
+1796550497761 GarageBand       10.1 
+1796550497761 claude.exe       9.4  
+1796550498908 Processes: 610 total, 5 running, 605 sleeping, 5718 threads 
+1796550498908 2026/12/06 18:48:18
+1796550498908 Load Avg: 8.39, 6.89, 5.82 
+1796550498908 CPU usage: 27.70% user, 8.99% sys, 63.30% idle 
+1796550498908 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550498908 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550498908 PhysMem: 23G used (5709M wired, 10G compressor), 102M unused.
+1796550498908 VM: 356T vsize, 6144M framework vsize, 31869261(4) swapins, 37466070(0) swapouts.
+1796550498908 Networks: packets: 280866905/406G in, 183443117/265G out.
+1796550498908 Disks: 273687078/5356G read, 114087170/2647G written.
+1796550498908 
+1796550498908 COMMAND          %CPU 
+1796550498908 com.apple.Virtua 185.1
+1796550498908 steam_osx        99.9 
+1796550498908 WindowServer     43.5 
+1796550498908 Code Helper      32.6 
+1796550498908 top              12.3 
+1796550498908 GarageBand       11.3 
+1796550498908 kernel_task      10.5 
+1796550498908 iTerm2           7.6  
+1796550500051 Processes: 610 total, 7 running, 603 sleeping, 5713 threads 
+1796550500051 2026/12/06 18:48:20
+1796550500051 Load Avg: 8.39, 6.89, 5.82 
+1796550500051 CPU usage: 27.46% user, 8.83% sys, 63.69% idle 
+1796550500051 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550500051 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550500051 PhysMem: 23G used (5530M wired, 10G compressor), 137M unused.
+1796550500051 VM: 356T vsize, 6144M framework vsize, 31869261(0) swapins, 37466070(0) swapouts.
+1796550500051 Networks: packets: 280867050/406G in, 183443260/265G out.
+1796550500051 Disks: 273687082/5356G read, 114087172/2647G written.
+1796550500051 
+1796550500051 COMMAND          %CPU 
+1796550500051 com.apple.Virtua 180.0
+1796550500051 steam_osx        99.9 
+1796550500051 WindowServer     43.2 
+1796550500051 Code Helper      33.7 
+1796550500051 top              12.4 
+1796550500051 GarageBand       10.6 
+1796550500051 kernel_task      9.5  
+1796550500051 iTerm2           8.0  
+1796550501198 Processes: 610 total, 5 running, 605 sleeping, 5699 threads 
+1796550501198 2026/12/06 18:48:21
+1796550501198 Load Avg: 7.96, 6.83, 5.81 
+1796550501198 CPU usage: 28.0% user, 10.9% sys, 61.90% idle 
+1796550501198 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550501198 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550501198 PhysMem: 23G used (5575M wired, 10G compressor), 172M unused.
+1796550501198 VM: 356T vsize, 6144M framework vsize, 31869269(8) swapins, 37466070(0) swapouts.
+1796550501198 Networks: packets: 280867192/406G in, 183443401/265G out.
+1796550501198 Disks: 273687093/5356G read, 114087386/2647G written.
+1796550501198 
+1796550501198 COMMAND          %CPU 
+1796550501199 com.apple.Virtua 191.1
+1796550501199 steam_osx        100.0
+1796550501199 WindowServer     42.9 
+1796550501199 Code Helper      33.4 
+1796550501199 top              12.6 
+1796550501199 launchd          11.6 
+1796550501199 GarageBand       11.3 
+1796550501199 kernel_task      9.3  
+1796550502341 Processes: 610 total, 5 running, 605 sleeping, 5603 threads 
+1796550502341 2026/12/06 18:48:22
+1796550502341 Load Avg: 7.96, 6.83, 5.81 
+1796550502341 CPU usage: 28.47% user, 9.9% sys, 62.42% idle 
+1796550502341 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550502341 MemRegions: 30 total, 448K resident, 304K private, 2679M shared.
+1796550502341 PhysMem: 23G used (5763M wired, 10G compressor), 74M unused.
+1796550502341 VM: 356T vsize, 6144M framework vsize, 31869281(12) swapins, 37466070(0) swapouts.
+1796550502341 Networks: packets: 280867346/406G in, 183443555/265G out.
+1796550502341 Disks: 273687104/5356G read, 114087395/2647G written.
+1796550502341 
+1796550502341 COMMAND          %CPU 
+1796550502341 com.apple.Virtua 179.9
+1796550502341 steam_osx        99.9 
+1796550502341 WindowServer     44.9 
+1796550502341 Code Helper      32.7 
+1796550502341 top              12.4 
+1796550502341 GarageBand       10.9 
+1796550502341 kernel_task      10.0 
+1796550502341 Google Chrome He 8.0  
+1796550503507 Processes: 609 total, 7 running, 602 sleeping, 5571 threads 
+1796550503507 2026/12/06 18:48:23
+1796550503507 Load Avg: 7.96, 6.83, 5.81 
+1796550503507 CPU usage: 27.13% user, 8.92% sys, 63.93% idle 
+1796550503507 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550503507 MemRegions: 0 total, 0B resident, 0B private, 2679M shared.
+1796550503507 PhysMem: 23G used (5559M wired, 10G compressor), 121M unused.
+1796550503507 VM: 355T vsize, 6144M framework vsize, 31869313(32) swapins, 37466070(0) swapouts.
+1796550503507 Networks: packets: 280867490/406G in, 183443699/265G out.
+1796550503507 Disks: 273687121/5356G read, 114087397/2647G written.
+1796550503507 
+1796550503507 COMMAND          %CPU 
+1796550503507 com.apple.Virtua 182.7
+1796550503507 steam_osx        99.9 
+1796550503507 WindowServer     43.9 
+1796550503507 Code Helper      32.5 
+1796550503507 top              12.5 
+1796550503507 GarageBand       11.3 
+1796550503507 kernel_task      10.1 
+1796550503507 Google Chrome He 5.1  
+1796550504650 Processes: 610 total, 4 running, 606 sleeping, 5574 threads 
+1796550504650 2026/12/06 18:48:24
+1796550504650 Load Avg: 7.96, 6.83, 5.81 
+1796550504650 CPU usage: 27.43% user, 8.85% sys, 63.71% idle 
+1796550504650 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550504650 MemRegions: 30 total, 448K resident, 0B private, 2679M shared.
+1796550504650 PhysMem: 23G used (5538M wired, 10G compressor), 145M unused.
+1796550504650 VM: 356T vsize, 6144M framework vsize, 31869329(16) swapins, 37466070(0) swapouts.
+1796550504650 Networks: packets: 280867648/406G in, 183443856/265G out.
+1796550504650 Disks: 273687147/5356G read, 114087397/2647G written.
+1796550504650 
+1796550504650 COMMAND          %CPU 
+1796550504650 com.apple.Virtua 184.0
+1796550504650 steam_osx        99.9 
+1796550504650 WindowServer     44.5 
+1796550504650 Code Helper      34.4 
+1796550504650 top              14.1 
+1796550504650 GarageBand       11.2 
+1796550504650 kernel_task      8.8  
+1796550504650 Stats            4.9  
+1796550505795 Processes: 610 total, 4 running, 606 sleeping, 5574 threads 
+1796550505795 2026/12/06 18:48:25
+1796550505795 Load Avg: 7.40, 6.73, 5.78 
+1796550505795 CPU usage: 27.72% user, 9.19% sys, 63.8% idle 
+1796550505795 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550505795 MemRegions: 30 total, 448K resident, 0B private, 2679M shared.
+1796550505795 PhysMem: 23G used (5753M wired, 10G compressor), 73M unused.
+1796550505795 VM: 356T vsize, 6144M framework vsize, 31869349(20) swapins, 37466070(0) swapouts.
+1796550505795 Networks: packets: 280867805/406G in, 183444012/265G out.
+1796550505795 Disks: 273687214/5356G read, 114087434/2647G written.
+1796550505795 
+1796550505795 COMMAND          %CPU 
+1796550505795 com.apple.Virtua 184.8
+1796550505795 steam_osx        100.1
+1796550505795 WindowServer     42.8 
+1796550505795 Code Helper      33.5 
+1796550505795 top              12.6 
+1796550505795 GarageBand       11.1 
+1796550505795 kernel_task      9.9  
+1796550505795 Google Chrome He 7.7  
+1796550506939 Processes: 610 total, 5 running, 605 sleeping, 5577 threads 
+1796550506939 2026/12/06 18:48:26
+1796550506939 Load Avg: 7.40, 6.73, 5.78 
+1796550506939 CPU usage: 27.34% user, 8.79% sys, 63.85% idle 
+1796550506939 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550506939 MemRegions: 30 total, 448K resident, 0B private, 2679M shared.
+1796550506939 PhysMem: 23G used (5708M wired, 10G compressor), 64M unused.
+1796550506939 VM: 356T vsize, 6144M framework vsize, 31869365(16) swapins, 37466070(0) swapouts.
+1796550506939 Networks: packets: 280867955/406G in, 183444162/265G out.
+1796550506939 Disks: 273687243/5356G read, 114087443/2647G written.
+1796550506939 
+1796550506939 COMMAND          %CPU 
+1796550506939 com.apple.Virtua 180.7
+1796550506939 steam_osx        99.9 
+1796550506939 WindowServer     45.4 
+1796550506939 Code Helper      33.2 
+1796550506939 top              12.4 
+1796550506939 GarageBand       11.0 
+1796550506939 kernel_task      10.0 
+1796550506939 Google Chrome He 5.8  
+1796550508082 Processes: 610 total, 6 running, 604 sleeping, 5577 threads 
+1796550508082 2026/12/06 18:48:28
+1796550508082 Load Avg: 7.40, 6.73, 5.78 
+1796550508082 CPU usage: 27.74% user, 8.85% sys, 63.39% idle 
+1796550508082 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550508082 MemRegions: 30 total, 448K resident, 0B private, 2679M shared.
+1796550508082 PhysMem: 23G used (5536M wired, 10G compressor), 95M unused.
+1796550508082 VM: 356T vsize, 6144M framework vsize, 31869401(36) swapins, 37466070(0) swapouts.
+1796550508082 Networks: packets: 280868105/406G in, 183444311/265G out.
+1796550508082 Disks: 273687278/5356G read, 114087443/2647G written.
+1796550508082 
+1796550508082 COMMAND          %CPU 
+1796550508082 com.apple.Virtua 184.5
+1796550508082 steam_osx        99.9 
+1796550508082 WindowServer     44.3 
+1796550508082 Code Helper      33.3 
+1796550508082 top              12.3 
+1796550508082 GarageBand       11.7 
+1796550508082 kernel_task      9.3  
+1796550508082 Google Chrome He 4.8  
+1796550509226 Processes: 610 total, 6 running, 604 sleeping, 5577 threads 
+1796550509226 2026/12/06 18:48:29
+1796550509226 Load Avg: 7.40, 6.73, 5.78 
+1796550509226 CPU usage: 28.5% user, 8.88% sys, 63.6% idle 
+1796550509226 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550509226 MemRegions: 30 total, 448K resident, 0B private, 2679M shared.
+1796550509226 PhysMem: 23G used (5581M wired, 10G compressor), 81M unused.
+1796550509226 VM: 356T vsize, 6144M framework vsize, 31869401(0) swapins, 37466070(0) swapouts.
+1796550509226 Networks: packets: 280868262/406G in, 183444468/265G out.
+1796550509226 Disks: 273687292/5356G read, 114087458/2647G written.
+1796550509226 
+1796550509226 COMMAND          %CPU 
+1796550509226 com.apple.Virtua 181.3
+1796550509226 steam_osx        100.0
+1796550509226 WindowServer     45.3 
+1796550509226 Code Helper      33.9 
+1796550509226 top              12.4 
+1796550509226 GarageBand       11.4 
+1796550509226 kernel_task      9.3  
+1796550509226 iTerm2           5.0  
+1796550510378 Processes: 610 total, 5 running, 1 stuck, 604 sleeping, 5613 threads 
+1796550510378 2026/12/06 18:48:30
+1796550510378 Load Avg: 7.45, 6.75, 5.79 
+1796550510378 CPU usage: 29.61% user, 12.75% sys, 57.62% idle 
+1796550510378 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550510378 MemRegions: 30 total, 448K resident, 0B private, 2679M shared.
+1796550510378 PhysMem: 23G used (5728M wired, 10G compressor), 63M unused.
+1796550510378 VM: 356T vsize, 6144M framework vsize, 31869465(64) swapins, 37466070(0) swapouts.
+1796550510378 Networks: packets: 280868422/406G in, 183444627/265G out.
+1796550510378 Disks: 273687722/5356G read, 114087465/2647G written.
+1796550510378 
+1796550510378 COMMAND          %CPU 
+1796550510378 com.apple.Virtua 196.5
+1796550510378 steam_osx        99.0 
+1796550510378 WindowServer     44.3 
+1796550510378 Code Helper      33.1 
+1796550510378 kernel_task      22.9 
+1796550510378 top              12.7 
+1796550510378 GarageBand       11.2 
+1796550510378 Google Chrome He 6.9  
+1796550511522 Processes: 610 total, 4 running, 1 stuck, 605 sleeping, 5637 threads 
+1796550511523 2026/12/06 18:48:31
+1796550511523 Load Avg: 7.45, 6.75, 5.79 
+1796550511523 CPU usage: 27.46% user, 9.49% sys, 63.3% idle 
+1796550511523 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550511523 MemRegions: 30 total, 448K resident, 0B private, 2679M shared.
+1796550511523 PhysMem: 23G used (5558M wired, 10G compressor), 76M unused.
+1796550511523 VM: 356T vsize, 6144M framework vsize, 31869477(12) swapins, 37466070(0) swapouts.
+1796550511523 Networks: packets: 280868593/406G in, 183444797/265G out.
+1796550511523 Disks: 273687730/5356G read, 114087465/2647G written.
+1796550511523 
+1796550511523 COMMAND          %CPU 
+1796550511523 com.apple.Virtua 183.5
+1796550511523 steam_osx        99.8 
+1796550511523 WindowServer     43.3 
+1796550511523 Code Helper      32.8 
+1796550511523 kernel_task      14.3 
+1796550511523 top              12.4 
+1796550511523 GarageBand       11.1 
+1796550511523 Google Chrome He 5.7  
+1796550512672 Processes: 609 total, 6 running, 603 sleeping, 5632 threads 
+1796550512672 2026/12/06 18:48:32
+1796550512672 Load Avg: 7.45, 6.75, 5.79 
+1796550512672 CPU usage: 27.26% user, 8.69% sys, 64.3% idle 
+1796550512672 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550512672 MemRegions: 0 total, 0B resident, 0B private, 2679M shared.
+1796550512672 PhysMem: 23G used (5627M wired, 10G compressor), 69M unused.
+1796550512672 VM: 355T vsize, 6144M framework vsize, 31869497(20) swapins, 37466070(0) swapouts.
+1796550512672 Networks: packets: 280868755/406G in, 183444959/265G out.
+1796550512672 Disks: 273687761/5356G read, 114087492/2647G written.
+1796550512672 
+1796550512672 COMMAND          %CPU 
+1796550512672 com.apple.Virtua 182.2
+1796550512672 steam_osx        99.9 
+1796550512672 WindowServer     43.0 
+1796550512672 Code Helper      32.7 
+1796550512672 top              12.5 
+1796550512672 GarageBand       11.1 
+1796550512672 kernel_task      9.2  
+1796550512672 Google Chrome He 4.9  
+1796550513815 Processes: 610 total, 4 running, 606 sleeping, 5631 threads 
+1796550513815 2026/12/06 18:48:33
+1796550513815 Load Avg: 7.45, 6.75, 5.79 
+1796550513815 CPU usage: 28.13% user, 9.97% sys, 61.89% idle 
+1796550513815 SharedLibs: 519M resident, 124M data, 89M linkedit.
+1796550513815 MemRegions: 30 total, 448K resident, 0B private, 2680M shared.
+1796550513815 PhysMem: 23G used (5751M wired, 10G compressor), 68M unused.
+1796550513815 VM: 356T vsize, 6144M framework vsize, 31869497(0) swapins, 37466070(0) swapouts.
+1796550513815 Networks: packets: 280868925/406G in, 183445125/265G out.
+1796550513815 Disks: 273687787/5356G read, 114087495/2647G written.
+1796550513815 
+1796550513815 COMMAND          %CPU 
+1796550513815 com.apple.Virtua 188.8
+1796550513815 steam_osx        99.7 
+1796550513815 WindowServer     42.8 
+1796550513815 Code Helper      32.9 
+1796550513815 kernel_task      17.4 
+1796550513815 top              12.3 
+1796550513815 GarageBand       11.8 
+1796550513815 Google Chrome He 7.8  
+1796550514980 Processes: 610 total, 5 running, 605 sleeping, 5626 threads 
+1796550514980 2026/12/06 18:48:34
+1796550514980 Load Avg: 7.45, 6.75, 5.79 
+1796550514980 CPU usage: 27.51% user, 8.65% sys, 63.83% idle 
+1796550514980 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550514980 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550514980 PhysMem: 23G used (5729M wired, 10G compressor), 65M unused.
+1796550514980 VM: 356T vsize, 6144M framework vsize, 31869501(4) swapins, 37466070(0) swapouts.
+1796550514980 Networks: packets: 280869072/406G in, 183445273/265G out.
+1796550514980 Disks: 273687791/5356G read, 114087495/2647G written.
+1796550514980 
+1796550514980 COMMAND          %CPU 
+1796550514980 com.apple.Virtua 187.6
+1796550514980 steam_osx        100.0
+1796550514980 WindowServer     45.0 
+1796550514980 Code Helper      34.1 
+1796550514980 top              12.4 
+1796550514980 GarageBand       11.3 
+1796550514980 kernel_task      9.3  
+1796550514980 Google Chrome He 5.8  
+1796550516116 Processes: 609 total, 5 running, 604 sleeping, 5625 threads 
+1796550516116 2026/12/06 18:48:36
+1796550516116 Load Avg: 7.41, 6.76, 5.80 
+1796550516116 CPU usage: 27.69% user, 8.96% sys, 63.33% idle 
+1796550516116 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550516116 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550516116 PhysMem: 23G used (5573M wired, 10G compressor), 95M unused.
+1796550516116 VM: 355T vsize, 6144M framework vsize, 31869507(6) swapins, 37466070(0) swapouts.
+1796550516116 Networks: packets: 280869215/406G in, 183445416/265G out.
+1796550516116 Disks: 273687795/5356G read, 114087497/2647G written.
+1796550516116 
+1796550516116 COMMAND          %CPU 
+1796550516116 com.apple.Virtua 185.5
+1796550516116 steam_osx        99.4 
+1796550516116 WindowServer     42.6 
+1796550516116 Code Helper      33.1 
+1796550516116 top              13.5 
+1796550516116 GarageBand       11.3 
+1796550516116 kernel_task      9.0  
+1796550516116 iTerm2           5.3  
+1796550517262 Processes: 609 total, 3 running, 606 sleeping, 5607 threads 
+1796550517262 2026/12/06 18:48:37
+1796550517262 Load Avg: 7.41, 6.76, 5.80 
+1796550517262 CPU usage: 28.14% user, 9.25% sys, 62.60% idle 
+1796550517262 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550517262 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550517262 PhysMem: 23G used (5748M wired, 10G compressor), 73M unused.
+1796550517262 VM: 355T vsize, 6144M framework vsize, 31869511(4) swapins, 37466070(0) swapouts.
+1796550517262 Networks: packets: 280869370/406G in, 183445571/265G out.
+1796550517262 Disks: 273687824/5356G read, 114087518/2647G written.
+1796550517262 
+1796550517262 COMMAND          %CPU 
+1796550517262 com.apple.Virtua 182.5
+1796550517262 steam_osx        100.5
+1796550517262 WindowServer     45.2 
+1796550517262 Code Helper      34.2 
+1796550517262 top              12.5 
+1796550517262 GarageBand       11.3 
+1796550517262 kernel_task      8.8  
+1796550517262 Google Chrome He 6.2  
+1796550518412 Processes: 609 total, 5 running, 604 sleeping, 5613 threads 
+1796550518412 2026/12/06 18:48:38
+1796550518412 Load Avg: 7.41, 6.76, 5.80 
+1796550518412 CPU usage: 28.29% user, 10.16% sys, 61.53% idle 
+1796550518412 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550518412 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550518412 PhysMem: 23G used (5949M wired, 10G compressor), 61M unused.
+1796550518412 VM: 355T vsize, 6144M framework vsize, 31869511(0) swapins, 37466070(0) swapouts.
+1796550518412 Networks: packets: 280869517/406G in, 183445717/265G out.
+1796550518412 Disks: 273687912/5356G read, 114087520/2647G written.
+1796550518412 
+1796550518412 COMMAND          %CPU 
+1796550518412 com.apple.Virtua 188.7
+1796550518412 steam_osx        99.7 
+1796550518412 WindowServer     44.8 
+1796550518412 Code Helper      33.4 
+1796550518412 kernel_task      19.6 
+1796550518412 top              12.4 
+1796550518412 GarageBand       11.3 
+1796550518412 Google Chrome He 7.5  
+1796550519555 Processes: 609 total, 8 running, 601 sleeping, 5620 threads 
+1796550519555 2026/12/06 18:48:39
+1796550519555 Load Avg: 7.41, 6.76, 5.80 
+1796550519555 CPU usage: 28.26% user, 9.52% sys, 62.21% idle 
+1796550519555 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550519555 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550519555 PhysMem: 23G used (5588M wired, 10G compressor), 131M unused.
+1796550519555 VM: 355T vsize, 6144M framework vsize, 31869523(12) swapins, 37466070(0) swapouts.
+1796550519555 Networks: packets: 280869658/406G in, 183445859/265G out.
+1796550519555 Disks: 273687948/5356G read, 114087521/2647G written.
+1796550519555 
+1796550519555 COMMAND          %CPU 
+1796550519555 com.apple.Virtua 187.6
+1796550519555 steam_osx        99.8 
+1796550519555 WindowServer     42.2 
+1796550519555 Code Helper      33.4 
+1796550519555 kernel_task      15.9 
+1796550519555 claude.exe       12.4 
+1796550519555 top              12.3 
+1796550519555 GarageBand       10.6 
+1796550520700 Processes: 609 total, 4 running, 605 sleeping, 5603 threads 
+1796550520700 2026/12/06 18:48:40
+1796550520700 Load Avg: 8.58, 7.01, 5.89 
+1796550520700 CPU usage: 28.83% user, 15.48% sys, 55.67% idle 
+1796550520700 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550520700 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550520700 PhysMem: 23G used (5551M wired, 9933M compressor), 95M unused.
+1796550520700 VM: 355T vsize, 6144M framework vsize, 31869606(83) swapins, 37466070(0) swapouts.
+1796550520700 Networks: packets: 280869812/406G in, 183446013/265G out.
+1796550520700 Disks: 273688019/5356G read, 114087521/2647G written.
+1796550520700 
+1796550520700 COMMAND          %CPU 
+1796550520700 com.apple.Virtua 214.3
+1796550520700 steam_osx        59.1 
+1796550520700 WindowServer     42.5 
+1796550520700 kernel_task      41.7 
+1796550520700 Code Helper      34.1 
+1796550520700 iTerm2           12.4 
+1796550520700 top              12.4 
+1796550520700 GarageBand       10.2 
+1796550521847 Processes: 608 total, 3 running, 605 sleeping, 5595 threads 
+1796550521847 2026/12/06 18:48:41
+1796550521847 Load Avg: 8.58, 7.01, 5.89 
+1796550521847 CPU usage: 22.95% user, 9.12% sys, 67.91% idle 
+1796550521847 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550521847 MemRegions: 0 total, 0B resident, 304K private, 2680M shared.
+1796550521847 PhysMem: 23G used (5785M wired, 9963M compressor), 107M unused.
+1796550521847 VM: 355T vsize, 6144M framework vsize, 31869622(16) swapins, 37466070(0) swapouts.
+1796550521847 Networks: packets: 280869973/406G in, 183446175/265G out.
+1796550521847 Disks: 273688028/5356G read, 114087523/2647G written.
+1796550521847 
+1796550521847 COMMAND          %CPU 
+1796550521847 com.apple.Virtua 192.3
+1796550521847 WindowServer     42.4 
+1796550521847 Code Helper      33.1 
+1796550521847 kernel_task      23.7 
+1796550521847 iTerm2           13.6 
+1796550521847 top              12.7 
+1796550521847 GarageBand       10.4 
+1796550521847 Google Chrome He 8.0  
+1796550522992 Processes: 609 total, 4 running, 605 sleeping, 5593 threads 
+1796550522992 2026/12/06 18:48:42
+1796550522992 Load Avg: 8.58, 7.01, 5.89 
+1796550522992 CPU usage: 22.52% user, 7.38% sys, 70.8% idle 
+1796550522992 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550522992 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550522992 PhysMem: 23G used (5695M wired, 9940M compressor), 74M unused.
+1796550522992 VM: 355T vsize, 6144M framework vsize, 31869638(16) swapins, 37466070(0) swapouts.
+1796550522992 Networks: packets: 280870138/406G in, 183446350/265G out.
+1796550522992 Disks: 273688057/5356G read, 114087530/2647G written.
+1796550522992 
+1796550522992 COMMAND          %CPU 
+1796550522992 com.apple.Virtua 191.3
+1796550522992 WindowServer     44.8 
+1796550522992 Code Helper      33.3 
+1796550522992 top              12.4 
+1796550522992 GarageBand       10.5 
+1796550522992 kernel_task      9.6  
+1796550522992 iTerm2           8.8  
+1796550522992 Google Chrome He 5.3  
+1796550524136 Processes: 609 total, 5 running, 604 sleeping, 5613 threads 
+1796550524136 2026/12/06 18:48:44
+1796550524136 Load Avg: 8.58, 7.01, 5.89 
+1796550524136 CPU usage: 23.24% user, 9.25% sys, 67.50% idle 
+1796550524136 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550524136 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550524136 PhysMem: 23G used (5702M wired, 9876M compressor), 68M unused.
+1796550524136 VM: 355T vsize, 6144M framework vsize, 31869678(40) swapins, 37466070(0) swapouts.
+1796550524136 Networks: packets: 280870291/406G in, 183446509/265G out.
+1796550524136 Disks: 273688213/5356G read, 114087534/2647G written.
+1796550524136 
+1796550524136 COMMAND          %CPU 
+1796550524136 com.apple.Virtua 193.5
+1796550524136 WindowServer     42.0 
+1796550524136 Code Helper      34.5 
+1796550524136 kernel_task      18.3 
+1796550524136 iTerm2           14.9 
+1796550524136 top              12.5 
+1796550524136 GarageBand       10.7 
+1796550524136 Google Chrome He 5.1  
+1796550525283 Processes: 609 total, 5 running, 604 sleeping, 5605 threads 
+1796550525283 2026/12/06 18:48:45
+1796550525283 Load Avg: 8.13, 6.94, 5.88 
+1796550525283 CPU usage: 23.30% user, 8.75% sys, 67.94% idle 
+1796550525283 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550525283 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550525283 PhysMem: 23G used (5841M wired, 10G compressor), 62M unused.
+1796550525283 VM: 355T vsize, 6144M framework vsize, 31869698(20) swapins, 37466070(0) swapouts.
+1796550525283 Networks: packets: 280870440/406G in, 183446673/265G out.
+1796550525283 Disks: 273688260/5356G read, 114087539/2647G written.
+1796550525283 
+1796550525283 COMMAND          %CPU 
+1796550525283 com.apple.Virtua 194.3
+1796550525283 WindowServer     41.9 
+1796550525283 Code Helper      33.6 
+1796550525283 kernel_task      15.1 
+1796550525283 iTerm2           14.4 
+1796550525283 top              12.4 
+1796550525283 GarageBand       10.4 
+1796550525283 Google Chrome He 5.6  
+1796550526461 Processes: 609 total, 6 running, 603 sleeping, 5602 threads 
+1796550526461 2026/12/06 18:48:46
+1796550526461 Load Avg: 8.13, 6.94, 5.88 
+1796550526461 CPU usage: 26.81% user, 10.10% sys, 63.7% idle 
+1796550526461 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550526461 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550526461 PhysMem: 23G used (5882M wired, 10G compressor), 66M unused.
+1796550526461 VM: 355T vsize, 6144M framework vsize, 31869822(124) swapins, 37466070(0) swapouts.
+1796550526461 Networks: packets: 280870666/406G in, 183446881/265G out.
+1796550526461 Disks: 273688387/5356G read, 114087553/2647G written.
+1796550526461 
+1796550526461 COMMAND          %CPU 
+1796550526461 com.apple.Virtua 208.3
+1796550526461 WindowServer     41.6 
+1796550526461 Code Helper      34.7 
+1796550526461 kernel_task      25.6 
+1796550526461 Google Chrome He 21.8 
+1796550526461 iTerm2           14.7 
+1796550526461 top              12.8 
+1796550526461 GarageBand       10.6 
+1796550527610 Processes: 608 total, 4 running, 604 sleeping, 5600 threads 
+1796550527610 2026/12/06 18:48:47
+1796550527610 Load Avg: 8.13, 6.94, 5.88 
+1796550527610 CPU usage: 23.79% user, 8.84% sys, 67.36% idle 
+1796550527610 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550527610 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550527610 PhysMem: 23G used (5657M wired, 10G compressor), 90M unused.
+1796550527610 VM: 355T vsize, 6144M framework vsize, 31869822(0) swapins, 37466070(0) swapouts.
+1796550527610 Networks: packets: 280870806/406G in, 183447021/265G out.
+1796550527610 Disks: 273688413/5356G read, 114087835/2647G written.
+1796550527610 
+1796550527610 COMMAND          %CPU 
+1796550527610 com.apple.Virtua 200.1
+1796550527610 WindowServer     43.0 
+1796550527610 Code Helper      34.3 
+1796550527610 kernel_task      17.9 
+1796550527610 top              14.2 
+1796550527610 iTerm2           10.8 
+1796550527610 GarageBand       10.5 
+1796550527610 Google Chrome He 7.2  
+1796550528756 Processes: 608 total, 5 running, 603 sleeping, 5598 threads 
+1796550528756 2026/12/06 18:48:48
+1796550528756 Load Avg: 8.13, 6.94, 5.88 
+1796550528756 CPU usage: 24.5% user, 7.89% sys, 68.4% idle 
+1796550528756 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550528756 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550528756 PhysMem: 23G used (5546M wired, 9954M compressor), 95M unused.
+1796550528756 VM: 355T vsize, 6144M framework vsize, 31869842(20) swapins, 37466070(0) swapouts.
+1796550528756 Networks: packets: 280870959/406G in, 183447174/265G out.
+1796550528756 Disks: 273688427/5356G read, 114087835/2647G written.
+1796550528756 
+1796550528756 COMMAND          %CPU 
+1796550528756 com.apple.Virtua 211.8
+1796550528756 WindowServer     42.8 
+1796550528756 Code Helper      33.2 
+1796550528756 iTerm2           12.7 
+1796550528756 top              12.4 
+1796550528756 kernel_task      10.6 
+1796550528756 GarageBand       9.7  
+1796550528756 Google Chrome He 4.6  
+1796550529901 Processes: 607 total, 4 running, 603 sleeping, 5593 threads 
+1796550529901 2026/12/06 18:48:49
+1796550529901 Load Avg: 8.13, 6.94, 5.88 
+1796550529901 CPU usage: 24.18% user, 7.89% sys, 67.92% idle 
+1796550529901 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550529901 MemRegions: 0 total, 0B resident, 304K private, 2680M shared.
+1796550529901 PhysMem: 23G used (5777M wired, 9945M compressor), 68M unused.
+1796550529901 VM: 355T vsize, 6144M framework vsize, 31869842(0) swapins, 37466070(0) swapouts.
+1796550529901 Networks: packets: 280871109/406G in, 183447324/265G out.
+1796550529901 Disks: 273688429/5356G read, 114087843/2647G written.
+1796550529901 
+1796550529901 COMMAND          %CPU 
+1796550529901 com.apple.Virtua 194.9
+1796550529901 WindowServer     43.3 
+1796550529901 Code Helper      33.5 
+1796550529901 Google Chrome He 22.7 
+1796550529901 top              12.4 
+1796550529901 iTerm2           11.2 
+1796550529901 kernel_task      11.1 
+1796550529901 GarageBand       10.4 
+1796550531041 Processes: 607 total, 4 running, 603 sleeping, 5592 threads 
+1796550531041 2026/12/06 18:48:51
+1796550531041 Load Avg: 7.72, 6.88, 5.86 
+1796550531041 CPU usage: 23.70% user, 10.88% sys, 65.40% idle 
+1796550531041 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550531041 MemRegions: 0 total, 0B resident, 304K private, 2680M shared.
+1796550531041 PhysMem: 23G used (5725M wired, 9910M compressor), 58M unused.
+1796550531041 VM: 355T vsize, 6144M framework vsize, 31869890(48) swapins, 37466070(0) swapouts.
+1796550531041 Networks: packets: 280871255/406G in, 183447470/265G out.
+1796550531041 Disks: 273688508/5356G read, 114088016/2647G written.
+1796550531041 
+1796550531041 COMMAND          %CPU 
+1796550531041 com.apple.Virtua 194.3
+1796550531041 WindowServer     43.3 
+1796550531041 Code Helper      33.8 
+1796550531041 sysmond          25.9 
+1796550531041 iTerm2           18.5 
+1796550531041 kernel_task      13.1 
+1796550531041 launchd          12.5 
+1796550531041 top              12.1 
+1796550532197 Processes: 608 total, 5 running, 603 sleeping, 5594 threads 
+1796550532197 2026/12/06 18:48:52
+1796550532197 Load Avg: 7.72, 6.88, 5.86 
+1796550532197 CPU usage: 22.60% user, 7.97% sys, 69.42% idle 
+1796550532197 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550532197 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550532197 PhysMem: 23G used (5780M wired, 9976M compressor), 61M unused.
+1796550532197 VM: 355T vsize, 6144M framework vsize, 31869898(8) swapins, 37466070(0) swapouts.
+1796550532197 Networks: packets: 280871419/406G in, 183447633/265G out.
+1796550532197 Disks: 273688516/5356G read, 114088023/2647G written.
+1796550532197 
+1796550532197 COMMAND          %CPU 
+1796550532197 com.apple.Virtua 194.6
+1796550532197 WindowServer     42.0 
+1796550532197 Code Helper      34.2 
+1796550532197 top              12.7 
+1796550532197 iTerm2           11.9 
+1796550532197 GarageBand       11.3 
+1796550532197 kernel_task      11.3 
+1796550532197 Google Chrome He 5.3  
+1796550533344 Processes: 608 total, 4 running, 604 sleeping, 5593 threads 
+1796550533344 2026/12/06 18:48:53
+1796550533344 Load Avg: 7.72, 6.88, 5.86 
+1796550533344 CPU usage: 22.82% user, 7.87% sys, 69.29% idle 
+1796550533344 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550533344 MemRegions: 37 total, 480K resident, 304K private, 2680M shared.
+1796550533344 PhysMem: 23G used (5761M wired, 9975M compressor), 64M unused.
+1796550533344 VM: 355T vsize, 6144M framework vsize, 31869902(4) swapins, 37466070(0) swapouts.
+1796550533344 Networks: packets: 280871563/406G in, 183447777/265G out.
+1796550533344 Disks: 273688521/5356G read, 114088023/2647G written.
+1796550533344 
+1796550533344 COMMAND          %CPU 
+1796550533344 com.apple.Virtua 193.7
+1796550533344 WindowServer     42.9 
+1796550533344 Code Helper      32.9 
+1796550533344 kernel_task      13.0 
+1796550533345 iTerm2           12.9 
+1796550533345 top              12.7 
+1796550533345 GarageBand       10.2 
+1796550533345 Google Chrome He 5.5  
+1796550534496 Processes: 608 total, 5 running, 603 sleeping, 5580 threads 
+1796550534496 2026/12/06 18:48:54
+1796550534496 Load Avg: 7.72, 6.88, 5.86 
+1796550534496 CPU usage: 24.78% user, 7.99% sys, 67.22% idle 
+1796550534496 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550534496 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550534496 PhysMem: 23G used (5790M wired, 9979M compressor), 63M unused.
+1796550534496 VM: 355T vsize, 6144M framework vsize, 31869922(20) swapins, 37466070(0) swapouts.
+1796550534496 Networks: packets: 280871708/406G in, 183447922/265G out.
+1796550534496 Disks: 273688534/5356G read, 114088026/2647G written.
+1796550534496 
+1796550534496 COMMAND          %CPU 
+1796550534496 com.apple.Virtua 197.0
+1796550534496 WindowServer     45.8 
+1796550534496 Code Helper      34.0 
+1796550534496 iTerm2           15.1 
+1796550534496 kernel_task      12.9 
+1796550534496 top              12.5 
+1796550534496 GarageBand       11.0 
+1796550534496 Google Chrome He 8.1  
+1796550535640 Processes: 608 total, 4 running, 604 sleeping, 5577 threads 
+1796550535640 2026/12/06 18:48:55
+1796550535640 Load Avg: 7.42, 6.83, 5.85 
+1796550535640 CPU usage: 22.69% user, 7.53% sys, 69.77% idle 
+1796550535640 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550535640 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550535640 PhysMem: 23G used (5693M wired, 9973M compressor), 73M unused.
+1796550535640 VM: 355T vsize, 6144M framework vsize, 31869990(68) swapins, 37466070(0) swapouts.
+1796550535640 Networks: packets: 280871852/406G in, 183448067/265G out.
+1796550535640 Disks: 273688569/5356G read, 114088043/2647G written.
+1796550535640 
+1796550535640 COMMAND          %CPU 
+1796550535640 com.apple.Virtua 191.4
+1796550535640 WindowServer     44.9 
+1796550535640 Code Helper      33.9 
+1796550535640 iTerm2           13.7 
+1796550535640 top              12.3 
+1796550535640 kernel_task      11.4 
+1796550535640 GarageBand       10.4 
+1796550535640 Google Chrome He 5.3  
+1796550536785 Processes: 608 total, 4 running, 604 sleeping, 5555 threads 
+1796550536785 2026/12/06 18:48:56
+1796550536785 Load Avg: 7.42, 6.83, 5.85 
+1796550536785 CPU usage: 22.59% user, 7.53% sys, 69.86% idle 
+1796550536785 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550536785 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550536785 PhysMem: 23G used (5658M wired, 9989M compressor), 79M unused.
+1796550536785 VM: 355T vsize, 6144M framework vsize, 31870006(16) swapins, 37466070(0) swapouts.
+1796550536785 Networks: packets: 280872008/406G in, 183448223/265G out.
+1796550536785 Disks: 273688578/5356G read, 114088051/2647G written.
+1796550536785 
+1796550536785 COMMAND          %CPU 
+1796550536785 com.apple.Virtua 191.3
+1796550536785 WindowServer     44.2 
+1796550536785 Code Helper      32.1 
+1796550536785 iTerm2           13.4 
+1796550536785 top              12.6 
+1796550536785 kernel_task      11.5 
+1796550536785 GarageBand       10.8 
+1796550536785 Google Chrome He 5.1  
+1796550537957 Processes: 608 total, 3 running, 605 sleeping, 5576 threads 
+1796550537957 2026/12/06 18:48:57
+1796550537957 Load Avg: 7.42, 6.83, 5.85 
+1796550537957 CPU usage: 23.4% user, 7.87% sys, 69.7% idle 
+1796550537957 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550537957 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550537957 PhysMem: 23G used (5857M wired, 9988M compressor), 16M unused.
+1796550537957 VM: 355T vsize, 6144M framework vsize, 31870038(32) swapins, 37466070(0) swapouts.
+1796550537957 Networks: packets: 280872175/406G in, 183448394/265G out.
+1796550537957 Disks: 273688655/5356G read, 114088060/2647G written.
+1796550537957 
+1796550537957 COMMAND          %CPU 
+1796550537957 com.apple.Virtua 192.3
+1796550537957 WindowServer     44.7 
+1796550537957 Code Helper      32.3 
+1796550537957 iTerm2           15.1 
+1796550537957 top              12.4 
+1796550537957 kernel_task      11.0 
+1796550537957 GarageBand       10.1 
+1796550537957 Google Chrome He 8.1  
+1796550539105 Processes: 607 total, 4 running, 603 sleeping, 5574 threads 
+1796550539105 2026/12/06 18:48:59
+1796550539105 Load Avg: 7.42, 6.83, 5.85 
+1796550539105 CPU usage: 23.7% user, 8.72% sys, 68.20% idle 
+1796550539105 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550539105 MemRegions: 0 total, 0B resident, 304K private, 2680M shared.
+1796550539105 PhysMem: 23G used (5720M wired, 10G compressor), 72M unused.
+1796550539105 VM: 355T vsize, 6144M framework vsize, 31870046(8) swapins, 37466070(0) swapouts.
+1796550539105 Networks: packets: 280872323/406G in, 183448542/265G out.
+1796550539105 Disks: 273688668/5356G read, 114088151/2647G written.
+1796550539105 
+1796550539105 COMMAND          %CPU 
+1796550539105 com.apple.Virtua 197.7
+1796550539105 WindowServer     43.1 
+1796550539105 Code Helper      33.0 
+1796550539105 kernel_task      19.1 
+1796550539105 top              14.3 
+1796550539105 iTerm2           11.6 
+1796550539105 GarageBand       10.9 
+1796550539105 Google Chrome He 5.3  
+1796550540252 Processes: 608 total, 4 running, 604 sleeping, 5652 threads 
+1796550540252 2026/12/06 18:49:00
+1796550540252 Load Avg: 7.31, 6.81, 5.85 
+1796550540252 CPU usage: 24.76% user, 10.39% sys, 64.84% idle 
+1796550540252 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550540252 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550540252 PhysMem: 23G used (5562M wired, 9872M compressor), 68M unused.
+1796550540252 VM: 355T vsize, 6144M framework vsize, 31870062(16) swapins, 37466070(0) swapouts.
+1796550540252 Networks: packets: 280872470/406G in, 183448689/265G out.
+1796550540252 Disks: 273688705/5356G read, 114088184/2647G written.
+1796550540252 
+1796550540252 COMMAND          %CPU 
+1796550540252 com.apple.Virtua 195.9
+1796550540252 WindowServer     44.3 
+1796550540252 Code Helper      33.5 
+1796550540252 iTerm2           16.4 
+1796550540252 kernel_task      16.2 
+1796550540252 top              12.3 
+1796550540252 GarageBand       10.3 
+1796550540252 Google Chrome He 5.3  
+1796550541434 Processes: 608 total, 6 running, 1 stuck, 601 sleeping, 5654 threads 
+1796550541434 2026/12/06 18:49:01
+1796550541434 Load Avg: 7.31, 6.81, 5.85 
+1796550541434 CPU usage: 24.64% user, 10.28% sys, 65.7% idle 
+1796550541434 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550541434 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550541434 PhysMem: 23G used (5825M wired, 10G compressor), 65M unused.
+1796550541434 VM: 355T vsize, 6144M framework vsize, 31870070(8) swapins, 37466070(0) swapouts.
+1796550541434 Networks: packets: 280872636/406G in, 183448855/265G out.
+1796550541434 Disks: 273688711/5356G read, 114088184/2647G written.
+1796550541434 
+1796550541434 COMMAND          %CPU 
+1796550541434 com.apple.Virtua 212.8
+1796550541434 WindowServer     43.6 
+1796550541434 Code Helper      34.0 
+1796550541434 kernel_task      18.1 
+1796550541434 iTerm2           16.9 
+1796550541434 top              13.9 
+1796550541434 GarageBand       11.3 
+1796550541434 Google Chrome He 6.3  
+1796550542579 Processes: 608 total, 4 running, 604 sleeping, 5658 threads 
+1796550542579 2026/12/06 18:49:02
+1796550542579 Load Avg: 7.31, 6.81, 5.85 
+1796550542579 CPU usage: 22.19% user, 7.89% sys, 69.91% idle 
+1796550542579 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550542579 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550542579 PhysMem: 23G used (5738M wired, 10G compressor), 63M unused.
+1796550542579 VM: 355T vsize, 6144M framework vsize, 31870070(0) swapins, 37466070(0) swapouts.
+1796550542579 Networks: packets: 280872779/406G in, 183448998/265G out.
+1796550542579 Disks: 273688717/5356G read, 114088206/2647G written.
+1796550542579 
+1796550542579 COMMAND          %CPU 
+1796550542579 com.apple.Virtua 186.8
+1796550542579 WindowServer     43.8 
+1796550542579 Code Helper      33.0 
+1796550542579 kernel_task      27.3 
+1796550542579 top              12.2 
+1796550542579 GarageBand       11.6 
+1796550542579 Google Chrome He 7.4  
+1796550542579 iTerm2           7.1  
+1796550543729 Processes: 608 total, 4 running, 604 sleeping, 5654 threads 
+1796550543729 2026/12/06 18:49:03
+1796550543729 Load Avg: 7.31, 6.81, 5.85 
+1796550543729 CPU usage: 22.74% user, 7.70% sys, 69.55% idle 
+1796550543729 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550543729 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550543729 PhysMem: 23G used (5647M wired, 10G compressor), 76M unused.
+1796550543729 VM: 355T vsize, 6144M framework vsize, 31870070(0) swapins, 37466070(0) swapouts.
+1796550543729 Networks: packets: 280872925/406G in, 183449145/265G out.
+1796550543729 Disks: 273688724/5356G read, 114088303/2647G written.
+1796550543729 
+1796550543729 COMMAND          %CPU 
+1796550543729 com.apple.Virtua 194.2
+1796550543729 WindowServer     44.4 
+1796550543729 Code Helper      34.1 
+1796550543729 top              12.5 
+1796550543729 iTerm2           11.1 
+1796550543729 kernel_task      10.5 
+1796550543729 GarageBand       10.3 
+1796550543729 Google Chrome He 5.1  
+1796550544874 Processes: 608 total, 3 running, 605 sleeping, 5608 threads 
+1796550544874 2026/12/06 18:49:04
+1796550544874 Load Avg: 7.31, 6.81, 5.85 
+1796550544874 CPU usage: 22.32% user, 7.16% sys, 70.50% idle 
+1796550544874 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550544874 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550544874 PhysMem: 23G used (5584M wired, 10G compressor), 76M unused.
+1796550544874 VM: 355T vsize, 6144M framework vsize, 31870074(4) swapins, 37466070(0) swapouts.
+1796550544874 Networks: packets: 280873077/406G in, 183449297/265G out.
+1796550544874 Disks: 273688727/5356G read, 114088305/2647G written.
+1796550544874 
+1796550544874 COMMAND          %CPU 
+1796550544874 com.apple.Virtua 188.9
+1796550544874 WindowServer     46.3 
+1796550544874 Code Helper      33.2 
+1796550544874 top              12.6 
+1796550544874 iTerm2           11.8 
+1796550544874 GarageBand       11.3 
+1796550544874 kernel_task      10.2 
+1796550544874 Google Chrome He 5.3  
+1796550546023 Processes: 608 total, 4 running, 604 sleeping, 5609 threads 
+1796550546023 2026/12/06 18:49:06
+1796550546023 Load Avg: 7.04, 6.77, 5.84 
+1796550546023 CPU usage: 24.4% user, 9.33% sys, 66.61% idle 
+1796550546023 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550546023 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550546023 PhysMem: 23G used (5905M wired, 10G compressor), 67M unused.
+1796550546023 VM: 355T vsize, 6144M framework vsize, 31870158(84) swapins, 37466070(0) swapouts.
+1796550546023 Networks: packets: 280873226/406G in, 183449446/265G out.
+1796550546023 Disks: 273688775/5356G read, 114088312/2647G written.
+1796550546023 
+1796550546023 COMMAND          %CPU 
+1796550546023 com.apple.Virtua 203.1
+1796550546023 WindowServer     43.2 
+1796550546023 Code Helper      33.1 
+1796550546023 kernel_task      19.9 
+1796550546023 top              12.8 
+1796550546023 iTerm2           12.0 
+1796550546023 GarageBand       10.4 
+1796550546023 Google Chrome He 8.5  
+1796550547166 Processes: 608 total, 3 running, 605 sleeping, 5609 threads 
+1796550547166 2026/12/06 18:49:07
+1796550547166 Load Avg: 7.04, 6.77, 5.84 
+1796550547166 CPU usage: 23.31% user, 7.47% sys, 69.20% idle 
+1796550547166 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550547166 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550547166 PhysMem: 23G used (5596M wired, 10G compressor), 59M unused.
+1796550547166 VM: 355T vsize, 6144M framework vsize, 31870262(104) swapins, 37466070(0) swapouts.
+1796550547166 Networks: packets: 280873383/406G in, 183449605/265G out.
+1796550547166 Disks: 273688855/5356G read, 114088312/2647G written.
+1796550547166 
+1796550547166 COMMAND          %CPU 
+1796550547166 com.apple.Virtua 193.8
+1796550547166 WindowServer     43.3 
+1796550547166 Code Helper      33.5 
+1796550547166 iTerm2           25.2 
+1796550547166 top              12.4 
+1796550547166 kernel_task      12.2 
+1796550547166 GarageBand       10.1 
+1796550547166 Google Chrome He 5.4  
+1796550548316 Processes: 607 total, 7 running, 600 sleeping, 5609 threads 
+1796550548316 2026/12/06 18:49:08
+1796550548316 Load Avg: 7.04, 6.77, 5.84 
+1796550548316 CPU usage: 23.40% user, 7.77% sys, 68.81% idle 
+1796550548316 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550548316 MemRegions: 0 total, 0B resident, 304K private, 2680M shared.
+1796550548316 PhysMem: 23G used (5574M wired, 10G compressor), 59M unused.
+1796550548316 VM: 355T vsize, 6144M framework vsize, 31870266(4) swapins, 37466070(0) swapouts.
+1796550548316 Networks: packets: 280873553/406G in, 183449773/265G out.
+1796550548316 Disks: 273688886/5356G read, 114088318/2647G written.
+1796550548316 
+1796550548316 COMMAND          %CPU 
+1796550548316 com.apple.Virtua 194.0
+1796550548316 WindowServer     44.2 
+1796550548316 Code Helper      34.1 
+1796550548316 top              12.8 
+1796550548316 GarageBand       11.6 
+1796550548316 iTerm2           9.6  
+1796550548316 kernel_task      9.2  
+1796550548316 Google Chrome He 5.3  
+1796550549493 Processes: 608 total, 5 running, 603 sleeping, 5608 threads 
+1796550549493 2026/12/06 18:49:09
+1796550549493 Load Avg: 7.04, 6.77, 5.84 
+1796550549493 CPU usage: 28.89% user, 11.55% sys, 59.54% idle 
+1796550549493 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550549493 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550549493 PhysMem: 23G used (5774M wired, 10G compressor), 60M unused.
+1796550549493 VM: 355T vsize, 6144M framework vsize, 31870410(144) swapins, 37466070(0) swapouts.
+1796550549493 Networks: packets: 280873699/406G in, 183449919/265G out.
+1796550549493 Disks: 273689017/5356G read, 114088323/2647G written.
+1796550549493 
+1796550549493 COMMAND          %CPU 
+1796550549493 com.apple.Virtua 195.1
+1796550549493 Google Chrome He 88.5 
+1796550549493 WindowServer     46.3 
+1796550549493 Code Helper      33.4 
+1796550549493 kernel_task      30.4 
+1796550549493 top              12.9 
+1796550549493 GarageBand       12.3 
+1796550549493 iTerm2           7.3  
+1796550550641 Processes: 608 total, 5 running, 603 sleeping, 5583 threads 
+1796550550641 2026/12/06 18:49:10
+1796550550641 Load Avg: 6.56, 6.67, 5.81 
+1796550550641 CPU usage: 23.48% user, 7.80% sys, 68.71% idle 
+1796550550641 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550550641 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550550641 PhysMem: 23G used (5772M wired, 10G compressor), 63M unused.
+1796550550641 VM: 355T vsize, 6144M framework vsize, 31870434(24) swapins, 37466070(0) swapouts.
+1796550550641 Networks: packets: 280873840/406G in, 183450060/265G out.
+1796550550641 Disks: 273689032/5356G read, 114088323/2647G written.
+1796550550641 
+1796550550641 COMMAND          %CPU 
+1796550550641 com.apple.Virtua 199.2
+1796550550641 WindowServer     46.3 
+1796550550641 Code Helper      33.6 
+1796550550641 Google Chrome He 23.8 
+1796550550641 top              14.4 
+1796550550641 kernel_task      13.6 
+1796550550641 GarageBand       11.3 
+1796550550641 Google Chrome He 6.7  
+1796550551781 Processes: 608 total, 3 running, 605 sleeping, 5575 threads 
+1796550551781 2026/12/06 18:49:11
+1796550551781 Load Avg: 6.56, 6.67, 5.81 
+1796550551781 CPU usage: 21.70% user, 7.18% sys, 71.11% idle 
+1796550551781 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550551781 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550551781 PhysMem: 23G used (5581M wired, 10G compressor), 91M unused.
+1796550551781 VM: 355T vsize, 6144M framework vsize, 31870438(4) swapins, 37466070(0) swapouts.
+1796550551781 Networks: packets: 280873997/406G in, 183450217/265G out.
+1796550551781 Disks: 273689035/5356G read, 114088323/2647G written.
+1796550551781 
+1796550551781 COMMAND          %CPU 
+1796550551781 com.apple.Virtua 187.6
+1796550551781 WindowServer     44.4 
+1796550551781 Code Helper      34.6 
+1796550551781 top              12.1 
+1796550551781 GarageBand       12.0 
+1796550551781 kernel_task      11.0 
+1796550551781 Google Chrome He 5.1  
+1796550551781 iTerm2           3.1  
+1796550552930 Processes: 608 total, 3 running, 605 sleeping, 5544 threads 
+1796550552930 2026/12/06 18:49:12
+1796550552930 Load Avg: 6.56, 6.67, 5.81 
+1796550552930 CPU usage: 21.45% user, 6.68% sys, 71.85% idle 
+1796550552930 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550552930 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550552930 PhysMem: 23G used (5536M wired, 10G compressor), 102M unused.
+1796550552930 VM: 355T vsize, 6144M framework vsize, 31870438(0) swapins, 37466070(0) swapouts.
+1796550552930 Networks: packets: 280874167/406G in, 183450394/265G out.
+1796550552930 Disks: 273689039/5356G read, 114088351/2647G written.
+1796550552930 
+1796550552930 COMMAND          %CPU 
+1796550552930 com.apple.Virtua 189.5
+1796550552930 WindowServer     45.7 
+1796550552930 Code Helper      34.2 
+1796550552930 top              12.6 
+1796550552930 GarageBand       11.8 
+1796550552930 kernel_task      9.1  
+1796550552930 Google Chrome He 5.0  
+1796550552930 iTerm2           2.9  
+1796550554073 Processes: 608 total, 3 running, 605 sleeping, 5572 threads 
+1796550554073 2026/12/06 18:49:14
+1796550554073 Load Avg: 6.56, 6.67, 5.81 
+1796550554073 CPU usage: 22.72% user, 8.6% sys, 69.20% idle 
+1796550554073 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550554073 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550554073 PhysMem: 23G used (5887M wired, 10G compressor), 62M unused.
+1796550554073 VM: 355T vsize, 6144M framework vsize, 31870582(144) swapins, 37466070(0) swapouts.
+1796550554073 Networks: packets: 280874314/406G in, 183450541/265G out.
+1796550554073 Disks: 273689165/5356G read, 114088359/2647G written.
+1796550554073 
+1796550554073 COMMAND          %CPU 
+1796550554073 com.apple.Virtua 195.9
+1796550554073 WindowServer     44.5 
+1796550554073 Code Helper      33.1 
+1796550554073 kernel_task      16.8 
+1796550554073 top              12.2 
+1796550554073 GarageBand       11.3 
+1796550554073 Google Chrome He 8.5  
+1796550554073 iTerm2           5.4  
+1796550555218 Processes: 608 total, 5 running, 603 sleeping, 5584 threads 
+1796550555218 2026/12/06 18:49:15
+1796550555218 Load Avg: 6.56, 6.67, 5.81 
+1796550555218 CPU usage: 22.18% user, 7.22% sys, 70.59% idle 
+1796550555218 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550555218 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550555218 PhysMem: 23G used (5556M wired, 10G compressor), 73M unused.
+1796550555218 VM: 355T vsize, 6144M framework vsize, 31870582(0) swapins, 37466070(0) swapouts.
+1796550555218 Networks: packets: 280874458/406G in, 183450686/265G out.
+1796550555218 Disks: 273689166/5356G read, 114088359/2647G written.
+1796550555218 
+1796550555218 COMMAND          %CPU 
+1796550555218 com.apple.Virtua 190.8
+1796550555218 WindowServer     44.7 
+1796550555218 Code Helper      34.2 
+1796550555218 top              12.6 
+1796550555218 GarageBand       11.7 
+1796550555218 kernel_task      10.7 
+1796550555218 Google Chrome He 5.1  
+1796550555218 iTerm2           3.0  
+1796550556368 Processes: 607 total, 4 running, 603 sleeping, 5583 threads 
+1796550556368 2026/12/06 18:49:16
+1796550556368 Load Avg: 6.43, 6.64, 5.80 
+1796550556368 CPU usage: 22.32% user, 7.12% sys, 70.55% idle 
+1796550556368 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550556368 MemRegions: 0 total, 0B resident, 304K private, 2680M shared.
+1796550556368 PhysMem: 23G used (5557M wired, 10G compressor), 100M unused.
+1796550556368 VM: 355T vsize, 6144M framework vsize, 31870650(68) swapins, 37466070(0) swapouts.
+1796550556368 Networks: packets: 280874610/406G in, 183450837/265G out.
+1796550556368 Disks: 273689212/5356G read, 114088361/2647G written.
+1796550556368 
+1796550556368 COMMAND          %CPU 
+1796550556368 com.apple.Virtua 195.6
+1796550556368 WindowServer     44.5 
+1796550556368 Code Helper      33.6 
+1796550556368 top              12.5 
+1796550556368 GarageBand       11.3 
+1796550556368 kernel_task      9.4  
+1796550556368 Google Chrome He 5.5  
+1796550556368 iTerm2           3.3  
+1796550557510 Processes: 607 total, 6 running, 601 sleeping, 5583 threads 
+1796550557510 2026/12/06 18:49:17
+1796550557510 Load Avg: 6.43, 6.64, 5.80 
+1796550557510 CPU usage: 21.93% user, 7.38% sys, 70.67% idle 
+1796550557510 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550557510 MemRegions: 0 total, 0B resident, 304K private, 2680M shared.
+1796550557510 PhysMem: 23G used (5772M wired, 10G compressor), 74M unused.
+1796550557510 VM: 355T vsize, 6144M framework vsize, 31870666(16) swapins, 37466070(0) swapouts.
+1796550557510 Networks: packets: 280874766/406G in, 183450993/265G out.
+1796550557510 Disks: 273689223/5356G read, 114088378/2647G written.
+1796550557510 
+1796550557510 COMMAND          %CPU 
+1796550557510 com.apple.Virtua 189.3
+1796550557510 WindowServer     45.1 
+1796550557510 Code Helper      33.3 
+1796550557510 top              12.3 
+1796550557510 GarageBand       11.6 
+1796550557510 kernel_task      10.7 
+1796550557510 Google Chrome He 6.4  
+1796550557510 Stats            4.0  
+1796550558656 Processes: 608 total, 5 running, 603 sleeping, 5581 threads 
+1796550558656 2026/12/06 18:49:18
+1796550558656 Load Avg: 6.43, 6.64, 5.80 
+1796550558656 CPU usage: 21.82% user, 7.30% sys, 70.87% idle 
+1796550558656 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550558656 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550558656 PhysMem: 23G used (5767M wired, 10G compressor), 65M unused.
+1796550558656 VM: 355T vsize, 6144M framework vsize, 31870718(52) swapins, 37466070(0) swapouts.
+1796550558656 Networks: packets: 280874911/406G in, 183451138/265G out.
+1796550558656 Disks: 273689255/5356G read, 114088380/2647G written.
+1796550558656 
+1796550558656 COMMAND          %CPU 
+1796550558656 com.apple.Virtua 192.4
+1796550558656 WindowServer     46.1 
+1796550558656 Code Helper      33.4 
+1796550558656 top              12.6 
+1796550558656 kernel_task      12.3 
+1796550558656 GarageBand       11.2 
+1796550558656 Google Chrome He 7.4  
+1796550558656 Stats            4.0  
+1796550559802 Processes: 608 total, 5 running, 603 sleeping, 5580 threads 
+1796550559802 2026/12/06 18:49:19
+1796550559802 Load Avg: 6.43, 6.64, 5.80 
+1796550559802 CPU usage: 21.38% user, 6.93% sys, 71.68% idle 
+1796550559802 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550559802 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550559802 PhysMem: 23G used (5556M wired, 10G compressor), 107M unused.
+1796550559802 VM: 355T vsize, 6144M framework vsize, 31870746(28) swapins, 37466070(0) swapouts.
+1796550559802 Networks: packets: 280875055/406G in, 183451281/265G out.
+1796550559802 Disks: 273689274/5356G read, 114088380/2647G written.
+1796550559802 
+1796550559802 COMMAND          %CPU 
+1796550559802 com.apple.Virtua 188.3
+1796550559802 WindowServer     44.2 
+1796550559802 Code Helper      34.0 
+1796550559802 top              12.4 
+1796550559802 GarageBand       11.8 
+1796550559802 kernel_task      9.9  
+1796550559802 Google Chrome He 5.4  
+1796550559802 iTerm2           3.5  
+1796550560968 Processes: 608 total, 5 running, 603 sleeping, 5593 threads 
+1796550560968 2026/12/06 18:49:20
+1796550560968 Load Avg: 6.32, 6.62, 5.80 
+1796550560968 CPU usage: 24.61% user, 8.52% sys, 66.86% idle 
+1796550560968 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550560968 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550560968 PhysMem: 23G used (5560M wired, 10G compressor), 72M unused.
+1796550560968 VM: 355T vsize, 6144M framework vsize, 31870878(132) swapins, 37466070(0) swapouts.
+1796550560968 Networks: packets: 280875221/406G in, 183451447/265G out.
+1796550560968 Disks: 273689440/5356G read, 114088731/2647G written.
+1796550560968 
+1796550560968 COMMAND          %CPU 
+1796550560968 com.apple.Virtua 194.0
+1796550560968 WindowServer     45.3 
+1796550560968 Code Helper      33.1 
+1796550560968 iTerm2           21.0 
+1796550560968 top              12.3 
+1796550560968 kernel_task      11.3 
+1796550560968 launchd          11.1 
+1796550560968 GarageBand       10.7 
+1796550562116 Processes: 608 total, 4 running, 604 sleeping, 5594 threads 
+1796550562116 2026/12/06 18:49:22
+1796550562116 Load Avg: 6.32, 6.62, 5.80 
+1796550562116 CPU usage: 23.18% user, 8.78% sys, 68.3% idle 
+1796550562116 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550562116 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550562116 PhysMem: 23G used (5881M wired, 10G compressor), 65M unused.
+1796550562116 VM: 355T vsize, 6144M framework vsize, 31870902(24) swapins, 37466070(0) swapouts.
+1796550562116 Networks: packets: 280875387/406G in, 183451613/265G out.
+1796550562116 Disks: 273689481/5356G read, 114088731/2647G written.
+1796550562116 
+1796550562116 COMMAND          %CPU 
+1796550562116 com.apple.Virtua 196.1
+1796550562116 WindowServer     44.9 
+1796550562116 Code Helper      34.2 
+1796550562116 kernel_task      20.1 
+1796550562116 iTerm2           16.4 
+1796550562116 top              14.2 
+1796550562116 GarageBand       10.8 
+1796550562116 Google Chrome He 8.6  
+1796550563264 Processes: 608 total, 3 running, 605 sleeping, 5590 threads 
+1796550563264 2026/12/06 18:49:23
+1796550563264 Load Avg: 6.32, 6.62, 5.80 
+1796550563264 CPU usage: 24.9% user, 8.32% sys, 67.57% idle 
+1796550563264 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550563264 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550563264 PhysMem: 23G used (5556M wired, 10G compressor), 68M unused.
+1796550563264 VM: 355T vsize, 6144M framework vsize, 31870910(8) swapins, 37466070(0) swapouts.
+1796550563264 Networks: packets: 280875543/406G in, 183451775/265G out.
+1796550563264 Disks: 273689494/5356G read, 114088740/2647G written.
+1796550563264 
+1796550563264 COMMAND          %CPU 
+1796550563264 com.apple.Virtua 199.0
+1796550563264 WindowServer     42.4 
+1796550563264 Code Helper      34.2 
+1796550563264 Google Chrome He 18.5 
+1796550563264 kernel_task      14.4 
+1796550563264 top              12.6 
+1796550563264 GarageBand       10.8 
+1796550563264 iTerm2           8.2  
+1796550564408 Processes: 608 total, 4 running, 604 sleeping, 5592 threads 
+1796550564408 2026/12/06 18:49:24
+1796550564408 Load Avg: 6.32, 6.62, 5.80 
+1796550564408 CPU usage: 22.47% user, 7.51% sys, 70.0% idle 
+1796550564408 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550564408 MemRegions: 30 total, 448K resident, 304K private, 2680M shared.
+1796550564408 PhysMem: 23G used (5568M wired, 10G compressor), 101M unused.
+1796550564408 VM: 355T vsize, 6144M framework vsize, 31870934(24) swapins, 37466070(0) swapouts.
+1796550564408 Networks: packets: 280875704/406G in, 183451936/265G out.
+1796550564408 Disks: 273689518/5356G read, 114088740/2647G written.
+1796550564408 
+1796550564408 COMMAND          %CPU 
+1796550564408 com.apple.Virtua 185.1
+1796550564408 WindowServer     44.9 
+1796550564408 Code Helper      32.7 
+1796550564408 iTerm2           12.4 
+1796550564408 top              12.2 
+1796550564408 GarageBand       10.9 
+1796550564408 kernel_task      9.2  
+1796550564408 Google Chrome He 5.0  
+1796550565570 Processes: 605 total, 4 running, 601 sleeping, 5566 threads 
+1796550565570 2026/12/06 18:49:25
+1796550565570 Load Avg: 6.21, 6.59, 5.79 
+1796550565570 CPU usage: 12.26% user, 6.70% sys, 81.2% idle 
+1796550565570 SharedLibs: 520M resident, 124M data, 89M linkedit.
+1796550565570 MemRegions: 0 total, 0B resident, 304K private, 2680M shared.
+1796550565570 PhysMem: 23G used (5803M wired, 10G compressor), 67M unused.
+1796550565570 VM: 354T vsize, 6144M framework vsize, 31870966(32) swapins, 37466070(0) swapouts.
+1796550565570 Networks: packets: 280875859/406G in, 183452093/265G out.
+1796550565570 Disks: 273689661/5356G read, 114088973/2647G written.
+1796550565570 
+1796550565570 COMMAND          %CPU 
+1796550565570 WindowServer     45.7 
+1796550565570 com.apple.Virtua 37.7 
+1796550565570 Code Helper      36.8 
+1796550565570 kernel_task      17.1 
+1796550565570 top              13.6 
+1796550565570 GarageBand       12.4 
+1796550565570 com.docker.backe 9.5  
+1796550565570 Google Chrome He 8.2  
+1796550566732 Processes: 606 total, 2 running, 604 sleeping, 5564 threads 

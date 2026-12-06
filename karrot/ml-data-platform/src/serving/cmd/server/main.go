@@ -1,5 +1,6 @@
 // Command feature-serving is the Go + gRPC half of the demo: it answers feature lookups from
-// Redis in one round trip per request (or per batch) and reports its own latency tail.
+// Redis or DynamoDB (FEATURE_STORE) in one round trip per request (or per batch), optionally
+// behind a fail-closed Redis rate limiter, and reports its own latency tail.
 package main
 
 import (
@@ -12,6 +13,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"runtime/metrics"
 	"strconv"
 	"syscall"
 	"time"
@@ -23,6 +25,7 @@ import (
 	"google.golang.org/grpc/reflection"
 
 	"feature-serving/gen/fspb"
+	"feature-serving/internal/ratelimit"
 	"feature-serving/internal/server"
 	"feature-serving/internal/store"
 	"feature-serving/internal/telemetry"
@@ -48,17 +51,49 @@ func main() {
 	logger := log.New(os.Stdout, "feature-serving ", log.LstdFlags|log.LUTC)
 	metricsAddr := env("METRICS_ADDR", ":8080")
 
-	redisStore := store.NewRedis(store.RedisOptions{
-		Addr:     env("REDIS_ADDR", "localhost:6379"),
-		Password: os.Getenv("REDIS_PASSWORD"),
-		PoolSize: envInt("REDIS_POOL_SIZE", 64),
-		Timeout:  time.Duration(envInt("REDIS_TIMEOUT_MS", 500)) * time.Millisecond,
-	})
-	defer redisStore.Close()
+	var featureStore store.Store
+	switch kind := env("FEATURE_STORE", "redis"); kind {
+	case "redis":
+		featureStore = store.NewRedis(store.RedisOptions{
+			Addr:     env("REDIS_ADDR", "localhost:6379"),
+			Password: os.Getenv("REDIS_PASSWORD"),
+			PoolSize: envInt("REDIS_POOL_SIZE", 64),
+			Timeout:  time.Duration(envInt("REDIS_TIMEOUT_MS", 500)) * time.Millisecond,
+		})
+	case "dynamodb":
+		dynamoStore, err := store.NewDynamo(context.Background(), store.DynamoOptions{
+			Endpoint: os.Getenv("DYNAMODB_ENDPOINT"),
+			Table:    env("DYNAMODB_TABLE", store.DefaultFeaturesTable),
+			MaxConns: envInt("DYNAMODB_MAX_CONNS", 128),
+		})
+		if err != nil {
+			logger.Fatalf("dynamodb store: %v", err)
+		}
+		featureStore = dynamoStore
+	default:
+		logger.Fatalf("FEATURE_STORE must be redis or dynamodb, got %q", kind)
+	}
+	defer featureStore.Close()
+
+	// RATE_LIMIT_PER_SECOND > 0 turns on the per-caller limiter; 0 keeps the original behaviour.
+	var limiter *ratelimit.Limiter
+	if perSecond := envInt("RATE_LIMIT_PER_SECOND", 0); perSecond > 0 {
+		limiter = ratelimit.New(ratelimit.Options{
+			Addr:      env("RATE_LIMIT_REDIS_ADDR", env("REDIS_ADDR", "localhost:6379")),
+			PerSecond: int64(perSecond),
+			Timeout:   time.Duration(envInt("RATE_LIMIT_TIMEOUT_MS", 10)) * time.Millisecond,
+			PoolSize:  envInt("RATE_LIMIT_POOL_SIZE", 128),
+		})
+		defer limiter.Close()
+	}
 
 	startedAt := time.Now()
 	tracker := telemetry.NewTracker(envInt("LATENCY_WINDOW", 20000), startedAt)
-	service := server.New(redisStore, tracker, server.DefaultBudget(), envInt("MAX_BATCH_USERS", server.DefaultMaxBatchUsers))
+	service := server.New(featureStore, tracker, server.DefaultBudget(), envInt("MAX_BATCH_USERS", server.DefaultMaxBatchUsers), limiter)
+	service.SlowLog = time.Duration(envInt("SLOW_LOG_MS", 0)) * time.Millisecond
+	if service.SlowLog > 0 {
+		go logSchedLatency(100 * time.Millisecond)
+	}
 
 	grpcServer := grpc.NewServer(
 		grpc.MaxRecvMsgSize(4<<20),
@@ -79,7 +114,7 @@ func main() {
 
 	metricsServer := &http.Server{
 		Addr:              metricsAddr,
-		Handler:           metricsHandler(service, redisStore, logger),
+		Handler:           metricsHandler(service, featureStore, tracker, logger),
 		ReadHeaderTimeout: 2 * time.Second,
 	}
 	go func() {
@@ -108,8 +143,12 @@ func main() {
 }
 
 // metricsHandler serves the same numbers as GetQualityMetrics, for humans and for a scrape.
-func metricsHandler(service *server.Service, s store.Store, logger *log.Logger) http.Handler {
+func metricsHandler(service *server.Service, s store.Store, tracker *telemetry.Tracker, logger *log.Logger) http.Handler {
 	mux := http.NewServeMux()
+	mux.HandleFunc("/metrics/prometheus", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; version=0.0.4")
+		tracker.WritePrometheus(w)
+	})
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
 		ctx, cancel := context.WithTimeout(r.Context(), time.Second)
 		defer cancel()
@@ -134,6 +173,8 @@ func metricsHandler(service *server.Service, s store.Store, logger *log.Logger) 
 			"startedAt":     report.StartedAt,
 			"uptimeSeconds": report.UptimeSeconds,
 			"errors":        report.Errors,
+			"incoming":      report.Incoming,
+			"rejected":      report.Rejected,
 			"serving": map[string]any{
 				"single": report.Single,
 				"batch":  report.Batch,
@@ -190,4 +231,34 @@ func envInt(key string, fallback int) int {
 		return fallback
 	}
 	return v
+}
+
+// logSchedLatency logs, every interval with any, how many goroutine wake-ups waited 1ms or more
+// to get a CPU after becoming runnable (Go runtime's sampled /sched/latencies). Diagnosis only.
+func logSchedLatency(every time.Duration) {
+	sample := []metrics.Sample{{Name: "/sched/latencies:seconds"}}
+	var prev []uint64
+	for range time.Tick(every) {
+		metrics.Read(sample)
+		h := sample[0].Value.Float64Histogram()
+		if prev != nil {
+			var over1ms, over10ms uint64
+			maxMs := 0.0
+			for i, c := range h.Counts {
+				d := c - prev[i]
+				if d == 0 || h.Buckets[i] < 0.001 {
+					continue
+				}
+				over1ms += d
+				if h.Buckets[i] >= 0.01 {
+					over10ms += d
+				}
+				maxMs = h.Buckets[i] * 1000
+			}
+			if over1ms > 0 {
+				log.Printf("sched t_ms=%d over1ms=%d over10ms=%d max_ms=%.1f", time.Now().UnixMilli(), over1ms, over10ms, maxMs)
+			}
+		}
+		prev = append(prev[:0], h.Counts...)
+	}
 }

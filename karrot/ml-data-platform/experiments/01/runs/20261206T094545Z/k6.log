@@ -1,0 +1,1612 @@
+ Container karrot-ml-data-platform-redis-1 Running 
+ Container karrot-ml-data-platform-dynamodb-local-1 Running 
+ Container karrot-ml-data-platform-feature-serving-1 Running 
+ Container karrot-ml-data-platform-redis-1 Waiting 
+ Container karrot-ml-data-platform-redis-1 Healthy 
+ Container karrot-ml-data-platform-feature-serving-1 Waiting 
+ Container karrot-ml-data-platform-feature-serving-1 Healthy 
+ Container karrot-ml-data-platform-k6-run-c6a16965b5ba Creating 
+ Container karrot-ml-data-platform-k6-run-c6a16965b5ba Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: loadtest/k6-script.js
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 520 max VUs, 4m0s max duration (incl. graceful stop):
+              * features_batch: 4.00 iterations/s for 3m30s (maxVUs: 5-20, exec: batchRead, gracefulStop: 30s)
+              * features_single: 2000.00 iterations/s for 3m30s (maxVUs: 200-500, exec: singleRead, gracefulStop: 30s)
+
+time="2026-12-06T09:45:54Z" level=info msg="T0 1796550354322" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=82-0 sent_ms=1796550354367 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=83-0 sent_ms=1796550354367 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=80-0 sent_ms=1796550354367 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=56-0 sent_ms=1796550354367 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=68-0 sent_ms=1796550354367 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=104-0 sent_ms=1796550354369 took_ms=40 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=87-0 sent_ms=1796550354367 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=69-0 sent_ms=1796550354368 took_ms=41 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=84-0 sent_ms=1796550354368 took_ms=41 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=97-0 sent_ms=1796550354368 took_ms=41 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=88-0 sent_ms=1796550354367 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=81-0 sent_ms=1796550354367 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=77-0 sent_ms=1796550354367 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=79-0 sent_ms=1796550354367 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=78-0 sent_ms=1796550354367 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=96-0 sent_ms=1796550354368 took_ms=41 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=94-0 sent_ms=1796550354368 took_ms=41 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=71-0 sent_ms=1796550354368 took_ms=41 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=73-0 sent_ms=1796550354367 took_ms=43 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=66-0 sent_ms=1796550354367 took_ms=43 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=105-0 sent_ms=1796550354370 took_ms=40 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=89-0 sent_ms=1796550354370 took_ms=40 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=100-0 sent_ms=1796550354368 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=98-0 sent_ms=1796550354367 took_ms=43 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=75-0 sent_ms=1796550354367 took_ms=43 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=99-0 sent_ms=1796550354368 took_ms=42 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=74-0 sent_ms=1796550354367 took_ms=43 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=95-0 sent_ms=1796550354368 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=63-0 sent_ms=1796550354368 took_ms=42 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=103-0 sent_ms=1796550354368 took_ms=42 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=101-0 sent_ms=1796550354368 took_ms=42 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=106-0 sent_ms=1796550354369 took_ms=41 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=48-0 sent_ms=1796550354367 took_ms=43 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=60-0 sent_ms=1796550354367 took_ms=43 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=45-0 sent_ms=1796550354343 took_ms=67 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=76-0 sent_ms=1796550354368 took_ms=42 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=102-0 sent_ms=1796550354368 took_ms=42 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=54-0 sent_ms=1796550354367 took_ms=43 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=65-0 sent_ms=1796550354365 took_ms=45 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=62-0 sent_ms=1796550354367 took_ms=43 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=70-0 sent_ms=1796550354367 took_ms=43 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=67-0 sent_ms=1796550354367 took_ms=43 status=OK" source=console
+time="2026-12-06T09:45:54Z" level=info msg="SLOW id=72-0 sent_ms=1796550354367 took_ms=43 status=OK" source=console
+
+running (0m00.9s), 002/205 VUs, 1846 complete and 0 interrupted iterations
+features_batch    [   0% ] 00/05 VUs    0m00.9s/3m30s  4.00 iters/s
+features_single   [   0% ] 002/200 VUs  0m00.9s/3m30s  2000.00 iters/s
+
+running (0m01.9s), 003/205 VUs, 3848 complete and 0 interrupted iterations
+features_batch    [   1% ] 00/05 VUs    0m01.9s/3m30s  4.00 iters/s
+features_single   [   1% ] 003/200 VUs  0m01.9s/3m30s  2000.00 iters/s
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=22-20 sent_ms=1796550356321 took_ms=40 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=24-20 sent_ms=1796550356320 took_ms=40 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=21-20 sent_ms=1796550356321 took_ms=49 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=3-20 sent_ms=1796550356320 took_ms=50 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=183-19 sent_ms=1796550356315 took_ms=55 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=18-20 sent_ms=1796550356315 took_ms=58 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=195-19 sent_ms=1796550356323 took_ms=53 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=180-19 sent_ms=1796550356321 took_ms=55 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=190-19 sent_ms=1796550356321 took_ms=59 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=23-20 sent_ms=1796550356321 took_ms=60 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=204-19 sent_ms=1796550356321 took_ms=60 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=186-19 sent_ms=1796550356315 took_ms=67 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=46-20 sent_ms=1796550356342 took_ms=42 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=201-19 sent_ms=1796550356321 took_ms=63 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=28-20 sent_ms=1796550356322 took_ms=63 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=175-19 sent_ms=1796550356323 took_ms=62 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=2-20 sent_ms=1796550356321 took_ms=64 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=82-20 sent_ms=1796550356350 took_ms=39 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=29-20 sent_ms=1796550356338 took_ms=52 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=16-20 sent_ms=1796550356339 took_ms=51 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=35-20 sent_ms=1796550356339 took_ms=51 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=27-20 sent_ms=1796550356339 took_ms=51 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=42-20 sent_ms=1796550356342 took_ms=48 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=12-20 sent_ms=1796550356339 took_ms=51 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=30-20 sent_ms=1796550356339 took_ms=51 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=4-20 sent_ms=1796550356338 took_ms=53 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=83-20 sent_ms=1796550356350 took_ms=41 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=199-19 sent_ms=1796550356339 took_ms=52 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=31-20 sent_ms=1796550356333 took_ms=58 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=205-19 sent_ms=1796550356329 took_ms=62 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=196-19 sent_ms=1796550356324 took_ms=67 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=47-20 sent_ms=1796550356338 took_ms=76 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=103-20 sent_ms=1796550356365 took_ms=49 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=34-20 sent_ms=1796550356342 took_ms=72 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=20-20 sent_ms=1796550356330 took_ms=84 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=93-20 sent_ms=1796550356374 took_ms=43 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=61-20 sent_ms=1796550356345 took_ms=70 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=25-20 sent_ms=1796550356338 took_ms=76 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=53-20 sent_ms=1796550356342 took_ms=73 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=151-19 sent_ms=1796550356338 took_ms=77 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=43-20 sent_ms=1796550356347 took_ms=68 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=74-20 sent_ms=1796550356365 took_ms=52 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=66-20 sent_ms=1796550356365 took_ms=50 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=37-20 sent_ms=1796550356342 took_ms=73 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=86-19 sent_ms=1796550356333 took_ms=82 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=181-19 sent_ms=1796550356324 took_ms=91 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=57-20 sent_ms=1796550356347 took_ms=68 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=52-20 sent_ms=1796550356345 took_ms=70 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=98-20 sent_ms=1796550356365 took_ms=50 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=41-20 sent_ms=1796550356345 took_ms=70 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=198-19 sent_ms=1796550356338 took_ms=77 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=197-19 sent_ms=1796550356333 took_ms=82 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=113-19 sent_ms=1796550356321 took_ms=94 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=100-20 sent_ms=1796550356365 took_ms=50 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=72-20 sent_ms=1796550356371 took_ms=44 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=155-20 sent_ms=1796550356383 took_ms=32 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=105-20 sent_ms=1796550356365 took_ms=50 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=177-20 sent_ms=1796550356385 took_ms=30 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=111-20 sent_ms=1796550356374 took_ms=41 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=92-20 sent_ms=1796550356371 took_ms=44 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=32-20 sent_ms=1796550356338 took_ms=77 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=97-20 sent_ms=1796550356361 took_ms=54 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=39-20 sent_ms=1796550356339 took_ms=76 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=67-20 sent_ms=1796550356380 took_ms=35 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=68-20 sent_ms=1796550356350 took_ms=65 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=119-20 sent_ms=1796550356381 took_ms=34 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=167-20 sent_ms=1796550356381 took_ms=34 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=172-19 sent_ms=1796550356322 took_ms=93 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=95-20 sent_ms=1796550356365 took_ms=50 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=104-20 sent_ms=1796550356350 took_ms=65 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=58-20 sent_ms=1796550356345 took_ms=71 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=59-20 sent_ms=1796550356345 took_ms=71 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=62-20 sent_ms=1796550356371 took_ms=45 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=55-20 sent_ms=1796550356347 took_ms=69 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=33-20 sent_ms=1796550356339 took_ms=77 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=168-20 sent_ms=1796550356381 took_ms=35 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=75-20 sent_ms=1796550356365 took_ms=51 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=56-20 sent_ms=1796550356361 took_ms=55 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=200-19 sent_ms=1796550356338 took_ms=78 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=89-20 sent_ms=1796550356365 took_ms=51 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=73-20 sent_ms=1796550356365 took_ms=51 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=15-20 sent_ms=1796550356339 took_ms=77 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=162-19 sent_ms=1796550356321 took_ms=93 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=44-20 sent_ms=1796550356339 took_ms=76 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=185-20 sent_ms=1796550356385 took_ms=34 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=90-20 sent_ms=1796550356388 took_ms=31 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=138-20 sent_ms=1796550356371 took_ms=48 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=109-20 sent_ms=1796550356388 took_ms=31 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=169-20 sent_ms=1796550356388 took_ms=31 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=123-20 sent_ms=1796550356386 took_ms=33 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=36-20 sent_ms=1796550356346 took_ms=73 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=137-20 sent_ms=1796550356383 took_ms=36 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=38-20 sent_ms=1796550356339 took_ms=80 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=117-20 sent_ms=1796550356388 took_ms=31 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=84-20 sent_ms=1796550356361 took_ms=58 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=142-20 sent_ms=1796550356385 took_ms=34 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=107-20 sent_ms=1796550356374 took_ms=45 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=157-20 sent_ms=1796550356385 took_ms=34 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=126-20 sent_ms=1796550356380 took_ms=40 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=40-20 sent_ms=1796550356339 took_ms=81 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=51-20 sent_ms=1796550356350 took_ms=70 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=64-20 sent_ms=1796550356351 took_ms=69 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=116-20 sent_ms=1796550356381 took_ms=39 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=102-20 sent_ms=1796550356365 took_ms=55 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=159-20 sent_ms=1796550356380 took_ms=41 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=87-20 sent_ms=1796550356361 took_ms=59 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=69-20 sent_ms=1796550356361 took_ms=59 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=49-20 sent_ms=1796550356346 took_ms=74 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=79-20 sent_ms=1796550356365 took_ms=55 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=88-20 sent_ms=1796550356361 took_ms=59 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=50-20 sent_ms=1796550356342 took_ms=78 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=48-20 sent_ms=1796550356365 took_ms=55 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=129-20 sent_ms=1796550356380 took_ms=40 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=188-19 sent_ms=1796550356338 took_ms=82 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=94-20 sent_ms=1796550356365 took_ms=55 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=150-20 sent_ms=1796550356380 took_ms=40 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=101-20 sent_ms=1796550356361 took_ms=59 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=130-20 sent_ms=1796550356381 took_ms=39 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=182-19 sent_ms=1796550356333 took_ms=87 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=80-20 sent_ms=1796550356351 took_ms=69 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=128-20 sent_ms=1796550356381 took_ms=40 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=122-20 sent_ms=1796550356381 took_ms=40 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=133-20 sent_ms=1796550356374 took_ms=47 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=106-20 sent_ms=1796550356365 took_ms=56 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=144-20 sent_ms=1796550356380 took_ms=41 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=63-20 sent_ms=1796550356365 took_ms=56 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=81-20 sent_ms=1796550356364 took_ms=57 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=125-20 sent_ms=1796550356372 took_ms=49 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=11-20 sent_ms=1796550356339 took_ms=82 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=131-20 sent_ms=1796550356380 took_ms=40 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=132-20 sent_ms=1796550356389 took_ms=32 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=9-20 sent_ms=1796550356338 took_ms=83 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=163-20 sent_ms=1796550356382 took_ms=40 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=96-20 sent_ms=1796550356364 took_ms=58 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=143-20 sent_ms=1796550356390 took_ms=32 status=OK" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=191-19 sent_ms=1796550356338 took_ms=86 status=Unavailable" source=console
+time="2026-12-06T09:45:56Z" level=info msg="SLOW id=160-20 sent_ms=1796550356395 took_ms=30 status=OK" source=console
+
+running (0m02.9s), 002/205 VUs, 5853 complete and 0 interrupted iterations
+features_batch    [   1% ] 00/05 VUs    0m02.9s/3m30s  4.00 iters/s
+features_single   [   1% ] 001/200 VUs  0m02.9s/3m30s  2000.00 iters/s
+time="2026-12-06T09:45:57Z" level=info msg="SLOW id=177-35 sent_ms=1796550357857 took_ms=31 status=OK" source=console
+time="2026-12-06T09:45:57Z" level=info msg="SLOW id=95-35 sent_ms=1796550357858 took_ms=31 status=OK" source=console
+time="2026-12-06T09:45:57Z" level=info msg="SLOW id=104-35 sent_ms=1796550357858 took_ms=32 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=126-38 sent_ms=1796550358186 took_ms=32 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=127-38 sent_ms=1796550358194 took_ms=35 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=184-38 sent_ms=1796550358219 took_ms=31 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=192-38 sent_ms=1796550358215 took_ms=35 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=203-38 sent_ms=1796550358220 took_ms=30 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=158-38 sent_ms=1796550358217 took_ms=33 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=6-39 sent_ms=1796550358218 took_ms=32 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=134-38 sent_ms=1796550358218 took_ms=33 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=63-38 sent_ms=1796550358211 took_ms=40 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=154-38 sent_ms=1796550358217 took_ms=34 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=108-38 sent_ms=1796550358218 took_ms=33 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=14-39 sent_ms=1796550358217 took_ms=34 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=170-38 sent_ms=1796550358216 took_ms=35 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=160-38 sent_ms=1796550358221 took_ms=30 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=1-39 sent_ms=1796550358218 took_ms=33 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=183-38 sent_ms=1796550358220 took_ms=31 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=171-38 sent_ms=1796550358222 took_ms=30 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=179-38 sent_ms=1796550358221 took_ms=31 status=OK" source=console
+
+running (0m03.9s), 049/205 VUs, 7827 complete and 0 interrupted iterations
+features_batch    [   2% ] 00/05 VUs    0m03.9s/3m30s  4.00 iters/s
+features_single   [   2% ] 049/200 VUs  0m03.9s/3m30s  2000.00 iters/s
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=194-38 sent_ms=1796550358218 took_ms=35 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=176-38 sent_ms=1796550358218 took_ms=35 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=26-39 sent_ms=1796550358216 took_ms=38 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=51-38 sent_ms=1796550358194 took_ms=60 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=19-39 sent_ms=1796550358222 took_ms=32 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=139-38 sent_ms=1796550358216 took_ms=38 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=180-38 sent_ms=1796550358222 took_ms=32 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=178-38 sent_ms=1796550358220 took_ms=34 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=112-38 sent_ms=1796550358218 took_ms=36 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=166-38 sent_ms=1796550358217 took_ms=35 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=175-38 sent_ms=1796550358221 took_ms=33 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=46-39 sent_ms=1796550358218 took_ms=36 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=3-39 sent_ms=1796550358221 took_ms=33 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=21-39 sent_ms=1796550358222 took_ms=32 status=OK" source=console
+time="2026-12-06T09:45:58Z" level=info msg="SLOW id=201-38 sent_ms=1796550358221 took_ms=35 status=OK" source=console
+
+running (0m04.9s), 000/205 VUs, 9862 complete and 0 interrupted iterations
+features_batch    [   2% ] 00/05 VUs    0m04.9s/3m30s  4.00 iters/s
+features_single   [   2% ] 000/200 VUs  0m04.9s/3m30s  2000.00 iters/s
+
+running (0m05.9s), 005/205 VUs, 11862 complete and 0 interrupted iterations
+features_batch    [   3% ] 00/05 VUs    0m05.9s/3m30s  4.00 iters/s
+features_single   [   3% ] 005/200 VUs  0m05.9s/3m30s  2000.00 iters/s
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=70-67 sent_ms=1796550361008 took_ms=50 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=204-66 sent_ms=1796550361008 took_ms=50 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=140-66 sent_ms=1796550361007 took_ms=51 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=164-66 sent_ms=1796550361009 took_ms=55 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=77-67 sent_ms=1796550361013 took_ms=53 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=205-66 sent_ms=1796550361013 took_ms=57 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=110-67 sent_ms=1796550361013 took_ms=58 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=156-66 sent_ms=1796550361013 took_ms=62 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=189-66 sent_ms=1796550361013 took_ms=76 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=4-67 sent_ms=1796550361013 took_ms=76 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=12-67 sent_ms=1796550361009 took_ms=81 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=192-66 sent_ms=1796550361013 took_ms=77 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=63-66 sent_ms=1796550361059 took_ms=32 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=191-65 sent_ms=1796550361059 took_ms=32 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=158-66 sent_ms=1796550361059 took_ms=32 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=99-67 sent_ms=1796550361059 took_ms=32 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=148-67 sent_ms=1796550361063 took_ms=30 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=184-66 sent_ms=1796550361013 took_ms=80 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=73-67 sent_ms=1796550361065 took_ms=33 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=161-66 sent_ms=1796550361065 took_ms=33 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=56-67 sent_ms=1796550361064 took_ms=34 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=53-67 sent_ms=1796550361065 took_ms=33 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=92-67 sent_ms=1796550361066 took_ms=32 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=181-66 sent_ms=1796550361064 took_ms=34 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=45-67 sent_ms=1796550361065 took_ms=33 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=82-67 sent_ms=1796550361065 took_ms=35 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=44-67 sent_ms=1796550361064 took_ms=39 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=32-67 sent_ms=1796550361065 took_ms=38 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=58-67 sent_ms=1796550361063 took_ms=40 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=103-67 sent_ms=1796550361064 took_ms=39 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=33-67 sent_ms=1796550361065 took_ms=39 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=170-66 sent_ms=1796550361064 took_ms=40 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=177-67 sent_ms=1796550361067 took_ms=38 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=98-67 sent_ms=1796550361065 took_ms=40 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=97-67 sent_ms=1796550361064 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=51-66 sent_ms=1796550361066 took_ms=40 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=105-67 sent_ms=1796550361064 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=61-67 sent_ms=1796550361064 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=171-66 sent_ms=1796550361064 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=199-66 sent_ms=1796550361064 took_ms=42 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=172-66 sent_ms=1796550361064 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=6-67 sent_ms=1796550361066 took_ms=40 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=111-67 sent_ms=1796550361064 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=67-67 sent_ms=1796550361064 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=26-67 sent_ms=1796550361065 took_ms=41 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=165-67 sent_ms=1796550361066 took_ms=40 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=116-67 sent_ms=1796550361069 took_ms=42 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=90-67 sent_ms=1796550361064 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=135-67 sent_ms=1796550361065 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=85-67 sent_ms=1796550361065 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=47-67 sent_ms=1796550361065 took_ms=42 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=14-67 sent_ms=1796550361064 took_ms=43 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=86-66 sent_ms=1796550361064 took_ms=43 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=167-67 sent_ms=1796550361064 took_ms=43 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=76-67 sent_ms=1796550361066 took_ms=41 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=74-67 sent_ms=1796550361064 took_ms=43 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=93-67 sent_ms=1796550361064 took_ms=43 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=175-66 sent_ms=1796550361066 took_ms=41 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=115-67 sent_ms=1796550361064 took_ms=43 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=38-67 sent_ms=1796550361075 took_ms=33 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=91-67 sent_ms=1796550361065 took_ms=43 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=37-67 sent_ms=1796550361064 took_ms=44 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=160-66 sent_ms=1796550361064 took_ms=45 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=89-67 sent_ms=1796550361075 took_ms=36 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=41-67 sent_ms=1796550361064 took_ms=45 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=196-66 sent_ms=1796550361064 took_ms=46 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=52-67 sent_ms=1796550361065 took_ms=41 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=198-66 sent_ms=1796550361064 took_ms=45 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=176-66 sent_ms=1796550361065 took_ms=41 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=95-67 sent_ms=1796550361071 took_ms=40 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=19-67 sent_ms=1796550361066 took_ms=48 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=123-67 sent_ms=1796550361083 took_ms=31 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=104-67 sent_ms=1796550361082 took_ms=32 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=81-67 sent_ms=1796550361085 took_ms=30 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=150-67 sent_ms=1796550361077 took_ms=43 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=188-66 sent_ms=1796550361076 took_ms=44 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=48-67 sent_ms=1796550361075 took_ms=46 status=Unavailable" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=130-67 sent_ms=1796550361091 took_ms=30 status=Unavailable" source=console
+
+running (0m06.9s), 057/205 VUs, 13813 complete and 0 interrupted iterations
+features_batch    [   3% ] 00/05 VUs    0m06.9s/3m30s  4.00 iters/s
+features_single   [   3% ] 057/200 VUs  0m06.9s/3m30s  2000.00 iters/s
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=11-68 sent_ms=1796550361214 took_ms=39 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=54-69 sent_ms=1796550361215 took_ms=39 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=4-69 sent_ms=1796550361221 took_ms=34 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=101-68 sent_ms=1796550361214 took_ms=43 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=42-69 sent_ms=1796550361214 took_ms=43 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=192-68 sent_ms=1796550361222 took_ms=37 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=203-68 sent_ms=1796550361220 took_ms=39 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=114-68 sent_ms=1796550361214 took_ms=46 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=164-68 sent_ms=1796550361214 took_ms=46 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=185-69 sent_ms=1796550361214 took_ms=47 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=72-69 sent_ms=1796550361223 took_ms=38 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=31-69 sent_ms=1796550361221 took_ms=40 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=205-68 sent_ms=1796550361217 took_ms=44 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=187-68 sent_ms=1796550361214 took_ms=47 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=189-68 sent_ms=1796550361220 took_ms=42 status=OK" source=console
+time="2026-12-06T09:46:01Z" level=info msg="SLOW id=134-68 sent_ms=1796550361222 took_ms=41 status=OK" source=console
+
+running (0m07.9s), 002/205 VUs, 15872 complete and 0 interrupted iterations
+features_batch    [   4% ] 00/05 VUs    0m07.9s/3m30s  4.00 iters/s
+features_single   [   4% ] 002/200 VUs  0m07.9s/3m30s  2000.00 iters/s
+
+running (0m08.9s), 003/205 VUs, 17876 complete and 0 interrupted iterations
+features_batch    [   4% ] 00/05 VUs    0m08.9s/3m30s  4.00 iters/s
+features_single   [   4% ] 003/200 VUs  0m08.9s/3m30s  2000.00 iters/s
+
+running (0m09.9s), 000/205 VUs, 19882 complete and 0 interrupted iterations
+features_batch    [   5% ] 00/05 VUs    0m09.9s/3m30s  4.00 iters/s
+features_single   [   5% ] 000/200 VUs  0m09.9s/3m30s  2000.00 iters/s
+
+running (0m10.9s), 000/205 VUs, 21885 complete and 0 interrupted iterations
+features_batch    [   5% ] 00/05 VUs    0m10.9s/3m30s  4.00 iters/s
+features_single   [   5% ] 001/200 VUs  0m10.9s/3m30s  2000.00 iters/s
+time="2026-12-06T09:46:05Z" level=info msg="SLOW id=126-111 sent_ms=1796550365503 took_ms=33 status=OK" source=console
+time="2026-12-06T09:46:05Z" level=info msg="SLOW id=127-111 sent_ms=1796550365504 took_ms=32 status=OK" source=console
+time="2026-12-06T09:46:05Z" level=info msg="SLOW id=150-111 sent_ms=1796550365508 took_ms=30 status=OK" source=console
+time="2026-12-06T09:46:05Z" level=info msg="SLOW id=36-111 sent_ms=1796550365508 took_ms=30 status=OK" source=console
+time="2026-12-06T09:46:05Z" level=info msg="SLOW id=190-111 sent_ms=1796550365508 took_ms=30 status=OK" source=console
+time="2026-12-06T09:46:05Z" level=info msg="SLOW id=84-111 sent_ms=1796550365508 took_ms=30 status=OK" source=console
+time="2026-12-06T09:46:05Z" level=info msg="SLOW id=29-112 sent_ms=1796550365507 took_ms=31 status=OK" source=console
+time="2026-12-06T09:46:05Z" level=info msg="SLOW id=48-111 sent_ms=1796550365508 took_ms=30 status=OK" source=console
+time="2026-12-06T09:46:05Z" level=info msg="SLOW id=120-111 sent_ms=1796550365508 took_ms=31 status=OK" source=console
+time="2026-12-06T09:46:05Z" level=info msg="SLOW id=60-112 sent_ms=1796550365508 took_ms=35 status=OK" source=console
+time="2026-12-06T09:46:05Z" level=info msg="SLOW id=44-112 sent_ms=1796550365516 took_ms=30 status=Unavailable" source=console
+time="2026-12-06T09:46:05Z" level=info msg="SLOW id=54-112 sent_ms=1796550365516 took_ms=30 status=Unavailable" source=console
+time="2026-12-06T09:46:05Z" level=info msg="SLOW id=11-111 sent_ms=1796550365516 took_ms=30 status=Unavailable" source=console
+time="2026-12-06T09:46:05Z" level=info msg="SLOW id=1-112 sent_ms=1796550365516 took_ms=30 status=Unavailable" source=console
+time="2026-12-06T09:46:05Z" level=info msg="SLOW id=149-111 sent_ms=1796550365516 took_ms=30 status=OK" source=console
+
+running (0m11.9s), 002/205 VUs, 23888 complete and 0 interrupted iterations
+features_batch    [   6% ] 00/05 VUs    0m11.9s/3m30s  4.00 iters/s
+features_single   [   6% ] 002/200 VUs  0m11.9s/3m30s  2000.00 iters/s
+
+running (0m12.9s), 003/205 VUs, 25892 complete and 0 interrupted iterations
+features_batch    [   6% ] 00/05 VUs    0m12.9s/3m30s  4.00 iters/s
+features_single   [   6% ] 003/200 VUs  0m12.9s/3m30s  2000.00 iters/s
+
+running (0m13.9s), 002/205 VUs, 27897 complete and 0 interrupted iterations
+features_batch    [   7% ] 00/05 VUs    0m13.9s/3m30s  4.00 iters/s
+features_single   [   7% ] 001/200 VUs  0m13.9s/3m30s  2000.00 iters/s
+
+running (0m14.9s), 002/205 VUs, 29901 complete and 0 interrupted iterations
+features_batch    [   7% ] 00/05 VUs    0m14.9s/3m30s  4.00 iters/s
+features_single   [   7% ] 002/200 VUs  0m14.9s/3m30s  2000.00 iters/s
+
+running (0m15.9s), 002/205 VUs, 31905 complete and 0 interrupted iterations
+features_batch    [   8% ] 00/05 VUs    0m15.9s/3m30s  4.00 iters/s
+features_single   [   8% ] 001/200 VUs  0m15.9s/3m30s  2000.00 iters/s
+
+running (0m16.9s), 001/205 VUs, 33909 complete and 0 interrupted iterations
+features_batch    [   8% ] 00/05 VUs    0m16.9s/3m30s  4.00 iters/s
+features_single   [   8% ] 001/200 VUs  0m16.9s/3m30s  2000.00 iters/s
+
+running (0m17.9s), 000/205 VUs, 35914 complete and 0 interrupted iterations
+features_batch    [   9% ] 00/05 VUs    0m17.9s/3m30s  4.00 iters/s
+features_single   [   9% ] 002/200 VUs  0m17.9s/3m30s  2000.00 iters/s
+
+running (0m18.9s), 001/205 VUs, 37917 complete and 0 interrupted iterations
+features_batch    [   9% ] 00/05 VUs    0m18.9s/3m30s  4.00 iters/s
+features_single   [   9% ] 001/200 VUs  0m18.9s/3m30s  2000.00 iters/s
+
+running (0m19.9s), 001/205 VUs, 39920 complete and 0 interrupted iterations
+features_batch    [   9% ] 00/05 VUs    0m19.9s/3m30s  4.00 iters/s
+features_single   [   9% ] 001/200 VUs  0m19.9s/3m30s  2000.00 iters/s
+
+running (0m20.9s), 003/205 VUs, 41924 complete and 0 interrupted iterations
+features_batch    [  10% ] 00/05 VUs    0m20.9s/3m30s  4.00 iters/s
+features_single   [  10% ] 003/200 VUs  0m20.9s/3m30s  2000.00 iters/s
+
+running (0m21.9s), 002/205 VUs, 43930 complete and 0 interrupted iterations
+features_batch    [  10% ] 00/05 VUs    0m21.9s/3m30s  4.00 iters/s
+features_single   [  10% ] 002/200 VUs  0m21.9s/3m30s  2000.00 iters/s
+
+running (0m22.9s), 002/205 VUs, 45934 complete and 0 interrupted iterations
+features_batch    [  11% ] 00/05 VUs    0m22.9s/3m30s  4.00 iters/s
+features_single   [  11% ] 002/200 VUs  0m22.9s/3m30s  2000.00 iters/s
+
+running (0m23.9s), 001/205 VUs, 47938 complete and 0 interrupted iterations
+features_batch    [  11% ] 00/05 VUs    0m23.9s/3m30s  4.00 iters/s
+features_single   [  11% ] 001/200 VUs  0m23.9s/3m30s  2000.00 iters/s
+
+running (0m24.9s), 002/205 VUs, 49942 complete and 0 interrupted iterations
+features_batch    [  12% ] 00/05 VUs    0m24.9s/3m30s  4.00 iters/s
+features_single   [  12% ] 002/200 VUs  0m24.9s/3m30s  2000.00 iters/s
+
+running (0m25.9s), 003/205 VUs, 51944 complete and 0 interrupted iterations
+features_batch    [  12% ] 00/05 VUs    0m25.9s/3m30s  4.00 iters/s
+features_single   [  12% ] 003/200 VUs  0m25.9s/3m30s  2000.00 iters/s
+
+running (0m26.9s), 002/205 VUs, 53950 complete and 0 interrupted iterations
+features_batch    [  13% ] 00/05 VUs    0m26.9s/3m30s  4.00 iters/s
+features_single   [  13% ] 002/200 VUs  0m26.9s/3m30s  2000.00 iters/s
+
+running (0m27.9s), 001/205 VUs, 55954 complete and 0 interrupted iterations
+features_batch    [  13% ] 00/05 VUs    0m27.9s/3m30s  4.00 iters/s
+features_single   [  13% ] 001/200 VUs  0m27.9s/3m30s  2000.00 iters/s
+
+running (0m28.9s), 002/205 VUs, 57957 complete and 0 interrupted iterations
+features_batch    [  14% ] 00/05 VUs    0m28.9s/3m30s  4.00 iters/s
+features_single   [  14% ] 003/200 VUs  0m28.9s/3m30s  2000.00 iters/s
+
+running (0m29.9s), 001/205 VUs, 59962 complete and 0 interrupted iterations
+features_batch    [  14% ] 00/05 VUs    0m29.9s/3m30s  4.00 iters/s
+features_single   [  14% ] 001/200 VUs  0m29.9s/3m30s  2000.00 iters/s
+
+running (0m30.9s), 001/205 VUs, 61965 complete and 0 interrupted iterations
+features_batch    [  15% ] 00/05 VUs    0m30.9s/3m30s  4.00 iters/s
+features_single   [  15% ] 002/200 VUs  0m30.9s/3m30s  2000.00 iters/s
+
+running (0m31.9s), 000/205 VUs, 63970 complete and 0 interrupted iterations
+features_batch    [  15% ] 00/05 VUs    0m31.9s/3m30s  4.00 iters/s
+features_single   [  15% ] 000/200 VUs  0m31.9s/3m30s  2000.00 iters/s
+
+running (0m32.9s), 003/205 VUs, 65972 complete and 0 interrupted iterations
+features_batch    [  16% ] 00/05 VUs    0m32.9s/3m30s  4.00 iters/s
+features_single   [  16% ] 003/200 VUs  0m32.9s/3m30s  2000.00 iters/s
+
+running (0m33.9s), 001/205 VUs, 67978 complete and 0 interrupted iterations
+features_batch    [  16% ] 00/05 VUs    0m33.9s/3m30s  4.00 iters/s
+features_single   [  16% ] 001/200 VUs  0m33.9s/3m30s  2000.00 iters/s
+
+running (0m34.9s), 005/205 VUs, 69977 complete and 0 interrupted iterations
+features_batch    [  17% ] 00/05 VUs    0m34.9s/3m30s  4.00 iters/s
+features_single   [  17% ] 005/200 VUs  0m34.9s/3m30s  2000.00 iters/s
+
+running (0m35.9s), 004/205 VUs, 71983 complete and 0 interrupted iterations
+features_batch    [  17% ] 00/05 VUs    0m35.9s/3m30s  4.00 iters/s
+features_single   [  17% ] 004/200 VUs  0m35.9s/3m30s  2000.00 iters/s
+
+running (0m36.9s), 003/205 VUs, 73988 complete and 0 interrupted iterations
+features_batch    [  18% ] 00/05 VUs    0m36.9s/3m30s  4.00 iters/s
+features_single   [  18% ] 004/200 VUs  0m36.9s/3m30s  2000.00 iters/s
+
+running (0m37.9s), 003/205 VUs, 75992 complete and 0 interrupted iterations
+features_batch    [  18% ] 00/05 VUs    0m37.9s/3m30s  4.00 iters/s
+features_single   [  18% ] 003/200 VUs  0m37.9s/3m30s  2000.00 iters/s
+
+running (0m38.9s), 002/205 VUs, 77997 complete and 0 interrupted iterations
+features_batch    [  19% ] 00/05 VUs    0m38.9s/3m30s  4.00 iters/s
+features_single   [  19% ] 001/200 VUs  0m38.9s/3m30s  2000.00 iters/s
+
+running (0m39.9s), 001/205 VUs, 80002 complete and 0 interrupted iterations
+features_batch    [  19% ] 00/05 VUs    0m39.9s/3m30s  4.00 iters/s
+features_single   [  19% ] 001/200 VUs  0m39.9s/3m30s  2000.00 iters/s
+
+running (0m40.9s), 002/205 VUs, 82006 complete and 0 interrupted iterations
+features_batch    [  19% ] 00/05 VUs    0m40.9s/3m30s  4.00 iters/s
+features_single   [  19% ] 003/200 VUs  0m40.9s/3m30s  2000.00 iters/s
+
+running (0m41.9s), 000/205 VUs, 84010 complete and 0 interrupted iterations
+features_batch    [  20% ] 00/05 VUs    0m41.9s/3m30s  4.00 iters/s
+features_single   [  20% ] 000/200 VUs  0m41.9s/3m30s  2000.00 iters/s
+
+running (0m42.9s), 001/205 VUs, 86015 complete and 0 interrupted iterations
+features_batch    [  20% ] 00/05 VUs    0m42.9s/3m30s  4.00 iters/s
+features_single   [  20% ] 001/200 VUs  0m42.9s/3m30s  2000.00 iters/s
+
+running (0m43.9s), 000/205 VUs, 88017 complete and 0 interrupted iterations
+features_batch    [  21% ] 00/05 VUs    0m43.9s/3m30s  4.00 iters/s
+features_single   [  21% ] 003/200 VUs  0m43.9s/3m30s  2000.00 iters/s
+
+running (0m44.9s), 002/205 VUs, 90020 complete and 0 interrupted iterations
+features_batch    [  21% ] 00/05 VUs    0m44.9s/3m30s  4.00 iters/s
+features_single   [  21% ] 003/200 VUs  0m44.9s/3m30s  2000.00 iters/s
+
+running (0m45.9s), 002/205 VUs, 92025 complete and 0 interrupted iterations
+features_batch    [  22% ] 00/05 VUs    0m45.9s/3m30s  4.00 iters/s
+features_single   [  22% ] 001/200 VUs  0m45.9s/3m30s  2000.00 iters/s
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=106-464 sent_ms=1796550400758 took_ms=36 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=32-464 sent_ms=1796550400757 took_ms=37 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=37-464 sent_ms=1796550400755 took_ms=32 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=105-464 sent_ms=1796550400758 took_ms=30 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=143-464 sent_ms=1796550400758 took_ms=33 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=178-463 sent_ms=1796550400745 took_ms=48 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=139-463 sent_ms=1796550400751 took_ms=34 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=161-463 sent_ms=1796550400747 took_ms=45 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=149-463 sent_ms=1796550400749 took_ms=46 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=187-463 sent_ms=1796550400759 took_ms=41 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=3-464 sent_ms=1796550400752 took_ms=48 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=8-465 sent_ms=1796550400769 took_ms=31 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=79-464 sent_ms=1796550400775 took_ms=31 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=64-464 sent_ms=1796550400769 took_ms=37 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=167-464 sent_ms=1796550400775 took_ms=32 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=47-464 sent_ms=1796550400776 took_ms=31 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=82-464 sent_ms=1796550400769 took_ms=38 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=116-464 sent_ms=1796550400775 took_ms=32 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=133-464 sent_ms=1796550400777 took_ms=31 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=175-463 sent_ms=1796550400775 took_ms=33 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=85-464 sent_ms=1796550400776 took_ms=32 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=119-464 sent_ms=1796550400752 took_ms=56 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=92-464 sent_ms=1796550400776 took_ms=32 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=34-464 sent_ms=1796550400769 took_ms=41 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=51-463 sent_ms=1796550400772 took_ms=38 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=115-464 sent_ms=1796550400777 took_ms=33 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=145-464 sent_ms=1796550400777 took_ms=33 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=148-464 sent_ms=1796550400758 took_ms=53 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=102-464 sent_ms=1796550400772 took_ms=39 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=198-463 sent_ms=1796550400773 took_ms=38 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=40-465 sent_ms=1796550400784 took_ms=32 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=78-465 sent_ms=1796550400784 took_ms=32 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=199-463 sent_ms=1796550400778 took_ms=39 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=134-463 sent_ms=1796550400775 took_ms=42 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=38-464 sent_ms=1796550400776 took_ms=40 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=14-464 sent_ms=1796550400775 took_ms=42 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=170-463 sent_ms=1796550400755 took_ms=62 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=93-464 sent_ms=1796550400780 took_ms=37 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=200-463 sent_ms=1796550400785 took_ms=31 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=122-464 sent_ms=1796550400778 took_ms=40 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=135-464 sent_ms=1796550400772 took_ms=47 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=196-463 sent_ms=1796550400782 took_ms=38 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=21-465 sent_ms=1796550400781 took_ms=39 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=87-464 sent_ms=1796550400785 took_ms=36 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=52-464 sent_ms=1796550400783 took_ms=38 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=35-465 sent_ms=1796550400791 took_ms=30 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=91-464 sent_ms=1796550400777 took_ms=44 status=OK" source=console
+time="2026-12-06T09:46:40Z" level=info msg="SLOW id=22-465 sent_ms=1796550400755 took_ms=66 status=OK" source=console
+
+running (0m46.9s), 001/205 VUs, 94029 complete and 0 interrupted iterations
+features_batch    [  22% ] 00/05 VUs    0m46.9s/3m30s  4.00 iters/s
+features_single   [  22% ] 002/200 VUs  0m46.9s/3m30s  2000.00 iters/s
+
+running (0m47.9s), 002/205 VUs, 96032 complete and 0 interrupted iterations
+features_batch    [  23% ] 00/05 VUs    0m47.9s/3m30s  4.00 iters/s
+features_single   [  23% ] 003/200 VUs  0m47.9s/3m30s  2000.00 iters/s
+
+running (0m48.9s), 001/205 VUs, 98038 complete and 0 interrupted iterations
+features_batch    [  23% ] 00/05 VUs    0m48.9s/3m30s  4.00 iters/s
+features_single   [  23% ] 001/200 VUs  0m48.9s/3m30s  2000.00 iters/s
+
+running (0m49.9s), 002/205 VUs, 100041 complete and 0 interrupted iterations
+features_batch    [  24% ] 00/05 VUs    0m49.9s/3m30s  4.00 iters/s
+features_single   [  24% ] 002/200 VUs  0m49.9s/3m30s  2000.00 iters/s
+
+running (0m50.9s), 001/205 VUs, 102045 complete and 0 interrupted iterations
+features_batch    [  24% ] 00/05 VUs    0m50.9s/3m30s  4.00 iters/s
+features_single   [  24% ] 001/200 VUs  0m50.9s/3m30s  2000.00 iters/s
+
+running (0m51.9s), 002/205 VUs, 104048 complete and 0 interrupted iterations
+features_batch    [  25% ] 00/05 VUs    0m51.9s/3m30s  4.00 iters/s
+features_single   [  25% ] 003/200 VUs  0m51.9s/3m30s  2000.00 iters/s
+
+running (0m52.9s), 001/205 VUs, 106053 complete and 0 interrupted iterations
+features_batch    [  25% ] 00/05 VUs    0m52.9s/3m30s  4.00 iters/s
+features_single   [  25% ] 001/200 VUs  0m52.9s/3m30s  2000.00 iters/s
+
+running (0m53.9s), 004/205 VUs, 108055 complete and 0 interrupted iterations
+features_batch    [  26% ] 00/05 VUs    0m53.9s/3m30s  4.00 iters/s
+features_single   [  26% ] 004/200 VUs  0m53.9s/3m30s  2000.00 iters/s
+
+running (0m54.9s), 000/205 VUs, 110063 complete and 0 interrupted iterations
+features_batch    [  26% ] 00/05 VUs    0m54.9s/3m30s  4.00 iters/s
+features_single   [  26% ] 001/200 VUs  0m54.9s/3m30s  2000.00 iters/s
+
+running (0m55.9s), 002/205 VUs, 112065 complete and 0 interrupted iterations
+features_batch    [  27% ] 00/05 VUs    0m55.9s/3m30s  4.00 iters/s
+features_single   [  27% ] 002/200 VUs  0m55.9s/3m30s  2000.00 iters/s
+
+running (0m56.9s), 000/205 VUs, 114070 complete and 0 interrupted iterations
+features_batch    [  27% ] 00/05 VUs    0m56.9s/3m30s  4.00 iters/s
+features_single   [  27% ] 002/200 VUs  0m56.9s/3m30s  2000.00 iters/s
+
+running (0m57.9s), 001/205 VUs, 116074 complete and 0 interrupted iterations
+features_batch    [  28% ] 00/05 VUs    0m57.9s/3m30s  4.00 iters/s
+features_single   [  28% ] 001/200 VUs  0m57.9s/3m30s  2000.00 iters/s
+
+running (0m58.9s), 001/205 VUs, 118078 complete and 0 interrupted iterations
+features_batch    [  28% ] 00/05 VUs    0m58.9s/3m30s  4.00 iters/s
+features_single   [  28% ] 002/200 VUs  0m58.9s/3m30s  2000.00 iters/s
+
+running (0m59.9s), 001/205 VUs, 120081 complete and 0 interrupted iterations
+features_batch    [  29% ] 00/05 VUs    0m59.9s/3m30s  4.00 iters/s
+features_single   [  29% ] 002/200 VUs  0m59.9s/3m30s  2000.00 iters/s
+
+running (1m00.9s), 004/205 VUs, 122082 complete and 0 interrupted iterations
+features_batch    [  29% ] 00/05 VUs    1m00.9s/3m30s  4.00 iters/s
+features_single   [  29% ] 004/200 VUs  1m00.9s/3m30s  2000.00 iters/s
+
+running (1m01.9s), 003/205 VUs, 124088 complete and 0 interrupted iterations
+features_batch    [  29% ] 00/05 VUs    1m01.9s/3m30s  4.00 iters/s
+features_single   [  29% ] 003/200 VUs  1m01.9s/3m30s  2000.00 iters/s
+
+running (1m02.9s), 001/205 VUs, 126094 complete and 0 interrupted iterations
+features_batch    [  30% ] 00/05 VUs    1m02.9s/3m30s  4.00 iters/s
+features_single   [  30% ] 002/200 VUs  1m02.9s/3m30s  2000.00 iters/s
+
+running (1m03.9s), 001/205 VUs, 128098 complete and 0 interrupted iterations
+features_batch    [  30% ] 00/05 VUs    1m03.9s/3m30s  4.00 iters/s
+features_single   [  30% ] 001/200 VUs  1m03.9s/3m30s  2000.00 iters/s
+
+running (1m04.9s), 001/205 VUs, 130102 complete and 0 interrupted iterations
+features_batch    [  31% ] 00/05 VUs    1m04.9s/3m30s  4.00 iters/s
+features_single   [  31% ] 001/200 VUs  1m04.9s/3m30s  2000.00 iters/s
+
+running (1m05.9s), 001/205 VUs, 132105 complete and 0 interrupted iterations
+features_batch    [  31% ] 00/05 VUs    1m05.9s/3m30s  4.00 iters/s
+features_single   [  31% ] 001/200 VUs  1m05.9s/3m30s  2000.00 iters/s
+
+running (1m06.9s), 000/205 VUs, 134110 complete and 0 interrupted iterations
+features_batch    [  32% ] 00/05 VUs    1m06.9s/3m30s  4.00 iters/s
+features_single   [  32% ] 001/200 VUs  1m06.9s/3m30s  2000.00 iters/s
+
+running (1m07.9s), 000/205 VUs, 136114 complete and 0 interrupted iterations
+features_batch    [  32% ] 00/05 VUs    1m07.9s/3m30s  4.00 iters/s
+features_single   [  32% ] 001/200 VUs  1m07.9s/3m30s  2000.00 iters/s
+
+running (1m08.9s), 003/205 VUs, 138116 complete and 0 interrupted iterations
+features_batch    [  33% ] 00/05 VUs    1m08.9s/3m30s  4.00 iters/s
+features_single   [  33% ] 003/200 VUs  1m08.9s/3m30s  2000.00 iters/s
+
+running (1m09.9s), 001/205 VUs, 140121 complete and 0 interrupted iterations
+features_batch    [  33% ] 00/05 VUs    1m09.9s/3m30s  4.00 iters/s
+features_single   [  33% ] 001/200 VUs  1m09.9s/3m30s  2000.00 iters/s
+
+running (1m10.9s), 003/205 VUs, 142124 complete and 0 interrupted iterations
+features_batch    [  34% ] 00/05 VUs    1m10.9s/3m30s  4.00 iters/s
+features_single   [  34% ] 003/200 VUs  1m10.9s/3m30s  2000.00 iters/s
+
+running (1m11.9s), 001/205 VUs, 144129 complete and 0 interrupted iterations
+features_batch    [  34% ] 00/05 VUs    1m11.9s/3m30s  4.00 iters/s
+features_single   [  34% ] 002/200 VUs  1m11.9s/3m30s  2000.00 iters/s
+
+running (1m12.9s), 000/205 VUs, 146134 complete and 0 interrupted iterations
+features_batch    [  35% ] 00/05 VUs    1m12.9s/3m30s  4.00 iters/s
+features_single   [  35% ] 000/200 VUs  1m12.9s/3m30s  2000.00 iters/s
+
+running (1m13.9s), 001/205 VUs, 148137 complete and 0 interrupted iterations
+features_batch    [  35% ] 00/05 VUs    1m13.9s/3m30s  4.00 iters/s
+features_single   [  35% ] 002/200 VUs  1m13.9s/3m30s  2000.00 iters/s
+
+running (1m14.9s), 003/205 VUs, 150140 complete and 0 interrupted iterations
+features_batch    [  36% ] 00/05 VUs    1m14.9s/3m30s  4.00 iters/s
+features_single   [  36% ] 003/200 VUs  1m14.9s/3m30s  2000.00 iters/s
+
+running (1m15.9s), 000/205 VUs, 152146 complete and 0 interrupted iterations
+features_batch    [  36% ] 00/05 VUs    1m15.9s/3m30s  4.00 iters/s
+features_single   [  36% ] 000/200 VUs  1m15.9s/3m30s  2000.00 iters/s
+
+running (1m16.9s), 004/205 VUs, 154147 complete and 0 interrupted iterations
+features_batch    [  37% ] 00/05 VUs    1m16.9s/3m30s  4.00 iters/s
+features_single   [  37% ] 004/200 VUs  1m16.9s/3m30s  2000.00 iters/s
+
+running (1m17.9s), 001/205 VUs, 156154 complete and 0 interrupted iterations
+features_batch    [  37% ] 00/05 VUs    1m17.9s/3m30s  4.00 iters/s
+features_single   [  37% ] 001/200 VUs  1m17.9s/3m30s  2000.00 iters/s
+
+running (1m18.9s), 003/205 VUs, 158156 complete and 0 interrupted iterations
+features_batch    [  38% ] 00/05 VUs    1m18.9s/3m30s  4.00 iters/s
+features_single   [  38% ] 003/200 VUs  1m18.9s/3m30s  2000.00 iters/s
+
+running (1m19.9s), 002/205 VUs, 160161 complete and 0 interrupted iterations
+features_batch    [  38% ] 00/05 VUs    1m19.9s/3m30s  4.00 iters/s
+features_single   [  38% ] 002/200 VUs  1m19.9s/3m30s  2000.00 iters/s
+
+running (1m20.9s), 000/205 VUs, 162166 complete and 0 interrupted iterations
+features_batch    [  39% ] 00/05 VUs    1m20.9s/3m30s  4.00 iters/s
+features_single   [  39% ] 002/200 VUs  1m20.9s/3m30s  2000.00 iters/s
+
+running (1m21.9s), 004/205 VUs, 164167 complete and 0 interrupted iterations
+features_batch    [  39% ] 00/05 VUs    1m21.9s/3m30s  4.00 iters/s
+features_single   [  39% ] 004/200 VUs  1m21.9s/3m30s  2000.00 iters/s
+
+running (1m22.9s), 001/205 VUs, 166175 complete and 0 interrupted iterations
+features_batch    [  39% ] 00/05 VUs    1m22.9s/3m30s  4.00 iters/s
+features_single   [  39% ] 001/200 VUs  1m22.9s/3m30s  2000.00 iters/s
+
+running (1m23.9s), 003/205 VUs, 168175 complete and 0 interrupted iterations
+features_batch    [  40% ] 00/05 VUs    1m23.9s/3m30s  4.00 iters/s
+features_single   [  40% ] 003/200 VUs  1m23.9s/3m30s  2000.00 iters/s
+
+running (1m24.9s), 001/205 VUs, 170183 complete and 0 interrupted iterations
+features_batch    [  40% ] 00/05 VUs    1m24.9s/3m30s  4.00 iters/s
+features_single   [  40% ] 001/200 VUs  1m24.9s/3m30s  2000.00 iters/s
+
+running (1m25.9s), 004/205 VUs, 172183 complete and 0 interrupted iterations
+features_batch    [  41% ] 00/05 VUs    1m25.9s/3m30s  4.00 iters/s
+features_single   [  41% ] 004/200 VUs  1m25.9s/3m30s  2000.00 iters/s
+
+running (1m26.9s), 001/205 VUs, 174190 complete and 0 interrupted iterations
+features_batch    [  41% ] 00/05 VUs    1m26.9s/3m30s  4.00 iters/s
+features_single   [  41% ] 002/200 VUs  1m26.9s/3m30s  2000.00 iters/s
+
+running (1m27.9s), 001/205 VUs, 176194 complete and 0 interrupted iterations
+features_batch    [  42% ] 00/05 VUs    1m27.9s/3m30s  4.00 iters/s
+features_single   [  42% ] 002/200 VUs  1m27.9s/3m30s  2000.00 iters/s
+
+running (1m28.9s), 003/205 VUs, 178197 complete and 0 interrupted iterations
+features_batch    [  42% ] 00/05 VUs    1m28.9s/3m30s  4.00 iters/s
+features_single   [  42% ] 003/200 VUs  1m28.9s/3m30s  2000.00 iters/s
+
+running (1m29.9s), 000/205 VUs, 180202 complete and 0 interrupted iterations
+features_batch    [  43% ] 00/05 VUs    1m29.9s/3m30s  4.00 iters/s
+features_single   [  43% ] 000/200 VUs  1m29.9s/3m30s  2000.00 iters/s
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=114-904 sent_ms=1796550444818 took_ms=52 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=152-904 sent_ms=1796550444818 took_ms=54 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=42-905 sent_ms=1796550444813 took_ms=57 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=61-905 sent_ms=1796550444813 took_ms=57 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=126-904 sent_ms=1796550444813 took_ms=57 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=201-904 sent_ms=1796550444818 took_ms=58 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=77-905 sent_ms=1796550444798 took_ms=30 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=49-904 sent_ms=1796550444805 took_ms=71 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=39-905 sent_ms=1796550444811 took_ms=66 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=96-904 sent_ms=1796550444818 took_ms=59 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=63-904 sent_ms=1796550444828 took_ms=49 status=Unavailable" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=144-904 sent_ms=1796550444805 took_ms=73 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=137-905 sent_ms=1796550444821 took_ms=58 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=150-904 sent_ms=1796550444807 took_ms=72 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=164-904 sent_ms=1796550444821 took_ms=58 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=84-904 sent_ms=1796550444802 took_ms=78 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=52-904 sent_ms=1796550444805 took_ms=75 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=80-904 sent_ms=1796550444813 took_ms=67 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=177-905 sent_ms=1796550444811 took_ms=69 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=120-904 sent_ms=1796550444810 took_ms=70 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=196-903 sent_ms=1796550444809 took_ms=71 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=53-905 sent_ms=1796550444818 took_ms=63 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=91-904 sent_ms=1796550444821 took_ms=60 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=146-904 sent_ms=1796550444822 took_ms=59 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=117-904 sent_ms=1796550444806 took_ms=75 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=87-904 sent_ms=1796550444810 took_ms=71 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=155-905 sent_ms=1796550444805 took_ms=77 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=172-904 sent_ms=1796550444823 took_ms=58 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=125-904 sent_ms=1796550444805 took_ms=76 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=181-904 sent_ms=1796550444818 took_ms=64 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=16-905 sent_ms=1796550444807 took_ms=75 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=97-905 sent_ms=1796550444822 took_ms=59 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=43-905 sent_ms=1796550444826 took_ms=56 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=154-904 sent_ms=1796550444825 took_ms=57 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=134-903 sent_ms=1796550444805 took_ms=77 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=99-905 sent_ms=1796550444821 took_ms=61 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=35-905 sent_ms=1796550444808 took_ms=74 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=199-903 sent_ms=1796550444802 took_ms=80 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=162-904 sent_ms=1796550444820 took_ms=63 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=18-905 sent_ms=1796550444818 took_ms=65 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=166-904 sent_ms=1796550444818 took_ms=65 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=192-904 sent_ms=1796550444821 took_ms=62 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=169-905 sent_ms=1796550444813 took_ms=72 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=148-904 sent_ms=1796550444805 took_ms=81 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=22-905 sent_ms=1796550444825 took_ms=63 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=128-904 sent_ms=1796550444802 took_ms=91 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=174-904 sent_ms=1796550444828 took_ms=66 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=103-905 sent_ms=1796550444824 took_ms=70 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=197-904 sent_ms=1796550444826 took_ms=68 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=113-904 sent_ms=1796550444817 took_ms=80 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=190-904 sent_ms=1796550444828 took_ms=70 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=138-905 sent_ms=1796550444818 took_ms=81 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=11-904 sent_ms=1796550444872 took_ms=30 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=66-905 sent_ms=1796550444823 took_ms=81 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=83-905 sent_ms=1796550444873 took_ms=31 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=82-905 sent_ms=1796550444875 took_ms=30 status=OK" source=console
+time="2026-12-06T09:47:24Z" level=info msg="SLOW id=58-905 sent_ms=1796550444825 took_ms=80 status=OK" source=console
+
+running (1m30.9s), 002/205 VUs, 182205 complete and 0 interrupted iterations
+features_batch    [  43% ] 00/05 VUs    1m30.9s/3m30s  4.00 iters/s
+features_single   [  43% ] 002/200 VUs  1m30.9s/3m30s  2000.00 iters/s
+
+running (1m31.9s), 003/205 VUs, 184207 complete and 0 interrupted iterations
+features_batch    [  44% ] 00/05 VUs    1m31.9s/3m30s  4.00 iters/s
+features_single   [  44% ] 004/200 VUs  1m31.9s/3m30s  2000.00 iters/s
+
+running (1m32.9s), 001/205 VUs, 186215 complete and 0 interrupted iterations
+features_batch    [  44% ] 00/05 VUs    1m32.9s/3m30s  4.00 iters/s
+features_single   [  44% ] 001/200 VUs  1m32.9s/3m30s  2000.00 iters/s
+
+running (1m33.9s), 002/205 VUs, 188217 complete and 0 interrupted iterations
+features_batch    [  45% ] 00/05 VUs    1m33.9s/3m30s  4.00 iters/s
+features_single   [  45% ] 002/200 VUs  1m33.9s/3m30s  2000.00 iters/s
+
+running (1m34.9s), 001/205 VUs, 190221 complete and 0 interrupted iterations
+features_batch    [  45% ] 00/05 VUs    1m34.9s/3m30s  4.00 iters/s
+features_single   [  45% ] 002/200 VUs  1m34.9s/3m30s  2000.00 iters/s
+
+running (1m35.9s), 001/205 VUs, 192226 complete and 0 interrupted iterations
+features_batch    [  46% ] 00/05 VUs    1m35.9s/3m30s  4.00 iters/s
+features_single   [  46% ] 001/200 VUs  1m35.9s/3m30s  2000.00 iters/s
+
+running (1m36.9s), 001/205 VUs, 194229 complete and 0 interrupted iterations
+features_batch    [  46% ] 00/05 VUs    1m36.9s/3m30s  4.00 iters/s
+features_single   [  46% ] 001/200 VUs  1m36.9s/3m30s  2000.00 iters/s
+
+running (1m37.9s), 000/205 VUs, 196233 complete and 0 interrupted iterations
+features_batch    [  47% ] 00/05 VUs    1m37.9s/3m30s  4.00 iters/s
+features_single   [  47% ] 000/200 VUs  1m37.9s/3m30s  2000.00 iters/s
+
+running (1m38.9s), 002/205 VUs, 198238 complete and 0 interrupted iterations
+features_batch    [  47% ] 00/05 VUs    1m38.9s/3m30s  4.00 iters/s
+features_single   [  47% ] 003/200 VUs  1m38.9s/3m30s  2000.00 iters/s
+
+running (1m39.9s), 001/205 VUs, 200242 complete and 0 interrupted iterations
+features_batch    [  48% ] 00/05 VUs    1m39.9s/3m30s  4.00 iters/s
+features_single   [  48% ] 001/200 VUs  1m39.9s/3m30s  2000.00 iters/s
+
+running (1m40.9s), 000/205 VUs, 202245 complete and 0 interrupted iterations
+features_batch    [  48% ] 00/05 VUs    1m40.9s/3m30s  4.00 iters/s
+features_single   [  48% ] 001/200 VUs  1m40.9s/3m30s  2000.00 iters/s
+
+running (1m41.9s), 003/205 VUs, 204248 complete and 0 interrupted iterations
+features_batch    [  49% ] 00/05 VUs    1m41.9s/3m30s  4.00 iters/s
+features_single   [  49% ] 003/200 VUs  1m41.9s/3m30s  2000.00 iters/s
+
+running (1m42.9s), 001/205 VUs, 206253 complete and 0 interrupted iterations
+features_batch    [  49% ] 00/05 VUs    1m42.9s/3m30s  4.00 iters/s
+features_single   [  49% ] 001/200 VUs  1m42.9s/3m30s  2000.00 iters/s
+
+running (1m43.9s), 003/205 VUs, 208256 complete and 0 interrupted iterations
+features_batch    [  49% ] 00/05 VUs    1m43.9s/3m30s  4.00 iters/s
+features_single   [  49% ] 003/200 VUs  1m43.9s/3m30s  2000.00 iters/s
+
+running (1m44.9s), 003/205 VUs, 210260 complete and 0 interrupted iterations
+features_batch    [  50% ] 00/05 VUs    1m44.9s/3m30s  4.00 iters/s
+features_single   [  50% ] 003/200 VUs  1m44.9s/3m30s  2000.00 iters/s
+
+running (1m45.9s), 001/205 VUs, 212266 complete and 0 interrupted iterations
+features_batch    [  50% ] 00/05 VUs    1m45.9s/3m30s  4.00 iters/s
+features_single   [  50% ] 001/200 VUs  1m45.9s/3m30s  2000.00 iters/s
+
+running (1m46.9s), 015/205 VUs, 214256 complete and 0 interrupted iterations
+features_batch    [  51% ] 00/05 VUs    1m46.9s/3m30s  4.00 iters/s
+features_single   [  51% ] 015/200 VUs  1m46.9s/3m30s  2000.00 iters/s
+
+running (1m47.9s), 002/205 VUs, 216272 complete and 0 interrupted iterations
+features_batch    [  51% ] 00/05 VUs    1m47.9s/3m30s  4.00 iters/s
+features_single   [  51% ] 003/200 VUs  1m47.9s/3m30s  2000.00 iters/s
+
+running (1m48.9s), 001/205 VUs, 218279 complete and 0 interrupted iterations
+features_batch    [  52% ] 00/05 VUs    1m48.9s/3m30s  4.00 iters/s
+features_single   [  52% ] 001/200 VUs  1m48.9s/3m30s  2000.00 iters/s
+
+running (1m49.9s), 002/205 VUs, 220282 complete and 0 interrupted iterations
+features_batch    [  52% ] 00/05 VUs    1m49.9s/3m30s  4.00 iters/s
+features_single   [  52% ] 002/200 VUs  1m49.9s/3m30s  2000.00 iters/s
+
+running (1m50.9s), 001/205 VUs, 222287 complete and 0 interrupted iterations
+features_batch    [  53% ] 00/05 VUs    1m50.9s/3m30s  4.00 iters/s
+features_single   [  53% ] 001/200 VUs  1m50.9s/3m30s  2000.00 iters/s
+
+running (1m51.9s), 001/205 VUs, 224290 complete and 0 interrupted iterations
+features_batch    [  53% ] 00/05 VUs    1m51.9s/3m30s  4.00 iters/s
+features_single   [  53% ] 001/200 VUs  1m51.9s/3m30s  2000.00 iters/s
+
+running (1m52.9s), 000/205 VUs, 226293 complete and 0 interrupted iterations
+features_batch    [  54% ] 00/05 VUs    1m52.9s/3m30s  4.00 iters/s
+features_single   [  54% ] 001/200 VUs  1m52.9s/3m30s  2000.00 iters/s
+
+running (1m53.9s), 001/205 VUs, 228298 complete and 0 interrupted iterations
+features_batch    [  54% ] 00/05 VUs    1m53.9s/3m30s  4.00 iters/s
+features_single   [  54% ] 001/200 VUs  1m53.9s/3m30s  2000.00 iters/s
+
+running (1m54.9s), 001/205 VUs, 230301 complete and 0 interrupted iterations
+features_batch    [  55% ] 00/05 VUs    1m54.9s/3m30s  4.00 iters/s
+features_single   [  55% ] 002/200 VUs  1m54.9s/3m30s  2000.00 iters/s
+
+running (1m55.9s), 002/205 VUs, 232305 complete and 0 interrupted iterations
+features_batch    [  55% ] 00/05 VUs    1m55.9s/3m30s  4.00 iters/s
+features_single   [  55% ] 001/200 VUs  1m55.9s/3m30s  2000.00 iters/s
+
+running (1m56.9s), 002/205 VUs, 234308 complete and 0 interrupted iterations
+features_batch    [  56% ] 00/05 VUs    1m56.9s/3m30s  4.00 iters/s
+features_single   [  56% ] 002/200 VUs  1m56.9s/3m30s  2000.00 iters/s
+
+running (1m57.9s), 002/205 VUs, 236313 complete and 0 interrupted iterations
+features_batch    [  56% ] 00/05 VUs    1m57.9s/3m30s  4.00 iters/s
+features_single   [  56% ] 002/200 VUs  1m57.9s/3m30s  2000.00 iters/s
+
+running (1m58.9s), 003/205 VUs, 238316 complete and 0 interrupted iterations
+features_batch    [  57% ] 00/05 VUs    1m58.9s/3m30s  4.00 iters/s
+features_single   [  57% ] 003/200 VUs  1m58.9s/3m30s  2000.00 iters/s
+
+running (1m59.9s), 001/205 VUs, 240321 complete and 0 interrupted iterations
+features_batch    [  57% ] 00/05 VUs    1m59.9s/3m30s  4.00 iters/s
+features_single   [  57% ] 001/200 VUs  1m59.9s/3m30s  2000.00 iters/s
+
+running (2m00.9s), 002/205 VUs, 242326 complete and 0 interrupted iterations
+features_batch    [  58% ] 00/05 VUs    2m00.9s/3m30s  4.00 iters/s
+features_single   [  58% ] 002/200 VUs  2m00.9s/3m30s  2000.00 iters/s
+
+running (2m01.9s), 001/205 VUs, 244330 complete and 0 interrupted iterations
+features_batch    [  58% ] 00/05 VUs    2m01.9s/3m30s  4.00 iters/s
+features_single   [  58% ] 001/200 VUs  2m01.9s/3m30s  2000.00 iters/s
+
+running (2m02.9s), 001/205 VUs, 246334 complete and 0 interrupted iterations
+features_batch    [  59% ] 00/05 VUs    2m02.9s/3m30s  4.00 iters/s
+features_single   [  59% ] 001/200 VUs  2m02.9s/3m30s  2000.00 iters/s
+
+running (2m03.9s), 002/205 VUs, 248337 complete and 0 interrupted iterations
+features_batch    [  59% ] 00/05 VUs    2m03.9s/3m30s  4.00 iters/s
+features_single   [  59% ] 002/200 VUs  2m03.9s/3m30s  2000.00 iters/s
+
+running (2m04.9s), 001/205 VUs, 250342 complete and 0 interrupted iterations
+features_batch    [  59% ] 00/05 VUs    2m04.9s/3m30s  4.00 iters/s
+features_single   [  59% ] 001/200 VUs  2m04.9s/3m30s  2000.00 iters/s
+
+running (2m05.9s), 003/205 VUs, 252345 complete and 0 interrupted iterations
+features_batch    [  60% ] 00/05 VUs    2m05.9s/3m30s  4.00 iters/s
+features_single   [  60% ] 004/200 VUs  2m05.9s/3m30s  2000.00 iters/s
+
+running (2m06.9s), 001/205 VUs, 254349 complete and 0 interrupted iterations
+features_batch    [  60% ] 00/05 VUs    2m06.9s/3m30s  4.00 iters/s
+features_single   [  60% ] 001/200 VUs  2m06.9s/3m30s  2000.00 iters/s
+
+running (2m07.9s), 001/205 VUs, 256353 complete and 0 interrupted iterations
+features_batch    [  61% ] 00/05 VUs    2m07.9s/3m30s  4.00 iters/s
+features_single   [  61% ] 001/200 VUs  2m07.9s/3m30s  2000.00 iters/s
+
+running (2m08.9s), 002/205 VUs, 258358 complete and 0 interrupted iterations
+features_batch    [  61% ] 00/05 VUs    2m08.9s/3m30s  4.00 iters/s
+features_single   [  61% ] 002/200 VUs  2m08.9s/3m30s  2000.00 iters/s
+
+running (2m09.9s), 001/205 VUs, 260362 complete and 0 interrupted iterations
+features_batch    [  62% ] 00/05 VUs    2m09.9s/3m30s  4.00 iters/s
+features_single   [  62% ] 001/200 VUs  2m09.9s/3m30s  2000.00 iters/s
+
+running (2m10.9s), 003/205 VUs, 262364 complete and 0 interrupted iterations
+features_batch    [  62% ] 00/05 VUs    2m10.9s/3m30s  4.00 iters/s
+features_single   [  62% ] 003/200 VUs  2m10.9s/3m30s  2000.00 iters/s
+
+running (2m11.9s), 002/205 VUs, 264368 complete and 0 interrupted iterations
+features_batch    [  63% ] 00/05 VUs    2m11.9s/3m30s  4.00 iters/s
+features_single   [  63% ] 002/200 VUs  2m11.9s/3m30s  2000.00 iters/s
+
+running (2m12.9s), 003/205 VUs, 266372 complete and 0 interrupted iterations
+features_batch    [  63% ] 00/05 VUs    2m12.9s/3m30s  4.00 iters/s
+features_single   [  63% ] 003/200 VUs  2m12.9s/3m30s  2000.00 iters/s
+
+running (2m13.9s), 002/205 VUs, 268378 complete and 0 interrupted iterations
+features_batch    [  64% ] 00/05 VUs    2m13.9s/3m30s  4.00 iters/s
+features_single   [  64% ] 002/200 VUs  2m13.9s/3m30s  2000.00 iters/s
+
+running (2m14.9s), 002/205 VUs, 270381 complete and 0 interrupted iterations
+features_batch    [  64% ] 00/05 VUs    2m14.9s/3m30s  4.00 iters/s
+features_single   [  64% ] 002/200 VUs  2m14.9s/3m30s  2000.00 iters/s
+
+running (2m15.9s), 003/205 VUs, 272384 complete and 0 interrupted iterations
+features_batch    [  65% ] 00/05 VUs    2m15.9s/3m30s  4.00 iters/s
+features_single   [  65% ] 003/200 VUs  2m15.9s/3m30s  2000.00 iters/s
+
+running (2m16.9s), 002/205 VUs, 274390 complete and 0 interrupted iterations
+features_batch    [  65% ] 00/05 VUs    2m16.9s/3m30s  4.00 iters/s
+features_single   [  65% ] 002/200 VUs  2m16.9s/3m30s  2000.00 iters/s
+
+running (2m17.9s), 003/205 VUs, 276392 complete and 0 interrupted iterations
+features_batch    [  66% ] 00/05 VUs    2m17.9s/3m30s  4.00 iters/s
+features_single   [  66% ] 003/200 VUs  2m17.9s/3m30s  2000.00 iters/s
+
+running (2m18.9s), 001/205 VUs, 278399 complete and 0 interrupted iterations
+features_batch    [  66% ] 00/05 VUs    2m18.9s/3m30s  4.00 iters/s
+features_single   [  66% ] 001/200 VUs  2m18.9s/3m30s  2000.00 iters/s
+
+running (2m19.9s), 002/205 VUs, 280401 complete and 0 interrupted iterations
+features_batch    [  67% ] 00/05 VUs    2m19.9s/3m30s  4.00 iters/s
+features_single   [  67% ] 002/200 VUs  2m19.9s/3m30s  2000.00 iters/s
+
+running (2m20.9s), 002/205 VUs, 282404 complete and 0 interrupted iterations
+features_batch    [  67% ] 00/05 VUs    2m20.9s/3m30s  4.00 iters/s
+features_single   [  67% ] 003/200 VUs  2m20.9s/3m30s  2000.00 iters/s
+
+running (2m21.9s), 001/205 VUs, 284410 complete and 0 interrupted iterations
+features_batch    [  68% ] 00/05 VUs    2m21.9s/3m30s  4.00 iters/s
+features_single   [  68% ] 001/200 VUs  2m21.9s/3m30s  2000.00 iters/s
+
+running (2m22.9s), 004/205 VUs, 286411 complete and 0 interrupted iterations
+features_batch    [  68% ] 00/05 VUs    2m22.9s/3m30s  4.00 iters/s
+features_single   [  68% ] 001/200 VUs  2m22.9s/3m30s  2000.00 iters/s
+
+running (2m23.9s), 001/205 VUs, 288418 complete and 0 interrupted iterations
+features_batch    [  69% ] 00/05 VUs    2m23.9s/3m30s  4.00 iters/s
+features_single   [  69% ] 002/200 VUs  2m23.9s/3m30s  2000.00 iters/s
+
+running (2m24.9s), 003/205 VUs, 290420 complete and 0 interrupted iterations
+features_batch    [  69% ] 00/05 VUs    2m24.9s/3m30s  4.00 iters/s
+features_single   [  69% ] 003/200 VUs  2m24.9s/3m30s  2000.00 iters/s
+
+running (2m25.9s), 001/205 VUs, 292425 complete and 0 interrupted iterations
+features_batch    [  69% ] 00/05 VUs    2m25.9s/3m30s  4.00 iters/s
+features_single   [  69% ] 001/200 VUs  2m25.9s/3m30s  2000.00 iters/s
+
+running (2m26.9s), 002/205 VUs, 294428 complete and 0 interrupted iterations
+features_batch    [  70% ] 00/05 VUs    2m26.9s/3m30s  4.00 iters/s
+features_single   [  70% ] 002/200 VUs  2m26.9s/3m30s  2000.00 iters/s
+
+running (2m27.9s), 001/205 VUs, 296433 complete and 0 interrupted iterations
+features_batch    [  70% ] 00/05 VUs    2m27.9s/3m30s  4.00 iters/s
+features_single   [  70% ] 001/200 VUs  2m27.9s/3m30s  2000.00 iters/s
+
+running (2m28.9s), 001/205 VUs, 298438 complete and 0 interrupted iterations
+features_batch    [  71% ] 00/05 VUs    2m28.9s/3m30s  4.00 iters/s
+features_single   [  71% ] 001/200 VUs  2m28.9s/3m30s  2000.00 iters/s
+
+running (2m29.9s), 000/205 VUs, 300442 complete and 0 interrupted iterations
+features_batch    [  71% ] 00/05 VUs    2m29.9s/3m30s  4.00 iters/s
+features_single   [  71% ] 001/200 VUs  2m29.9s/3m30s  2000.00 iters/s
+
+running (2m30.9s), 001/205 VUs, 302446 complete and 0 interrupted iterations
+features_batch    [  72% ] 00/05 VUs    2m30.9s/3m30s  4.00 iters/s
+features_single   [  72% ] 001/200 VUs  2m30.9s/3m30s  2000.00 iters/s
+
+running (2m31.9s), 001/205 VUs, 304449 complete and 0 interrupted iterations
+features_batch    [  72% ] 00/05 VUs    2m31.9s/3m30s  4.00 iters/s
+features_single   [  72% ] 002/200 VUs  2m31.9s/3m30s  2000.00 iters/s
+
+running (2m32.9s), 003/205 VUs, 306452 complete and 0 interrupted iterations
+features_batch    [  73% ] 00/05 VUs    2m32.9s/3m30s  4.00 iters/s
+features_single   [  73% ] 003/200 VUs  2m32.9s/3m30s  2000.00 iters/s
+
+running (2m33.9s), 002/205 VUs, 308458 complete and 0 interrupted iterations
+features_batch    [  73% ] 00/05 VUs    2m33.9s/3m30s  4.00 iters/s
+features_single   [  73% ] 002/200 VUs  2m33.9s/3m30s  2000.00 iters/s
+
+running (2m34.9s), 003/205 VUs, 310460 complete and 0 interrupted iterations
+features_batch    [  74% ] 00/05 VUs    2m34.9s/3m30s  4.00 iters/s
+features_single   [  74% ] 003/200 VUs  2m34.9s/3m30s  2000.00 iters/s
+
+running (2m35.9s), 002/205 VUs, 312464 complete and 0 interrupted iterations
+features_batch    [  74% ] 00/05 VUs    2m35.9s/3m30s  4.00 iters/s
+features_single   [  74% ] 002/200 VUs  2m35.9s/3m30s  2000.00 iters/s
+
+running (2m36.9s), 002/205 VUs, 314469 complete and 0 interrupted iterations
+features_batch    [  75% ] 00/05 VUs    2m36.9s/3m30s  4.00 iters/s
+features_single   [  75% ] 001/200 VUs  2m36.9s/3m30s  2000.00 iters/s
+
+running (2m37.9s), 001/205 VUs, 316473 complete and 0 interrupted iterations
+features_batch    [  75% ] 00/05 VUs    2m37.9s/3m30s  4.00 iters/s
+features_single   [  75% ] 001/200 VUs  2m37.9s/3m30s  2000.00 iters/s
+
+running (2m38.9s), 000/205 VUs, 318478 complete and 0 interrupted iterations
+features_batch    [  76% ] 00/05 VUs    2m38.9s/3m30s  4.00 iters/s
+features_single   [  76% ] 001/200 VUs  2m38.9s/3m30s  2000.00 iters/s
+
+running (2m39.9s), 001/205 VUs, 320482 complete and 0 interrupted iterations
+features_batch    [  76% ] 00/05 VUs    2m39.9s/3m30s  4.00 iters/s
+features_single   [  76% ] 001/200 VUs  2m39.9s/3m30s  2000.00 iters/s
+
+running (2m40.9s), 001/205 VUs, 322486 complete and 0 interrupted iterations
+features_batch    [  77% ] 00/05 VUs    2m40.9s/3m30s  4.00 iters/s
+features_single   [  77% ] 001/200 VUs  2m40.9s/3m30s  2000.00 iters/s
+
+running (2m41.9s), 002/205 VUs, 324490 complete and 0 interrupted iterations
+features_batch    [  77% ] 00/05 VUs    2m41.9s/3m30s  4.00 iters/s
+features_single   [  77% ] 002/200 VUs  2m41.9s/3m30s  2000.00 iters/s
+
+running (2m42.9s), 002/205 VUs, 326494 complete and 0 interrupted iterations
+features_batch    [  78% ] 00/05 VUs    2m42.9s/3m30s  4.00 iters/s
+features_single   [  78% ] 002/200 VUs  2m42.9s/3m30s  2000.00 iters/s
+
+running (2m43.9s), 001/205 VUs, 328498 complete and 0 interrupted iterations
+features_batch    [  78% ] 00/05 VUs    2m43.9s/3m30s  4.00 iters/s
+features_single   [  78% ] 001/200 VUs  2m43.9s/3m30s  2000.00 iters/s
+
+running (2m44.9s), 001/205 VUs, 330502 complete and 0 interrupted iterations
+features_batch    [  79% ] 00/05 VUs    2m44.9s/3m30s  4.00 iters/s
+features_single   [  79% ] 001/200 VUs  2m44.9s/3m30s  2000.00 iters/s
+
+running (2m45.9s), 000/205 VUs, 332506 complete and 0 interrupted iterations
+features_batch    [  79% ] 00/05 VUs    2m45.9s/3m30s  4.00 iters/s
+features_single   [  79% ] 000/200 VUs  2m45.9s/3m30s  2000.00 iters/s
+
+running (2m46.9s), 002/205 VUs, 334508 complete and 0 interrupted iterations
+features_batch    [  79% ] 00/05 VUs    2m46.9s/3m30s  4.00 iters/s
+features_single   [  79% ] 003/200 VUs  2m46.9s/3m30s  2000.00 iters/s
+
+running (2m47.9s), 002/205 VUs, 336513 complete and 0 interrupted iterations
+features_batch    [  80% ] 00/05 VUs    2m47.9s/3m30s  4.00 iters/s
+features_single   [  80% ] 001/200 VUs  2m47.9s/3m30s  2000.00 iters/s
+
+running (2m48.9s), 001/205 VUs, 338518 complete and 0 interrupted iterations
+features_batch    [  80% ] 00/05 VUs    2m48.9s/3m30s  4.00 iters/s
+features_single   [  80% ] 001/200 VUs  2m48.9s/3m30s  2000.00 iters/s
+
+running (2m49.9s), 001/205 VUs, 340521 complete and 0 interrupted iterations
+features_batch    [  81% ] 00/05 VUs    2m49.9s/3m30s  4.00 iters/s
+features_single   [  81% ] 001/200 VUs  2m49.9s/3m30s  2000.00 iters/s
+
+running (2m50.9s), 001/205 VUs, 342526 complete and 0 interrupted iterations
+features_batch    [  81% ] 00/05 VUs    2m50.9s/3m30s  4.00 iters/s
+features_single   [  81% ] 001/200 VUs  2m50.9s/3m30s  2000.00 iters/s
+
+running (2m51.9s), 000/205 VUs, 344530 complete and 0 interrupted iterations
+features_batch    [  82% ] 00/05 VUs    2m51.9s/3m30s  4.00 iters/s
+features_single   [  82% ] 001/200 VUs  2m51.9s/3m30s  2000.00 iters/s
+
+running (2m52.9s), 002/205 VUs, 346533 complete and 0 interrupted iterations
+features_batch    [  82% ] 00/05 VUs    2m52.9s/3m30s  4.00 iters/s
+features_single   [  82% ] 002/200 VUs  2m52.9s/3m30s  2000.00 iters/s
+
+running (2m53.9s), 003/205 VUs, 348536 complete and 0 interrupted iterations
+features_batch    [  83% ] 00/05 VUs    2m53.9s/3m30s  4.00 iters/s
+features_single   [  83% ] 003/200 VUs  2m53.9s/3m30s  2000.00 iters/s
+
+running (2m54.9s), 001/205 VUs, 350542 complete and 0 interrupted iterations
+features_batch    [  83% ] 00/05 VUs    2m54.9s/3m30s  4.00 iters/s
+features_single   [  83% ] 001/200 VUs  2m54.9s/3m30s  2000.00 iters/s
+
+running (2m55.9s), 001/205 VUs, 352546 complete and 0 interrupted iterations
+features_batch    [  84% ] 00/05 VUs    2m55.9s/3m30s  4.00 iters/s
+features_single   [  84% ] 001/200 VUs  2m55.9s/3m30s  2000.00 iters/s
+
+running (2m56.9s), 001/205 VUs, 354550 complete and 0 interrupted iterations
+features_batch    [  84% ] 00/05 VUs    2m56.9s/3m30s  4.00 iters/s
+features_single   [  84% ] 001/200 VUs  2m56.9s/3m30s  2000.00 iters/s
+
+running (2m57.9s), 001/205 VUs, 356554 complete and 0 interrupted iterations
+features_batch    [  85% ] 00/05 VUs    2m57.9s/3m30s  4.00 iters/s
+features_single   [  85% ] 001/200 VUs  2m57.9s/3m30s  2000.00 iters/s
+
+running (2m58.9s), 003/205 VUs, 358556 complete and 0 interrupted iterations
+features_batch    [  85% ] 00/05 VUs    2m58.9s/3m30s  4.00 iters/s
+features_single   [  85% ] 003/200 VUs  2m58.9s/3m30s  2000.00 iters/s
+
+running (2m59.9s), 001/205 VUs, 360562 complete and 0 interrupted iterations
+features_batch    [  86% ] 00/05 VUs    2m59.9s/3m30s  4.00 iters/s
+features_single   [  86% ] 001/200 VUs  2m59.9s/3m30s  2000.00 iters/s
+
+running (3m00.9s), 001/205 VUs, 362566 complete and 0 interrupted iterations
+features_batch    [  86% ] 00/05 VUs    3m00.9s/3m30s  4.00 iters/s
+features_single   [  86% ] 001/200 VUs  3m00.9s/3m30s  2000.00 iters/s
+
+running (3m01.9s), 000/205 VUs, 364570 complete and 0 interrupted iterations
+features_batch    [  87% ] 00/05 VUs    3m01.9s/3m30s  4.00 iters/s
+features_single   [  87% ] 001/200 VUs  3m01.9s/3m30s  2000.00 iters/s
+
+running (3m02.9s), 003/205 VUs, 366572 complete and 0 interrupted iterations
+features_batch    [  87% ] 00/05 VUs    3m02.9s/3m30s  4.00 iters/s
+features_single   [  87% ] 003/200 VUs  3m02.9s/3m30s  2000.00 iters/s
+
+running (3m03.9s), 001/205 VUs, 368578 complete and 0 interrupted iterations
+features_batch    [  88% ] 00/05 VUs    3m03.9s/3m30s  4.00 iters/s
+features_single   [  88% ] 001/200 VUs  3m03.9s/3m30s  2000.00 iters/s
+
+running (3m04.9s), 001/205 VUs, 370582 complete and 0 interrupted iterations
+features_batch    [  88% ] 00/05 VUs    3m04.9s/3m30s  4.00 iters/s
+features_single   [  88% ] 002/200 VUs  3m04.9s/3m30s  2000.00 iters/s
+
+running (3m05.9s), 001/205 VUs, 372585 complete and 0 interrupted iterations
+features_batch    [  89% ] 00/05 VUs    3m05.9s/3m30s  4.00 iters/s
+features_single   [  89% ] 002/200 VUs  3m05.9s/3m30s  2000.00 iters/s
+
+running (3m06.9s), 003/205 VUs, 374588 complete and 0 interrupted iterations
+features_batch    [  89% ] 00/05 VUs    3m06.9s/3m30s  4.00 iters/s
+features_single   [  89% ] 003/200 VUs  3m06.9s/3m30s  2000.00 iters/s
+
+running (3m07.9s), 003/205 VUs, 376592 complete and 0 interrupted iterations
+features_batch    [  89% ] 00/05 VUs    3m07.9s/3m30s  4.00 iters/s
+features_single   [  89% ] 003/200 VUs  3m07.9s/3m30s  2000.00 iters/s
+
+running (3m08.9s), 001/205 VUs, 378598 complete and 0 interrupted iterations
+features_batch    [  90% ] 00/05 VUs    3m08.9s/3m30s  4.00 iters/s
+features_single   [  90% ] 002/200 VUs  3m08.9s/3m30s  2000.00 iters/s
+
+running (3m09.9s), 001/205 VUs, 380601 complete and 0 interrupted iterations
+features_batch    [  90% ] 00/05 VUs    3m09.9s/3m30s  4.00 iters/s
+features_single   [  90% ] 001/200 VUs  3m09.9s/3m30s  2000.00 iters/s
+
+running (3m10.9s), 003/205 VUs, 382604 complete and 0 interrupted iterations
+features_batch    [  91% ] 00/05 VUs    3m10.9s/3m30s  4.00 iters/s
+features_single   [  91% ] 003/200 VUs  3m10.9s/3m30s  2000.00 iters/s
+
+running (3m11.9s), 000/205 VUs, 384610 complete and 0 interrupted iterations
+features_batch    [  91% ] 00/05 VUs    3m11.9s/3m30s  4.00 iters/s
+features_single   [  91% ] 000/200 VUs  3m11.9s/3m30s  2000.00 iters/s
+
+running (3m12.9s), 002/205 VUs, 386613 complete and 0 interrupted iterations
+features_batch    [  92% ] 00/05 VUs    3m12.9s/3m30s  4.00 iters/s
+features_single   [  92% ] 001/200 VUs  3m12.9s/3m30s  2000.00 iters/s
+
+running (3m13.9s), 000/205 VUs, 388618 complete and 0 interrupted iterations
+features_batch    [  92% ] 00/05 VUs    3m13.9s/3m30s  4.00 iters/s
+features_single   [  92% ] 000/200 VUs  3m13.9s/3m30s  2000.00 iters/s
+
+running (3m14.9s), 001/205 VUs, 390622 complete and 0 interrupted iterations
+features_batch    [  93% ] 00/05 VUs    3m14.9s/3m30s  4.00 iters/s
+features_single   [  93% ] 001/200 VUs  3m14.9s/3m30s  2000.00 iters/s
+
+running (3m15.9s), 002/205 VUs, 392625 complete and 0 interrupted iterations
+features_batch    [  93% ] 00/05 VUs    3m15.9s/3m30s  4.00 iters/s
+features_single   [  93% ] 001/200 VUs  3m15.9s/3m30s  2000.00 iters/s
+
+running (3m16.9s), 002/205 VUs, 394629 complete and 0 interrupted iterations
+features_batch    [  94% ] 00/05 VUs    3m16.9s/3m30s  4.00 iters/s
+features_single   [  94% ] 001/200 VUs  3m16.9s/3m30s  2000.00 iters/s
+
+running (3m17.9s), 000/205 VUs, 396634 complete and 0 interrupted iterations
+features_batch    [  94% ] 00/05 VUs    3m17.9s/3m30s  4.00 iters/s
+features_single   [  94% ] 001/200 VUs  3m17.9s/3m30s  2000.00 iters/s
+
+running (3m18.9s), 001/205 VUs, 398638 complete and 0 interrupted iterations
+features_batch    [  95% ] 00/05 VUs    3m18.9s/3m30s  4.00 iters/s
+features_single   [  95% ] 001/200 VUs  3m18.9s/3m30s  2000.00 iters/s
+
+running (3m19.9s), 004/205 VUs, 400639 complete and 0 interrupted iterations
+features_batch    [  95% ] 00/05 VUs    3m19.9s/3m30s  4.00 iters/s
+features_single   [  95% ] 004/200 VUs  3m19.9s/3m30s  2000.00 iters/s
+
+running (3m20.9s), 001/205 VUs, 402647 complete and 0 interrupted iterations
+features_batch    [  96% ] 00/05 VUs    3m20.9s/3m30s  4.00 iters/s
+features_single   [  96% ] 001/200 VUs  3m20.9s/3m30s  2000.00 iters/s
+
+running (3m21.9s), 001/205 VUs, 404650 complete and 0 interrupted iterations
+features_batch    [  96% ] 00/05 VUs    3m21.9s/3m30s  4.00 iters/s
+features_single   [  96% ] 001/200 VUs  3m21.9s/3m30s  2000.00 iters/s
+
+running (3m22.9s), 001/205 VUs, 406654 complete and 0 interrupted iterations
+features_batch    [  97% ] 00/05 VUs    3m22.9s/3m30s  4.00 iters/s
+features_single   [  97% ] 002/200 VUs  3m22.9s/3m30s  2000.00 iters/s
+
+running (3m23.9s), 002/205 VUs, 408658 complete and 0 interrupted iterations
+features_batch    [  97% ] 00/05 VUs    3m23.9s/3m30s  4.00 iters/s
+features_single   [  97% ] 003/200 VUs  3m23.9s/3m30s  2000.00 iters/s
+
+running (3m24.9s), 001/205 VUs, 410661 complete and 0 interrupted iterations
+features_batch    [  98% ] 00/05 VUs    3m24.9s/3m30s  4.00 iters/s
+features_single   [  98% ] 001/200 VUs  3m24.9s/3m30s  2000.00 iters/s
+
+running (3m25.9s), 001/205 VUs, 412665 complete and 0 interrupted iterations
+features_batch    [  98% ] 00/05 VUs    3m25.9s/3m30s  4.00 iters/s
+features_single   [  98% ] 001/200 VUs  3m25.9s/3m30s  2000.00 iters/s
+
+running (3m26.9s), 001/205 VUs, 414669 complete and 0 interrupted iterations
+features_batch    [  99% ] 00/05 VUs    3m26.9s/3m30s  4.00 iters/s
+features_single   [  99% ] 000/200 VUs  3m26.9s/3m30s  2000.00 iters/s
+
+running (3m27.9s), 002/205 VUs, 416672 complete and 0 interrupted iterations
+features_batch    [  99% ] 00/05 VUs    3m27.9s/3m30s  4.00 iters/s
+features_single   [  99% ] 003/200 VUs  3m27.9s/3m30s  2000.00 iters/s
+
+running (3m28.9s), 001/205 VUs, 418678 complete and 0 interrupted iterations
+features_batch    [  99% ] 00/05 VUs    3m28.9s/3m30s  4.00 iters/s
+features_single   [  99% ] 001/200 VUs  3m28.9s/3m30s  2000.00 iters/s
+
+running (3m29.9s), 001/205 VUs, 420681 complete and 0 interrupted iterations
+features_batch    [ 100% ] 00/05 VUs    3m29.9s/3m30s  4.00 iters/s
+features_single   [ 100% ] 001/200 VUs  3m29.9s/3m30s  2000.00 iters/s
+{
+  "latency": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "p(90)": 0.59725,
+      "p(95)": 0.793667,
+      "p(99)": 2.9623992199999964,
+      "p(99.9)": 29.42998150000188,
+      "max": 93.680333,
+      "avg": 0.619649083672716,
+      "min": 0.249917,
+      "med": 0.453042
+    }
+  },
+  "latencyByEndpoint": {
+    "grpc_req_duration": {
+      "avg": 0.619649083672716,
+      "min": 0.249917,
+      "med": 0.453042,
+      "p(90)": 0.59725,
+      "p(95)": 0.793667,
+      "p(99)": 2.9623992199999964,
+      "p(99.9)": 29.42998150000188,
+      "max": 93.680333
+    },
+    "grpc_req_duration{endpoint:features_single,window:2}": {
+      "p(99)": 1.3879426799999985,
+      "p(99.9)": 5.59504775000169,
+      "max": 14.730667,
+      "avg": 0.49108779480662285,
+      "min": 0.274833,
+      "med": 0.451,
+      "p(90)": 0.5426332000000001,
+      "p(95)": 0.609042
+    },
+    "grpc_req_duration{endpoint:features_batch,window:1}": {
+      "avg": 2.16439285,
+      "min": 1.41475,
+      "med": 1.760208,
+      "p(90)": 2.3786250000000004,
+      "p(95)": 3.0654187499999996,
+      "p(99)": 5.769573889999999,
+      "p(99.9)": 44.05846604900132,
+      "max": 55.998
+    },
+    "grpc_req_duration{endpoint:features_single,window:1}": {
+      "min": 0.266792,
+      "med": 0.446458,
+      "p(90)": 0.592917,
+      "p(95)": 0.771208,
+      "p(99)": 2.241667,
+      "p(99.9)": 21.749333000002583,
+      "max": 91.618334,
+      "avg": 0.5754513599970017
+    },
+    "grpc_req_duration{endpoint:features_single,window:0,status:14}": {
+      "p(99)": 19.8555066,
+      "p(99.9)": 19.94643846,
+      "max": 19.956542,
+      "avg": 15.546368333333332,
+      "min": 11.862917,
+      "med": 15.0149585,
+      "p(90)": 18.946188,
+      "p(95)": 19.451365
+    },
+    "grpc_req_duration{endpoint:features_single,window:1,status:14}": {
+      "max": 48.956583,
+      "avg": 23.311349999999997,
+      "min": 14.9145,
+      "med": 17.326584,
+      "p(90)": 36.823483,
+      "p(95)": 42.890032999999995,
+      "p(99)": 47.743273,
+      "p(99.9)": 48.83525200000002
+    },
+    "grpc_req_duration{endpoint:features_single}": {
+      "avg": 0.6165429822809796,
+      "min": 0.249917,
+      "med": 0.452875,
+      "p(90)": 0.594167,
+      "p(95)": 0.777875,
+      "p(99)": 2.938167,
+      "p(99.9)": 29.4040840000009,
+      "max": 93.680333
+    },
+    "grpc_req_duration{endpoint:features_single,window:1,status:0}": {
+      "p(90)": 0.592875,
+      "p(95)": 0.7710102499999998,
+      "p(99)": 2.2327982499999997,
+      "p(99.9)": 21.675620415000978,
+      "max": 91.618334,
+      "avg": 0.5745039993083113,
+      "min": 0.266792,
+      "med": 0.446417
+    },
+    "grpc_req_duration{endpoint:features_single,window:0}": {
+      "p(90)": 0.6005,
+      "p(95)": 0.7905311999999989,
+      "p(99)": 2.9208019899999997,
+      "p(99.9)": 20.552921127000022,
+      "max": 66.405542,
+      "avg": 0.5807646223020453,
+      "min": 0.259042,
+      "med": 0.4535
+    },
+    "grpc_req_duration{endpoint:features_single,window:2,status:14}": {
+      "p(95)": 14.5925939,
+      "p(99)": 14.70305238,
+      "p(99.9)": 14.727905538,
+      "max": 14.730667,
+      "avg": 13.044510333333333,
+      "min": 11.577583,
+      "med": 13.082436999999999,
+      "p(90)": 14.4679667
+    },
+    "grpc_req_duration{endpoint:features_single,window:0,status:0}": {
+      "avg": 0.580016292227822,
+      "min": 0.259042,
+      "med": 0.4535,
+      "p(90)": 0.6004589,
+      "p(95)": 0.7902688999999998,
+      "p(99)": 2.910144869999997,
+      "p(99.9)": 20.552931381000022,
+      "max": 66.405542
+    },
+    "grpc_req_duration{endpoint:features_batch}": {
+      "med": 1.798625,
+      "p(90)": 2.196042,
+      "p(95)": 2.963541,
+      "p(99)": 6.080441799999999,
+      "p(99.9)": 61.77604000000334,
+      "max": 92.11075,
+      "avg": 2.1708568014268725,
+      "min": 1.096916
+    },
+    "grpc_req_duration{endpoint:features_batch,window:2}": {
+      "min": 1.578584,
+      "med": 1.815979,
+      "p(90)": 1.98925,
+      "p(95)": 2.1052937499999995,
+      "p(99)": 2.7181823599999997,
+      "p(99.9)": 3.6148984130000166,
+      "max": 3.763875,
+      "avg": 1.848716304166667
+    },
+    "grpc_req_duration{endpoint:features_batch,window:0}": {
+      "p(99)": 4.713198759999999,
+      "p(99.9)": 14.363187163000212,
+      "max": 16.300541,
+      "avg": 1.9275155916666664,
+      "min": 1.096916,
+      "med": 1.7890835,
+      "p(90)": 2.0900548,
+      "p(95)": 2.4612350999999975
+    },
+    "grpc_req_duration{endpoint:features_single,window:2,status:0}": {
+      "max": 14.100375,
+      "avg": 0.48983231654262466,
+      "min": 0.274833,
+      "med": 0.451,
+      "p(90)": 0.542583,
+      "p(95)": 0.6088206999999998,
+      "p(99)": 1.37610136,
+      "p(99.9)": 5.355545912000908
+    }
+  },
+  "rejectionsByTag": {
+    "grpc_rejections{endpoint:features_single,window:0}": 6,
+    "grpc_rejections{endpoint:features_batch,window:2}": 0,
+    "grpc_rejections{endpoint:features_single,window:2}": 12,
+    "grpc_rejections{endpoint:features_batch,window:0}": 0,
+    "grpc_rejections{endpoint:features_single,window:1}": 5,
+    "grpc_rejections": 398,
+    "grpc_rejections{endpoint:features_batch,window:1}": 0
+  },
+  "checks": {
+    "type": "rate",
+    "contains": "default",
+    "values": {
+      "passes": 840888,
+      "fails": 0,
+      "rate": 1
+    },
+    "thresholds": {
+      "rate>0.99": {
+        "ok": true
+      }
+    }
+  },
+  "thresholdsByMetric": {
+    "grpc_req_duration{endpoint:features_single,window:1,status:14}": {
+      "p(99.9)<30": {
+        "ok": false
+      }
+    },
+    "grpc_req_duration{endpoint:features_single}": {
+      "p(99.9)<30": {
+        "ok": true
+      }
+    },
+    "grpc_req_duration{endpoint:features_single,window:1,status:0}": {
+      "p(99.9)<30": {
+        "ok": true
+      }
+    },
+    "grpc_req_duration{endpoint:features_single,window:0}": {
+      "p(99.9)<30": {
+        "ok": true
+      }
+    },
+    "grpc_rejections{endpoint:features_batch,window:2}": {
+      "count>=0": {
+        "ok": true
+      }
+    },
+    "grpc_req_duration{endpoint:features_single,window:2,status:14}": {
+      "p(99.9)<30": {
+        "ok": true
+      }
+    },
+    "grpc_req_duration{endpoint:features_single,window:0,status:0}": {
+      "p(99.9)<30": {
+        "ok": true
+      }
+    },
+    "grpc_req_duration{endpoint:features_batch}": {
+      "p(99.9)<30": {
+        "ok": false
+      }
+    },
+    "grpc_rejections{endpoint:features_single,window:2}": {
+      "count>=0": {
+        "ok": true
+      }
+    },
+    "grpc_rejections{endpoint:features_batch,window:0}": {
+      "count>=0": {
+        "ok": true
+      }
+    },
+    "grpc_rejections{endpoint:features_single,window:1}": {
+      "count>=0": {
+        "ok": true
+      }
+    },
+    "grpc_req_duration{endpoint:features_batch,window:2}": {
+      "p(99.9)<30": {
+        "ok": true
+      }
+    },
+    "grpc_rejections{endpoint:features_batch,window:1}": {
+      "count>=0": {
+        "ok": true
+      }
+    },
+    "grpc_req_duration{endpoint:features_batch,window:0}": {
+      "p(99.9)<30": {
+        "ok": true
+      }
+    },
+    "grpc_req_duration{endpoint:features_single,window:2,status:0}": {
+      "p(99.9)<30": {
+        "ok": true
+      }
+    },
+    "grpc_req_duration{endpoint:features_single,window:2}": {
+      "p(99.9)<30": {
+        "ok": true
+      }
+    },
+    "grpc_req_duration{endpoint:features_batch,window:1}": {
+      "p(99.9)<30": {
+        "ok": false
+      }
+    },
+    "checks": {
+      "rate>0.99": {
+        "ok": true
+      }
+    },
+    "grpc_req_duration{endpoint:features_single,window:1}": {
+      "p(99.9)<30": {
+        "ok": true
+      }
+    },
+    "grpc_req_duration{endpoint:features_single,window:0,status:14}": {
+      "p(99.9)<30": {
+        "ok": true
+      }
+    },
+    "grpc_rejections{endpoint:features_single,window:0}": {
+      "count>=0": {
+        "ok": true
+      }
+    }
+  },
+  "failedThresholds": [
+    {
+      "metric": "grpc_req_duration{endpoint:features_single,window:1,status:14}",
+      "threshold": "p(99.9)<30"
+    },
+    {
+      "metric": "grpc_req_duration{endpoint:features_batch}",
+      "threshold": "p(99.9)<30"
+    },
+    {
+      "metric": "grpc_req_duration{endpoint:features_batch,window:1}",
+      "threshold": "p(99.9)<30"
+    }
+  ]
+}
+running (3m30.0s), 000/205 VUs, 420842 complete and 0 interrupted iterations
+features_batch  ✓ [ 100% ] 00/05 VUs    3m30s  4.00 iters/s
+features_single ✓ [ 100% ] 000/200 VUs  3m30s  2000.00 iters/s
+time="2026-12-06T09:49:24Z" level=error msg="thresholds on metrics 'grpc_req_duration{endpoint:features_batch,window:1}, grpc_req_duration{endpoint:features_batch}, grpc_req_duration{endpoint:features_single,window:1,status:14}' have been crossed"
+

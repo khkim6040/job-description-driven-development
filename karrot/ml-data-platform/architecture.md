@@ -34,16 +34,21 @@ builds features.**
 
 | Posting (production) | This demo | What the substitution preserves | What it loses |
 | --- | --- | --- | --- |
-| Kafka + GCP Pub/Sub, 100+ streams | Redpanda, one topic `feed.events`, 6 partitions | Kafka wire protocol, partitions, consumer groups, keyed ordering, at-least-once | multi-tenant stream isolation, per-stream schemas, Pub/Sub's push model, cross-region replication |
+| Kafka + GCP Pub/Sub, 100+ streams | Apache Kafka (single KRaft node), one topic `feed.events`, 6 partitions | the broker itself, partitions, consumer groups, keyed ordering, at-least-once | multi-tenant stream isolation, per-stream schemas, Pub/Sub's push model, cross-region replication |
 | Kotlin/Go services over gRPC | Go gRPC service (`src/serving`) + Kotlin pipeline (`src/pipeline`) | the language split, protobuf on the read path, one binary per role | gRPC streaming RPCs, interceptors, deadlines propagated across services, service mesh |
 | Feature store (DynamoDB as source of truth, Redis as the low-latency layer) | Redis hashes only | the read shape: one key, one round trip, precomputed aggregates | durability (Redis is the only copy here), offline/online consistency, backfill |
 | Beam / Dataflow streaming jobs | in-process fold in the Kotlin consumer | windowing at batch granularity, per-user folding before the write | exactly-once state, event-time windows, late-arrival handling at scale, checkpointing |
 | 100+ streams → 1,000+ features | 10 categories × 4 event types → ~15 fields per user | the shape of "many inputs, one per-user projection" | feature count, per-source schema ownership, embedding features |
-| 100K rps, p99.9 ≤ 30ms | k6 gRPC thresholds `p(99)<30`, `p(99.9)<50` at a laptop-sized rate | the measurement method and the tail-sensitive design | fleet behaviour (LB, multi-AZ, connection reuse at 100K rps) |
+| 100K rps, p99.9 ≤ 30ms | k6 gRPC threshold `p(99.9)<30` at a laptop-sized rate | the measurement method and the tail-sensitive design | fleet behaviour (LB, multi-AZ, connection reuse at 100K rps) |
 | Data Quality monitoring system | counters in Redis + processing-lag gauge + serving latency windows, exposed by `GetQualityMetrics` | the questions an on-call engineer asks: is data arriving, is it valid, is it fresh, is serving slow | alert routing, windowed aggregation, dashboards, anomaly detection |
 | BigQuery (offline analysis) | not reproduced | — | everything about the offline path |
 | Vertex AI embeddings, model inference | not reproduced | — | everything about ML serving |
 | Python (analysis/offline jobs) | not reproduced | — | — |
+
+The rows marked "not reproduced" are scope cuts, not things a laptop cannot run: DynamoDB Local,
+the Pub/Sub and BigQuery emulators and Beam's DirectRunner all run locally (Vertex AI has no local
+form). This demo spends its budget on the serving and ingestion path the 30ms figure constrains;
+§15 lists DynamoDB as the first thing to add.
 
 The substitution that matters most: **the read path keeps its shape**. Every choice in the Go
 service is about producing one answer from one key without a second hop, because that is what the
@@ -73,7 +78,7 @@ flowchart LR
     API["POST /simulate?count=&poison="]
   end
 
-  SIM -- "JSON, key = userId" --> RP[("Redpanda<br/>feed.events · 6 partitions")]
+  SIM -- "JSON, key = userId" --> RP[("Kafka (KRaft)<br/>feed.events · 6 partitions")]
   API -- "JSON, key = userId" --> RP
 
   subgraph pipe["feature-pipeline · Kotlin / kafka-clients / lettuce"]
@@ -112,7 +117,9 @@ flowchart LR
    `HGETALL` in one pipelined round trip and re-assembles by index. Twenty users cost one round
    trip, not twenty; 500 users cost one round trip and ~500 commands of Redis CPU.
 5. Each call is timed inside the handler and recorded in a fixed-size window per endpoint
-   (20,000 samples), alongside hit/miss counters. Percentiles use nearest-rank, so p99.9 means the
+   (20,000 samples), alongside hit/miss counters. The window is a sample count, not a time span:
+   at 400 reads/s it covers the last 50s, at 40K reads/s only the last half second, so the
+   `DEGRADED` decision gets twitchier as load grows. Percentiles use nearest-rank, so p99.9 means the
    `ceil(0.999·N)`-th slowest sample in the window.
 6. `GetQualityMetrics` merges those windows with the pipeline counters read from
    `fs:dq:counters`, and decides `OK`/`DEGRADED` from two budgets: p99.9 > 30ms (only once 100+
@@ -175,7 +182,7 @@ fs:user:<userId>        HASH   TTL 900s
 
 fs:dq:counters          HASH   no TTL
   events_processed, batches_processed, invalid_events, stale_events,
-  clock_skew_events, users_touched, users, last_batch_lag_ms
+  clock_skew_events, users_touched, users_created, last_batch_lag_ms
 ```
 
 TTL 900s is a recency window, not a memory policy: it drops users who stop producing events, so
@@ -234,7 +241,8 @@ scheduling, not the code.
 
 - `HGETALL` on a 15-field hash costs roughly 10–20µs of Redis CPU, so one shard sustains on the
   order of 30–60K lookups/s at a safe CPU level. 100K rps therefore needs at least 3–4 shards (or
-  replica reads) before headroom, not one big instance.
+  replica reads) before headroom, not one big instance. README §6.1 (Run D) measured Redis at
+  ~48% CPU while serving ~40K `HGETALL`/s, i.e. ~12µs each — inside that range.
 - At 100K rps with ~800-byte values, Redis also moves ~80MB/s of network egress.
 - **Hot keys** are the sharper problem: a globally popular user or a celebrity category counter
   concentrates traffic on one shard, and Lua serialises on one key. Mitigations, in order of cost:
@@ -248,8 +256,9 @@ scheduling, not the code.
 
 - Throughput is capped by partitions ÷ consumers. Six partitions with one consumer is one core of
   folding plus one core of Lua; adding consumers means adding partitions first.
-- A 500-record poll with ~380 distinct users costs ~380 `EVALSHA`s ≈ 10–20ms of Redis time — which
-  matches the demo's measured 13–18ms per batch. To absorb 100K events/s you would need ~200 such
+- A 500-record poll with ~380 distinct users costs ~380 `EVALSHA`s ≈ 10–20ms of Redis time (an
+  estimate: at the simulator's 300 events/s a poll carries ~30 users and the measured write takes
+  under 1ms, so the Compose runs never produce a 500-record poll). To absorb 100K events/s you would need ~200 such
   polls per second, i.e. ~75K upserts/s: the consumer becomes the Redis load generator. Real
   systems reduce this with longer aggregation windows and by sharding the write path the same way
   Redis is sharded.
@@ -317,7 +326,7 @@ Rough numbers, to show the order of magnitude (estimates, not measurements):
 | Egress | ~80MB/s at 100K rps with 800B responses |
 | Ingest | 100K events/s × ~250B = ~25MB/s; 6–24 partitions depending on per-partition consumer budget |
 | Writer load | at 100K events/s with a 2% distinct-user ratio per batch, ~2K upserts/s — comfortable for Redis; the constraint is consumer CPU |
-| gRPC pods | one Go pod held ~600 lookups/s in a 2-vCPU container while sharing CPU with a Kafka client and a JVM; ~100K rps therefore needs ~50–200 pods depending on cores and headroom |
+| gRPC pods | measured (README §6.1, Run D): one Go container reached its knee at ~40K single reads/s using ~3.5 cores, with p99.9 at 28–29ms and k6 sharing the VM. Running pods at half that for headroom, ~100K rps needs on the order of 5–10 such pods; a fleet's LB, network and noisy neighbours will push that up, which is an estimate this demo cannot measure |
 
 ## 14. Decision register
 

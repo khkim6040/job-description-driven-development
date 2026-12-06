@@ -10,10 +10,12 @@ import (
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 	"google.golang.org/grpc/test/bufconn"
 
 	"feature-serving/gen/fspb"
+	"feature-serving/internal/ratelimit"
 	"feature-serving/internal/store"
 	"feature-serving/internal/telemetry"
 )
@@ -25,7 +27,7 @@ func newTestClient(t *testing.T) (fspb.FeatureStoreServiceClient, *miniredis.Min
 	mr := miniredis.RunT(t)
 	redisStore := store.NewRedis(store.RedisOptions{Addr: mr.Addr()})
 	tracker := telemetry.NewTracker(1000, time.Now())
-	service := New(redisStore, tracker, DefaultBudget(), 3)
+	service := New(redisStore, tracker, DefaultBudget(), 3, nil)
 
 	lis := bufconn.Listen(1 << 20)
 	grpcServer := grpc.NewServer()
@@ -122,7 +124,7 @@ func TestQualityMetricsMergeServingAndPipeline(t *testing.T) {
 		}
 	}
 	mr.HSet(store.QualityKey, "events_processed", "1000", "invalid_events", "10",
-		"stale_events", "2", "clock_skew_events", "1", "users", "300", "last_batch_lag_ms", "8")
+		"stale_events", "2", "clock_skew_events", "1", "users_created", "300", "last_batch_lag_ms", "8")
 
 	quality, err := client.GetQualityMetrics(ctx, &fspb.GetQualityMetricsRequest{})
 	if err != nil {
@@ -152,5 +154,34 @@ func TestQualityMetricsDegradeOnInvalidData(t *testing.T) {
 	}
 	if quality.GetStatus() != "DEGRADED" {
 		t.Fatalf("status = %q, want DEGRADED", quality.GetStatus())
+	}
+}
+
+// The limiter sits in front of the store: over budget is RESOURCE_EXHAUSTED, a limiter that
+// cannot answer is UNAVAILABLE (fail-closed), and both are counted as rejections.
+func TestRateLimiterRejectsOverBudgetAndFailsClosed(t *testing.T) {
+	mr := miniredis.RunT(t)
+	limiter := ratelimit.New(ratelimit.Options{Addr: mr.Addr(), PerSecond: 1, Timeout: 50 * time.Millisecond, PoolSize: 2})
+	defer limiter.Close()
+	tracker := telemetry.NewTracker(100, time.Now())
+	service := New(store.NewRedis(store.RedisOptions{Addr: mr.Addr()}), tracker, DefaultBudget(), 3, limiter)
+
+	ctx := metadata.NewIncomingContext(context.Background(), metadata.Pairs(CallerHeader, "svc-a"))
+	if _, err := service.GetFeatures(ctx, &fspb.GetFeaturesRequest{UserId: "u-1"}); err != nil {
+		t.Fatalf("first request within budget: %v", err)
+	}
+	_, err := service.GetFeatures(ctx, &fspb.GetFeaturesRequest{UserId: "u-1"})
+	if status.Code(err) != codes.ResourceExhausted {
+		t.Fatalf("over budget: got %v, want ResourceExhausted", err)
+	}
+
+	mr.Close()
+	_, err = service.BatchGetFeatures(ctx, &fspb.BatchGetFeaturesRequest{UserIds: []string{"u-1"}})
+	if status.Code(err) != codes.Unavailable {
+		t.Fatalf("limiter down: got %v, want Unavailable", err)
+	}
+	report := tracker.Report("OK")
+	if report.Incoming != 3 || report.Rejected.RateLimited != 1 || report.Rejected.LimiterUnavailable != 1 {
+		t.Fatalf("counters: %+v", report)
 	}
 }

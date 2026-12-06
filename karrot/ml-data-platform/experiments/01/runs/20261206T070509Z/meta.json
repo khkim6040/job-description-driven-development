@@ -1,0 +1,18 @@
+{
+  "args": {
+    "rps": 10000,
+    "windows": 1,
+    "no_faults": true
+  },
+  "cpu": "Apple M4 Pro",
+  "docker": "12 CPUs, 8216776704 bytes, engine 29.2.1",
+  "commit": "f741f2a3db9897018e0892b1fb40d26a13b3566d",
+  "dirty": true,
+  "warmup_s": 30,
+  "window_s": 60,
+  "callers": "svc-a,svc-b,svc-c,svc-d",
+  "t0": {
+    "k6_ms": 1796540727613,
+    "host_ms": 1796540727614
+  }
+}

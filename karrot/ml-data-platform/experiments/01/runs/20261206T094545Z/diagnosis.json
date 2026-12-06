@@ -1,0 +1,172 @@
+{
+  "p999_by_window": {
+    "0": {
+      "rejected": 19.95,
+      "all": 20.55,
+      "ok": 20.55
+    },
+    "1": {
+      "all": 21.75,
+      "rejected": 48.84,
+      "ok": 21.68
+    },
+    "2": {
+      "all": 5.6,
+      "rejected": 14.73,
+      "ok": 5.36
+    }
+  },
+  "slow_calls_after_warmup": 105,
+  "slow_calls_split": {
+    "k6 OK": 104,
+    "k6 Unavailable": 1,
+    "handler >= 15ms, mostly store": 94,
+    "handler >= 15ms, mostly limiter": 4,
+    "handler < 15ms": 7
+  },
+  "share_in_top_buckets": {
+    "10": 1.0,
+    "50": 1.0,
+    "100": 1.0
+  },
+  "worst_100ms_buckets": [
+    {
+      "t_s": 90.5,
+      "slow_calls": 56,
+      "go_gc_stw_ms": [
+        0.5
+      ],
+      "jvm_gc_pause_ms": [],
+      "canary_late_ms": [
+        9.0,
+        30.8
+      ],
+      "fault": false
+    },
+    {
+      "t_s": 46.4,
+      "slow_calls": 48,
+      "go_gc_stw_ms": [
+        1.0
+      ],
+      "jvm_gc_pause_ms": [],
+      "canary_late_ms": [
+        5.0,
+        8.8
+      ],
+      "fault": false
+    },
+    {
+      "t_s": 90.4,
+      "slow_calls": 1,
+      "go_gc_stw_ms": [
+        0.5
+      ],
+      "jvm_gc_pause_ms": [],
+      "canary_late_ms": [
+        9.0,
+        30.8
+      ],
+      "fault": false
+    }
+  ],
+  "go_gc": {
+    "count": 856,
+    "max_stw_ms": 17.0
+  },
+  "canary": {
+    "late_wakeups": 20,
+    "max_late_ms": 30.8
+  },
+  "jvm_gc": {
+    "count": 67,
+    "max_pause_ms": 54.155
+  },
+  "slow_store_reads": {
+    "count": 388,
+    "median_ms": {
+      "store": 26.2,
+      "conn_wait": 0.01,
+      "ttfb": 18.4
+    },
+    "share_mostly_ttfb": 0.662,
+    "share_mostly_conn_wait": 0.198,
+    "retried": 0
+  },
+  "cpu": {
+    "burst": {
+      "intervals": 5,
+      "vm": {
+        "cores": 0.0,
+        "stall_share": 0.212
+      },
+      "feature-serving": {
+        "cores": 1.7,
+        "stall_share": 0.134
+      },
+      "dynamodb-local": {
+        "cores": 1.64,
+        "stall_share": 0.134
+      },
+      "k6": {
+        "cores": 0.88,
+        "stall_share": 0.069
+      },
+      "redis": {
+        "cores": 0.07,
+        "stall_share": 0.041
+      }
+    },
+    "other": {
+      "intervals": 1794,
+      "vm": {
+        "cores": 0.0,
+        "stall_share": 0.015
+      },
+      "feature-serving": {
+        "cores": 0.58,
+        "stall_share": 0.007
+      },
+      "dynamodb-local": {
+        "cores": 0.32,
+        "stall_share": 0.004
+      },
+      "k6": {
+        "cores": 0.44,
+        "stall_share": 0.006
+      },
+      "redis": {
+        "cores": 0.04,
+        "stall_share": 0.002
+      }
+    }
+  },
+  "go_sched_waits_10ms_per_100ms": {
+    "burst": 1.33,
+    "other": 0.0
+  },
+  "host": {
+    "mean_idle_pct": 61.6,
+    "min_idle_pct": 29.25,
+    "busiest_cores": {
+      "com.apple.Virtua": 1.94,
+      "WindowServer": 0.44,
+      "steam_osx": 0.34,
+      "Code Helper": 0.34,
+      "kernel_task": 0.22,
+      "claude.exe": 0.19,
+      "top": 0.12,
+      "GarageBand": 0.09
+    },
+    "slow_calls_per_2s": {
+      "least_idle_third": {
+        "idle_pct": 54.3,
+        "slow": 2
+      },
+      "most_idle_third": {
+        "idle_pct": 67.8,
+        "slow": 0
+      }
+    }
+  }
+}

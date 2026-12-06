@@ -95,8 +95,8 @@ path and maps the managed services to local stand-ins:
 | --- | --- |
 | `Go`, `gRPC` | `src/serving` — Go gRPC feature-serving service |
 | `Redis` | `src/serving` read path and `src/pipeline` write path (the local stand-in for the Redis hot layer) |
-| `Kafka` | `src/pipeline` — Kafka producer/consumer against Redpanda |
+| `Kafka` | `src/pipeline` — Kafka producer/consumer against Apache Kafka (single KRaft node) |
 | `Kotlin` | `src/pipeline` — stream aggregation and the Lua feature upsert |
 | `AWS DynamoDB` | not reproduced; Redis is the only store here (see `architecture.md`) |
-| `GCP Pub/Sub`, `GCP BigQuery` | not reproduced; Redpanda carries the stream, the DQ counters are a Redis hash |
+| `GCP Pub/Sub`, `GCP BigQuery` | not reproduced; Kafka carries the stream, the DQ counters are a Redis hash |
 | `Python`, `Apache Beam`, `GCP Dataflow`, `GCP Vertex AI` | not reproduced; the aggregation is an in-process micro-batch fold |

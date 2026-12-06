@@ -1,0 +1,15 @@
+groups:
+  - name: feature-serving
+    rules:
+      # More than 1% of feature requests rejected over the last 15s (three scrapes). The ratio,
+      # not a raw count, is what is meant to keep one short Redis stall from paging while a Redis
+      # that stops answering crosses it within a scrape. `for: 0s` because P4 allows 15s in total.
+      - alert: FeatureServingRejecting
+        expr: >
+          sum(rate(feature_serving_rejections_total[15s]))
+            / sum(rate(feature_serving_requests_total[15s])) > 0.01
+        for: 0s
+        labels:
+          severity: page
+        annotations:
+          summary: "Feature requests are being rejected by the rate limiter"

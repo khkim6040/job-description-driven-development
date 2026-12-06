@@ -1,0 +1,7 @@
+# No receiver is wired up: the experiment measures when the alert reaches Alertmanager, read
+# from its API. group_wait 0s is the page-now setting a critical route would use.
+route:
+  receiver: none
+  group_wait: 0s
+receivers:
+  - name: none

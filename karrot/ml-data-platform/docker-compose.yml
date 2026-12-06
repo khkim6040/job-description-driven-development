@@ -1,25 +1,40 @@
-# One command brings up the whole demo: Redpanda (Kafka API), Redis (feature store),
+# One command brings up the whole demo: Apache Kafka (KRaft), Redis (feature store),
 # the Kotlin ingestion pipeline and the Go gRPC serving service.
 #
-# Sizing: the stack is tuned for a laptop — Redpanda 1G, Redis 512MB, two JVMs at 512MB each.
-# That is ~3GB of RAM; on a smaller machine lower Redpanda's --memory and the JVM heaps.
+# Sizing: the stack is tuned for a laptop — Kafka 512MB heap, Redis 512MB, two JVMs at 512MB each.
+# That is ~3GB of RAM; on a smaller machine lower KAFKA_HEAP_OPTS and the JVM heaps.
 name: karrot-ml-data-platform
 
 services:
-  redpanda:
-    image: redpandadata/redpanda:v24.2.9
-    # One broker, one core, one partition set: enough for the Kafka wire protocol and consumer
-    # groups this demo needs, not a production cluster.
-    command: redpanda start --overprovisioned --smp 1 --memory 1G --reserve-memory 0M --node-id 0 --check=false --kafka-addr PLAINTEXT://0.0.0.0:29092,OUTSIDE://0.0.0.0:9092 --advertise-kafka-addr PLAINTEXT://redpanda:29092,OUTSIDE://localhost:9092
+  kafka:
+    image: apache/kafka:3.7.1
+    # One KRaft node acting as broker and controller: enough for the Kafka wire protocol and
+    # consumer groups this demo needs, not a production cluster. No volume: the stream is
+    # synthetic, so `docker compose down` starting from an empty log is the expected reset.
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093,OUTSIDE://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,OUTSIDE://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,OUTSIDE:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      # feed.events is auto-created on first produce; this is what gives it 6 partitions.
+      KAFKA_NUM_PARTITIONS: "6"
+      KAFKA_HEAP_OPTS: -Xms512m -Xmx512m
     ports:
       - "9092:9092"
     healthcheck:
-      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:29092 > /dev/null"]
       interval: 5s
-      timeout: 5s
+      timeout: 10s
       retries: 24
-    volumes:
-      - redpanda-data:/var/lib/redpanda/data
+      start_period: 10s
 
   redis:
     image: redis:7.4-alpine
@@ -46,12 +61,12 @@ services:
   feature-pipeline:
     build: ./src/pipeline
     depends_on:
-      redpanda:
+      kafka:
         condition: service_healthy
       redis:
         condition: service_healthy
     environment:
-      KAFKA_BOOTSTRAP_SERVERS: redpanda:29092
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
       KAFKA_TOPIC: feed.events
       KAFKA_GROUP: feature-pipeline
       REDIS_HOST: redis
@@ -107,6 +122,32 @@ services:
       SEED_USERS: "5000"
     command: ["--seed-only"]
 
+  # Optional: DynamoDB Local as the feature store (feature-serving with FEATURE_STORE=dynamodb),
+  # plus a Go seed that creates the on-demand table and writes 5,000 users.
+  #   docker compose --profile dynamodb up -d dynamodb-local
+  #   docker compose --profile dynamodb run --rm dynamodb-seed
+  dynamodb-local:
+    image: amazon/dynamodb-local:2.6.1
+    profiles: ["dynamodb"]
+    # -inMemory keeps the laptop's disk out of the read path (a managed table has none);
+    # -sharedDb gives one database whatever region or credentials a client uses.
+    command: ["-jar", "DynamoDBLocal.jar", "-inMemory", "-sharedDb"]
+    ports:
+      - "8000:8000"
+
+  dynamodb-seed:
+    build: ./src/serving
+    profiles: ["dynamodb"]
+    depends_on:
+      - dynamodb-local
+    entrypoint: ["/feature-seed"]
+    environment:
+      DYNAMODB_ENDPOINT: http://dynamodb-local:8000
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+      SEED_USERS: "5000"
+
   # Optional: k6 gRPC load test against the serving service.
   #   docker compose --profile loadtest run --rm k6
   k6:
@@ -127,6 +168,3 @@ services:
       - ./:/repo:ro
     working_dir: /repo
     command: ["run", "loadtest/k6-script.js"]
-
-volumes:
-  redpanda-data:

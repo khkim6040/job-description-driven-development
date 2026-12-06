@@ -115,13 +115,13 @@ func TestPipelineQualityParsesCounters(t *testing.T) {
 	s, mr := newTestStore(t)
 	mr.HSet(QualityKey, "events_processed", "1000", "batches_processed", "4",
 		"invalid_events", "25", "stale_events", "7", "clock_skew_events", "3",
-		"users", "120", "last_batch_lag_ms", "12.5")
+		"users_created", "120", "last_batch_lag_ms", "12.5")
 
 	q, err := s.PipelineQuality(context.Background())
 	if err != nil {
 		t.Fatalf("quality: %v", err)
 	}
-	if q.EventsProcessed != 1000 || q.InvalidEvents != 25 || q.UsersTracked != 120 {
+	if q.EventsProcessed != 1000 || q.InvalidEvents != 25 || q.UsersCreated != 120 {
 		t.Fatalf("counters: %+v", q)
 	}
 	if q.InvalidRate != 0.025 {

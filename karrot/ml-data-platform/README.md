@@ -32,19 +32,19 @@ you want the reasoning. This README is about running it and reading the numbers.
 | Requirement in the posting | Local demo equivalent |
 | --- | --- |
 | 21M MAU recommendation serving | 5,000 simulated users (configurable), same key-per-user access pattern |
-| 100K+ rps, p99.9 ≤ 30ms | Go gRPC serving + k6 gRPC thresholds `p(99)<30`, `p(99.9)<50` at a laptop-sized rate |
-| 100+ Kafka / GCP Pub/Sub streams | One `feed.events` topic in Redpanda, fed by a Kotlin simulator standing in for upstream services |
+| 100K+ rps, p99.9 ≤ 30ms | Go gRPC serving + k6 gRPC threshold `p(99.9)<30` at a laptop-sized rate |
+| 100+ Kafka / GCP Pub/Sub streams | One `feed.events` topic in Apache Kafka (single KRaft node), fed by a Kotlin simulator standing in for upstream services |
 | 1,000+ features via a feature store | 4 counters, CTR, recency timestamps and per-category counters per user, served from one Redis hash |
 | Near-real-time pipelines (Kafka, Beam/Dataflow) | Kotlin consumer: classify → fold per user → one atomic Lua upsert per user → commit offsets |
 | Data Quality monitoring | Invalid / stale / clock-skew counters and processing lag written by the pipeline, served by `GetQualityMetrics` and `/metrics` |
-| Stack: `Go, gRPC, Redis, DynamoDB, Kafka, Pub/Sub, BigQuery` / `Kotlin, Python, Beam, Dataflow, Vertex AI` | Go + gRPC (`src/serving`), Kotlin (`src/pipeline`), Redis, Redpanda (Kafka API). DynamoDB, Pub/Sub, BigQuery, Beam/Dataflow and Vertex AI are mapped, not reproduced — see [architecture.md §2](architecture.md#2-spec-to-local-mapping) |
+| Stack: `Go, gRPC, Redis, DynamoDB, Kafka, Pub/Sub, BigQuery` / `Kotlin, Python, Beam, Dataflow, Vertex AI` | Go + gRPC (`src/serving`), Kotlin (`src/pipeline`), Redis, Apache Kafka. DynamoDB, Pub/Sub, BigQuery, Beam/Dataflow and Vertex AI are mapped, not reproduced — see [architecture.md §2](architecture.md#2-spec-to-local-mapping) |
 
 Full mapping table, including what each substitution loses: [architecture.md §2](architecture.md#2-spec-to-local-mapping).
 
 ## 2. Architecture at a glance
 
 ```
- Kotlin simulator              Redpanda                    Kotlin pipeline                Redis 7
+ Kotlin simulator              Kafka (KRaft)               Kotlin pipeline                Redis 7
  (or POST :8081/simulate)  feed.events (6 partitions)   poll 500 records →              fs:user:<id> hash
         │                          │                    classify → fold per user →       (TTL 15m)
         └──────────────────────────┴───────────────────► one EVALSHA per user ─────────► fs:dq:counters
@@ -63,13 +63,13 @@ for the hand-off between them.
 
 ## 3. Quick start
 
-Prerequisites: Docker with Compose v2. About 3 GB of RAM for the stack (Redpanda 1 GB, Redis
-512 MB, two JVMs).
+Prerequisites: Docker with Compose v2. About 3 GB of RAM for the stack (Kafka 512 MB heap,
+Redis 512 MB, two JVMs).
 
 ```bash
 cd karrot/ml-data-platform
 
-# Go serving + Kotlin pipeline + Redpanda + Redis
+# Go serving + Kotlin pipeline + Kafka + Redis
 docker compose up -d --build
 docker compose ps
 
@@ -105,7 +105,8 @@ curl -s localhost:8080/metrics | jq '.pipeline.invalidRate, .status'
 curl -s localhost:8081/status | jq
 ```
 
-Stop everything with `docker compose down` (add `-v` to drop the Redpanda volume).
+Stop everything with `docker compose down`. Kafka keeps no volume, so the next `up` starts from an
+empty topic.
 
 No broker needed if you only want to load-test the read path:
 
@@ -154,12 +155,14 @@ The event the pipeline consumes (`POST /simulate` produces the same envelope):
 ## 5. Verifying the 30ms budget with k6
 
 [`loadtest/k6-script.js`](loadtest/k6-script.js) uses k6's built-in `k6/net/grpc` module — no
-extra binary or extension — and encodes the posting's SLA as thresholds:
+extra binary or extension — and encodes the posting's SLA, "p99.9 기준 30ms 이하", as thresholds.
+It is the same 30ms budget `GetQualityMetrics` uses to report `DEGRADED`, so k6 and the server
+cannot disagree about a pass:
 
 ```js
 'thresholds': {
-  'grpc_req_duration{endpoint:features_single}': ['p(99)<30', 'p(99.9)<50'],
-  'grpc_req_duration{endpoint:features_batch}':  ['p(99)<30', 'p(99.9)<50'],
+  'grpc_req_duration{endpoint:features_single}': ['p(99.9)<30'],
+  'grpc_req_duration{endpoint:features_batch}':  ['p(99.9)<30'],
   'checks': ['rate>0.99'],
 }
 ```
@@ -195,13 +198,71 @@ How to read the result:
 
 ## 6. Measured runs
 
-Both runs below were made on the machine that built this repository. It has **no Docker**, so the
-Compose stack was not started; each service was run from its own toolchain instead:
+### 6.1 The Compose stack (Runs C–E, 2026-12-06)
+
+Everything in `docker-compose.yml`, unchanged, including k6 from the `loadtest` profile.
+
+- Host: Apple M4 Pro, Docker Desktop 29.2.1; the Linux VM has **12 CPUs and 7.65 GiB**.
+- **k6 runs inside the same VM** and at high rates is the largest CPU consumer there, so the
+  numbers below include a load generator competing with the system it measures.
+- CPU figures are one `docker stats` sample taken 20s (Run C: 60s) into a run.
+
+**Run C — default scenario, stream on** (`docker compose --profile loadtest run --rm k6`: 2 min,
+400 single reads/s plus 20 batch requests/s of 20 users, simulator at 300 events/s throughout):
+
+| Path | med | p99 | p99.9 | max |
+| --- | --- | --- | --- | --- |
+| `GetFeatures`, end-to-end (k6) | 0.44 ms | 2.66 ms | 9.26 ms | 31.8 ms |
+| `GetFeatures`, server-side window (last 20,000 samples) | 0.14 ms | 1.39 ms | 6.01 ms | 25.5 ms |
+| `BatchGetFeatures`, 20 users, end-to-end (k6) | 0.80 ms | 3.10 ms | 8.79 ms | 19.9 ms |
+| `BatchGetFeatures`, server-side window | 0.31 ms | 1.20 ms | 4.96 ms | 10.0 ms |
+
+100,804 checks passed, 0 failed; the `p(99.9)<30` thresholds passed. The pipeline kept up the
+whole time: ~30 users per poll, each write under 1 ms, processing lag 7 ms, no errors, and
+`feed.events` had 6 partitions. CPU: serving 18%, k6 27%, Kafka 5%, pipeline 4%, Redis 4%.
+
+**Run D — finding the knee.** Same stack and stream, 20 batch requests/s, single-read rate stepped
+up, 40s per run. Each rate ran once in a first pass and three more times (40K twice); ranges cover
+every run at that rate.
+
+| Single reads/s | Runs | `GetFeatures` med | p99 | p99.9 | Batch p99.9 | Runs with single p99.9 ≥ 30 ms | CPU: serving / Redis / k6 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2,000 | 4 | 0.21–0.28 ms | 1.3–3.2 ms | 4.3–15.9 ms | 6.6–12.1 ms | 0 | 45% / 5% / 55% |
+| 5,000 | 4 | 0.21–0.25 ms | 1.1–21.8 ms | 10.1–**214** ms | 6.6–**232** ms | 1 | 90% / 10% / 110% |
+| 10,000 | 4 | 0.27–0.31 ms | 3.9–9.3 ms | 13.1–**37.1** ms | 14.5–**31.9** ms | 1 | 171% / 18% / 249% |
+| 20,000 | 4 | 0.35–0.42 ms | 5.4–8.8 ms | 13.0–23.4 ms | 14.7–**43.1** ms | 0 | 330% / 29% / 369% |
+| 40,000 | 2 | 0.89–1.01 ms | 16.6–18.2 ms | 27.7–29.2 ms | 20.3–35.3 ms | 0 (at the edge) | ~345% / ~48% / ~545% |
+
+How to read it:
+
+- **The median barely moves until 40K; the tail is what breaks.** Up to 20K reads/s the server
+  answers in a third of a millisecond. At 40K the median doubles, p99 jumps to 16–18 ms and k6
+  stops reaching its target rate (2–3% of iterations dropped): that is the knee on this host.
+- **p99.9 is decided by rare stalls, not by load.** The one 5,000/s run at 214 ms and the one
+  10,000/s run at 37 ms were both first-pass runs; three repeats at each rate stayed under 20 ms.
+  A 40s run at 5,000/s has 200,000 samples, so p99.9 is the 200th slowest request, and a single
+  ~200 ms pause of the VM or the load generator covers far more than 200 requests. One run never
+  settles a p99.9 claim.
+- **Batch tails fail first.** A 20-user batch spends one Redis pipeline but waits for the slowest
+  of 20 replies; it crossed 30 ms in 5 of 18 runs where single reads crossed it in 2.
+- **Redis is not the limit here.** One Redis thread served ~40K `HGETALL`/s at ~48% CPU, which
+  agrees with architecture.md's estimate of 30–60K lookups/s per shard at a safe CPU level.
+
+**Run E — data-quality path.** `POST /simulate?count=500&poison=true` sends one malformed event in
+five, and the counters moved by exactly that (+100 invalid). Pushing the cumulative invalid rate
+past the 5% budget (100,000-event poison burst, the endpoint's per-call cap) turned both
+`/metrics` and `GetQualityMetrics` to `DEGRADED` at an invalid rate of 5.03%.
+
+### 6.2 Earlier runs without Docker (Runs A–B)
+
+These two runs were made before the Compose stack had ever been started, on a host with **no
+Docker**; each service ran from its own toolchain instead:
 
 - Redis → [`miniredis`](https://github.com/alicebob/miniredis) (an in-process Redis-protocol
   server, also used by the Go tests). It executes the pipeline's real Lua script.
-- Redpanda → **Apache Kafka 3.7.1 in KRaft mode**, single broker, 6 partitions.
+- Kafka → **Apache Kafka 3.7.1 in KRaft mode** run directly, single broker, 6 partitions.
 - Host: 2 vCPU, Linux container. k6 v0.54.0, Go 1.22.10, Temurin 21.0.13.1.
+- The k6 thresholds were `p(99)<30` and `p(99.9)<50` at the time; they are now `p(99.9)<30`.
 
 **Run A — read path only** (`--seed-only` wrote 5,000 users through the real Lua script in under a
 second, then k6 drove the Go server for 20s at 300 single reads/s and 15 batch requests/s of 20
@@ -225,7 +286,7 @@ and client overhead.
 - Pipeline at 20s: 75 batches, 5,490 events consumed, ~30 users per batch, last write 23 ms, last
   processing lag 66 ms, no errors.
 - `GetQualityMetrics` read the same counters out of Redis: `eventsProcessed` 5,970,
-  `batchesProcessed` 91, `usersTracked` 3,482, `invalidRate` 0, `lastBatchLagMs` 57.
+  `batchesProcessed` 91, `usersCreated` (then named `usersTracked`) 3,482, `invalidRate` 0, `lastBatchLagMs` 57.
 - k6: `GetFeatures` med 0.49 ms, p99 9.4 ms, p99.9 19.6 ms, max 22.3 ms;
   `BatchGetFeatures` p99 12.8 ms, p99.9 21.3 ms. All thresholds passed, 6,302 checks passed.
   (A previous run of the same script landed at p99.9 17.5 ms single / 13.4 ms batch.)
@@ -235,8 +296,9 @@ competing for the same two cores; that is the honest reading of a single-machine
 property of gRPC. Neither run reproduces the posting's 100K rps: what they show is that the path
 has the intended shape and that the tail is measurable and attributable.
 
-What was **not** exercised: the Compose images themselves (no Docker), Redpanda, the Redis container
-limits, Docker networking, and any multi-host behaviour.
+What none of the runs exercised: a load generator on a separate machine, Redis under its 512 MB
+memory cap (5,000 users is a few MB), consumer rebalances or broker restarts under load, and any
+multi-host behaviour. Run D's knee is one VM's knee with k6 inside it, not a per-pod capacity.
 
 ## 7. What is real here, and what is not
 
@@ -264,7 +326,7 @@ Vertex AI, and multi-AZ deployment. See [architecture.md §12](architecture.md#1
 | `jd.md` | Posting archive: URL, archive date, original text, stack extraction |
 | `README.md` | This file: run instructions, API, k6 usage, measured runs |
 | `architecture.md` | Spec-to-demo mapping, diagrams, latency budget, bottlenecks, scaling |
-| `docker-compose.yml` | Redpanda, Redis, feature-pipeline, feature-serving, optional seed + k6 |
+| `docker-compose.yml` | Kafka, Redis, feature-pipeline, feature-serving, optional seed + k6 |
 | `src/serving/` | Go module: `cmd/server`, `proto/`, generated `gen/fspb`, `internal/{store,server,telemetry}` |
 | `src/serving/internal/store` | Redis reads (single + pipelined batch) and the Lua contract test |
 | `src/serving/internal/telemetry` | Rolling percentile windows and request/hit counters |
@@ -338,7 +400,7 @@ The tests are aimed at the parts where a bug is silent rather than loud:
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| `feature-pipeline` restarts, logs mention `Connection refused` to `redpanda:29092` | Broker still starting | The compose healthcheck gates it; if you changed it, give Redpanda ~20s |
+| `feature-pipeline` restarts, logs mention `Connection refused` to `kafka:29092` | Broker still starting | The compose healthcheck gates it; if you changed it, give Kafka ~20s |
 | Every feature returns `found=false` | Simulator disabled, or the consumer has not caught up | `curl :8081/status` for `batchesConsumed`/`lastProcessingLagMs`; check `docker compose logs feature-pipeline` |
 | `invalidRate` climbing | `poison=true` bursts you sent | Harmless; counters are cumulative — restart Redis or `FLUSHDB` to reset |
 | k6 fails the p99 threshold immediately | Laptop is cold / Docker VM has 2 vCPU | Re-run once warmed, or lower `SINGLE_RPS` and compare shapes |

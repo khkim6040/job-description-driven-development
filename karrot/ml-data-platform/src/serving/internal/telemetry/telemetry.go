@@ -4,6 +4,8 @@
 package telemetry
 
 import (
+	"fmt"
+	"io"
 	"math"
 	"sort"
 	"sync"
@@ -28,12 +30,20 @@ type Endpoint struct {
 	Latency  Latency `json:"latencyMs"`
 }
 
+// Rejected counts requests turned away before the feature store was read.
+type Rejected struct {
+	RateLimited        int64 `json:"rateLimited"`
+	LimiterUnavailable int64 `json:"limiterUnavailable"`
+}
+
 // Report is what the HTTP metrics endpoint and the gRPC quality RPC expose.
 type Report struct {
 	Status        string   `json:"status"`
 	StartedAt     string   `json:"startedAt"`
 	UptimeSeconds int64    `json:"uptimeSeconds"`
 	Errors        int64    `json:"errors"`
+	Incoming      int64    `json:"incoming"`
+	Rejected      Rejected `json:"rejected"`
 	Single        Endpoint `json:"single"`
 	Batch         Endpoint `json:"batch"`
 }
@@ -122,6 +132,10 @@ type Tracker struct {
 	batchHits      atomic.Int64
 	batchMisses    atomic.Int64
 	errors         atomic.Int64
+
+	incoming            atomic.Int64
+	rejectedLimited     atomic.Int64
+	rejectedUnavailable atomic.Int64
 }
 
 // NewTracker builds a tracker with equal-sized windows for single and batch reads.
@@ -157,6 +171,29 @@ func (t *Tracker) ObserveBatch(d time.Duration, hits, misses int) {
 // cold-start user, an error is the store not answering.
 func (t *Tracker) ObserveError() { t.errors.Add(1) }
 
+// ObserveIncoming counts every request that reaches a feature RPC, rejected or not.
+func (t *Tracker) ObserveIncoming() { t.incoming.Add(1) }
+
+// ObserveRejected counts a request the rate limiter turned away: over budget, or the limiter
+// could not decide in time.
+func (t *Tracker) ObserveRejected(overBudget bool) {
+	if overBudget {
+		t.rejectedLimited.Add(1)
+	} else {
+		t.rejectedUnavailable.Add(1)
+	}
+}
+
+// WritePrometheus renders the counters in the Prometheus text format for the alert rules.
+// Latency stays out: percentiles are measured exactly by the JSON window and by k6.
+func (t *Tracker) WritePrometheus(w io.Writer) {
+	fmt.Fprintf(w, "# TYPE feature_serving_requests_total counter\n")
+	fmt.Fprintf(w, "feature_serving_requests_total %d\n", t.incoming.Load())
+	fmt.Fprintf(w, "# TYPE feature_serving_rejections_total counter\n")
+	fmt.Fprintf(w, "feature_serving_rejections_total{reason=\"rate_limited\"} %d\n", t.rejectedLimited.Load())
+	fmt.Fprintf(w, "feature_serving_rejections_total{reason=\"limiter_unavailable\"} %d\n", t.rejectedUnavailable.Load())
+}
+
 // Report renders the current snapshot. status is supplied by the caller because "healthy"
 // depends on the service's own SLO budgets, not on this package.
 func (t *Tracker) Report(status string) Report {
@@ -167,6 +204,11 @@ func (t *Tracker) Report(status string) Report {
 		StartedAt:     t.startedAt.UTC().Format(time.RFC3339),
 		UptimeSeconds: int64(time.Since(t.startedAt).Seconds()),
 		Errors:        t.errors.Load(),
+		Incoming:      t.incoming.Load(),
+		Rejected: Rejected{
+			RateLimited:        t.rejectedLimited.Load(),
+			LimiterUnavailable: t.rejectedUnavailable.Load(),
+		},
 		Single: Endpoint{
 			Requests: t.singleRequests.Load(),
 			Hits:     t.singleHits.Load(),

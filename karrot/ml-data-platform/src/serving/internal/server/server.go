@@ -4,16 +4,26 @@ package server
 
 import (
 	"context"
+	"errors"
+	"fmt"
+	"log"
+	"net/http/httptrace"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
 	"feature-serving/gen/fspb"
+	"feature-serving/internal/ratelimit"
 	"feature-serving/internal/store"
 	"feature-serving/internal/telemetry"
 )
+
+// CallerHeader is the gRPC metadata key that names the calling service for rate limiting.
+const CallerHeader = "x-caller-id"
 
 // DefaultMaxBatchUsers is the batch size a recommender page needs. Anything above it is a
 // caller bug, not a bigger request: a 10,000-user batch would hold one connection for a
@@ -45,10 +55,15 @@ type Service struct {
 	tracker  *telemetry.Tracker
 	budget   Budget
 	maxBatch int
+	limiter  *ratelimit.Limiter // nil: no rate limiting
+
+	// SlowLog > 0 logs every GetFeatures that took at least this long inside the handler, split
+	// into rate-limit check and store read, with the caller's x-request-id (diagnosis only).
+	SlowLog time.Duration
 }
 
-// New wires the service to a store and a tracker.
-func New(s store.Store, tracker *telemetry.Tracker, budget Budget, maxBatch int) *Service {
+// New wires the service to a store, a tracker and an optional rate limiter.
+func New(s store.Store, tracker *telemetry.Tracker, budget Budget, maxBatch int, limiter *ratelimit.Limiter) *Service {
 	if maxBatch <= 0 {
 		maxBatch = DefaultMaxBatchUsers
 	}
@@ -57,33 +72,114 @@ func New(s store.Store, tracker *telemetry.Tracker, budget Budget, maxBatch int)
 		tracker:  tracker,
 		budget:   budget,
 		maxBatch: maxBatch,
+		limiter:  limiter,
 	}
+}
+
+// admit asks the rate limiter, per calling service, before the feature store is read. A
+// limiter that cannot answer rejects the request (fail-closed, experiment 01).
+func (s *Service) admit(ctx context.Context) error {
+	if s.limiter == nil {
+		return nil
+	}
+	err := s.limiter.Allow(ctx, callerID(ctx))
+	switch {
+	case err == nil:
+		return nil
+	case errors.Is(err, ratelimit.ErrLimited):
+		s.tracker.ObserveRejected(true)
+		return status.Error(codes.ResourceExhausted, "rate limit exceeded")
+	default:
+		s.tracker.ObserveRejected(false)
+		return status.Error(codes.Unavailable, "rate limiter unavailable")
+	}
+}
+
+func callerID(ctx context.Context) string {
+	if md, ok := metadata.FromIncomingContext(ctx); ok {
+		if v := md.Get(CallerHeader); len(v) > 0 && v[0] != "" {
+			return v[0]
+		}
+	}
+	return "unknown"
 }
 
 // GetFeatures serves one user. A cold start is a successful response with found=false.
 func (s *Service) GetFeatures(ctx context.Context, req *fspb.GetFeaturesRequest) (*fspb.GetFeaturesResponse, error) {
 	start := time.Now()
+	s.tracker.ObserveIncoming()
 	userID := strings.TrimSpace(req.GetUserId())
 	if userID == "" {
 		return nil, status.Error(codes.InvalidArgument, "user_id is required")
 	}
+	if err := s.admit(ctx); err != nil {
+		s.logSlow(ctx, start, time.Since(start), 0, nil, "rejected")
+		return nil, err
+	}
+	admitted := time.Since(start)
 
+	var trace *storeTrace
+	if s.SlowLog > 0 {
+		ctx, trace = withStoreTrace(ctx)
+	}
 	view, err := s.store.Get(ctx, userID)
 	elapsed := time.Since(start)
 	if err != nil {
 		s.tracker.ObserveError()
 		s.tracker.ObserveSingle(elapsed, false)
+		s.logSlow(ctx, start, admitted, elapsed-admitted, trace, "error")
 		return nil, status.Errorf(codes.Unavailable, "feature store lookup failed: %v", err)
 	}
 
 	s.tracker.ObserveSingle(elapsed, view.Found)
+	s.logSlow(ctx, start, admitted, elapsed-admitted, trace, "ok")
 	return &fspb.GetFeaturesResponse{Features: toProto(view)}, nil
+}
+
+func (s *Service) logSlow(ctx context.Context, start time.Time, limiter, store time.Duration, trace *storeTrace, outcome string) {
+	if s.SlowLog <= 0 || limiter+store < s.SlowLog {
+		return
+	}
+	id := ""
+	if md, ok := metadata.FromIncomingContext(ctx); ok {
+		if v := md.Get("x-request-id"); len(v) > 0 {
+			id = v[0]
+		}
+	}
+	attempt := ""
+	if trace != nil && trace.attempts.Load() > 0 {
+		ms := func(from, to *atomic.Int64) float64 { return float64(to.Load()-from.Load()) / 1e6 }
+		attempt = fmt.Sprintf(" attempts=%d reused=%t conn_wait_ms=%.2f ttfb_ms=%.2f",
+			trace.attempts.Load(), trace.reused.Load(), ms(&trace.getConn, &trace.gotConn), ms(&trace.wrote, &trace.firstByte))
+	}
+	log.Printf("slow id=%s start_ms=%d limiter_ms=%.2f store_ms=%.2f outcome=%s%s",
+		id, start.UnixMilli(), float64(limiter.Microseconds())/1000, float64(store.Microseconds())/1000, outcome, attempt)
+}
+
+// storeTrace times the last HTTP attempt of a store read (DynamoDB): waiting for a pooled
+// connection, and request written to first response byte. The hooks run on several goroutines.
+type storeTrace struct {
+	getConn, gotConn, wrote, firstByte atomic.Int64
+	reused                             atomic.Bool
+	attempts                           atomic.Int32
+}
+
+func withStoreTrace(ctx context.Context) (context.Context, *storeTrace) {
+	t := &storeTrace{}
+	now := func() int64 { return time.Now().UnixNano() }
+	return httptrace.WithClientTrace(ctx, &httptrace.ClientTrace{
+		GetConn:              func(string) { t.attempts.Add(1); t.getConn.Store(now()) },
+		GotConn:              func(info httptrace.GotConnInfo) { t.gotConn.Store(now()); t.reused.Store(info.Reused) },
+		WroteRequest:         func(httptrace.WroteRequestInfo) { t.wrote.Store(now()) },
+		GotFirstResponseByte: func() { t.firstByte.Store(now()) },
+	}), t
 }
 
 // BatchGetFeatures serves up to maxBatch users, preserving request order. Missing users come
 // back as found=false in their slot so the caller can align results by index.
 func (s *Service) BatchGetFeatures(ctx context.Context, req *fspb.BatchGetFeaturesRequest) (*fspb.BatchGetFeaturesResponse, error) {
 	start := time.Now()
+	s.tracker.ObserveIncoming()
 	userIDs := req.GetUserIds()
 	if len(userIDs) == 0 {
 		return nil, status.Error(codes.InvalidArgument, "user_ids must not be empty")
@@ -95,6 +191,9 @@ func (s *Service) BatchGetFeatures(ctx context.Context, req *fspb.BatchGetFeatur
 		if strings.TrimSpace(id) == "" {
 			return nil, status.Errorf(codes.InvalidArgument, "user_ids[%d] is empty", i)
 		}
+	}
+	if err := s.admit(ctx); err != nil {
+		return nil, err
 	}
 
 	views, err := s.store.BatchGet(ctx, userIDs)
@@ -158,7 +257,7 @@ func (s *Service) GetQualityMetrics(ctx context.Context, _ *fspb.GetQualityMetri
 			InvalidEvents:    pipeline.InvalidEvents,
 			StaleEvents:      pipeline.StaleEvents,
 			ClockSkewEvents:  pipeline.ClockSkewEvents,
-			UsersTracked:     pipeline.UsersTracked,
+			UsersCreated:     pipeline.UsersCreated,
 			InvalidRate:      pipeline.InvalidRate,
 			LastBatchLagMs:   pipeline.LastBatchLagMs,
 		},
@@ -199,7 +298,7 @@ func toProto(view store.FeatureView) *fspb.UserFeatures {
 	}
 	source := "miss"
 	if view.Found {
-		source = "redis"
+		source = view.Source
 	}
 	return &fspb.UserFeatures{
 		UserId:        view.UserID,
