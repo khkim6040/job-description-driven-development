@@ -1,0 +1,2 @@
+# The Go build context needs sources only; tests and module caches are not copied in.
+*.test

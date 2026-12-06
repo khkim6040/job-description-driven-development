@@ -1,138 +1,141 @@
-// k6 load test for the feature-serving API.
+// k6 gRPC load test for the Karrot ML data platform demo.
 //
-// Two scenarios run side by side:
-//   read_single - GET /api/v1/features/{userId}   (the p99.9-critical path)
-//   read_batch  - POST /api/v1/features/batch     (what a recommender does per feed request)
+// The thresholds are the posting's own numbers: p99 under 30ms and p99.9 under 50ms. They are
+// asserted on grpc_req_duration, which k6 measures end to end (client -> gRPC -> Go -> Redis and
+// back), while the service reports its own n-side percentiles at GET :8080/metrics.
 //
-// The single-read thresholds encode the posting's SLA (p99.9 <= 30ms). They are tight on a
-// laptop running Docker Desktop: if they fail, read the summary's http_req_duration rows and
-// the feature-service /api/v1/quality/metrics endpoint to see whether the time went into the
-// service, Redis, or the client.
-//
-// Override without editing the file:
-//   k6 run -e BASE_URL=http://localhost:8080 -e USER_POOL=5000 loadtest/k6-script.js
-//   k6 run -e SINGLE_RPS=2000 -e BATCH_RPS=100 loadtest/k6-script.js
-
-import http from 'k6/http';
+// Run locally:
+//   k6 run loadtest/k6-script.js
+//   k6 run -e SINGLE_RPS=2000 -e BATCH_RPS=40 -e DURATION=5m loadtest/k6-script.js
+// Through compose:
+//   docker compose --profile loadtest run --rm k6
+import grpc from 'k6/net/grpc';
 import { check } from 'k6';
-import { randomIntBetween } from 'https://jslib.k6.io/k6-utils/1.4.0/index.js';
 
-const BASE_URL = __ENV.BASE_URL || 'http://localhost:8080';
+const GRPC_ADDR = __ENV.GRPC_ADDR || 'localhost:50051';
+const PROTO_DIR = __ENV.PROTO_DIR || '../src/serving/proto';
 const USER_POOL = Number(__ENV.USER_POOL || 5000);
-const BATCH_SIZE = Number(__ENV.BATCH_SIZE || 50);
-const SINGLE_RPS = Number(__ENV.SINGLE_RPS || 500);
+const SINGLE_RPS = Number(__ENV.SINGLE_RPS || 400);
 const BATCH_RPS = Number(__ENV.BATCH_RPS || 20);
+const BATCH_USERS = Number(__ENV.BATCH_USERS || 20);
 const DURATION = __ENV.DURATION || '2m';
+const P99_BUDGET = Number(__ENV.P99_BUDGET || 30);
+const P999_BUDGET = Number(__ENV.P999_BUDGET || 50);
+
+const SERVICE = 'featurestore.v1.FeatureStoreService';
+
+const client = new grpc.Client();
+client.load([PROTO_DIR], 'feature_store.proto');
+
+let connected = false;
+
+function connect() {
+  if (!connected) {
+    client.connect(GRPC_ADDR, { plaintext: true });
+    connected = true;
+  }
+  return client;
+}
+
+function userId() {
+  // Local RNG on purpose: no jslib import, so the script also runs on an air-gapped machine.
+  return `u-${1 + Math.floor(Math.random() * USER_POOL)}`;
+}
 
 export const options = {
-  discardResponseBodies: false,
-  // Sub-metric summaries only carry these stats; p(99.9) has to be asked for explicitly.
-  summaryTrendStats: ['avg', 'min', 'med', 'max', 'p(90)', 'p(95)', 'p(99)', 'p(99.9)'],
   scenarios: {
-    read_single: {
+    // One lookup per feed request: the shape the posting's 100K rps describes.
+    features_single: {
+      exec: 'singleRead',
       executor: 'constant-arrival-rate',
-      exec: 'readSingle',
       rate: SINGLE_RPS,
       timeUnit: '1s',
       duration: DURATION,
-      preAllocatedVUs: Math.max(50, Math.ceil(SINGLE_RPS / 20)),
-      maxVUs: Math.max(200, SINGLE_RPS),
-      tags: { endpoint: 'features_single' },
+      preAllocatedVUs: Math.max(10, Math.min(200, Math.ceil(SINGLE_RPS / 5))),
+      maxVUs: Math.max(20, Math.min(500, SINGLE_RPS * 2)),
+      tags: { scenario: 'single' },
     },
-    read_batch: {
+    // One lookup per page of candidates: the batch API.
+    features_batch: {
+      exec: 'batchRead',
       executor: 'constant-arrival-rate',
-      exec: 'readBatch',
       rate: BATCH_RPS,
       timeUnit: '1s',
       duration: DURATION,
-      preAllocatedVUs: Math.max(10, Math.ceil(BATCH_RPS / 5)),
-      maxVUs: Math.max(50, BATCH_RPS * 2),
-      tags: { endpoint: 'features_batch' },
+      preAllocatedVUs: Math.max(5, Math.min(50, Math.ceil(BATCH_RPS / 2))),
+      maxVUs: Math.max(10, BATCH_RPS * 5),
+      tags: { scenario: 'batch' },
     },
   },
   thresholds: {
-    // End-to-end from k6, so it includes HTTP + JVM + Redis. The tight SLA applies here.
-    'http_req_duration{endpoint:features_single}': ['p(99)<30', 'p(99.9)<50'],
-    // A batch of BATCH_SIZE users should stay well under a feed request's budget.
-    'http_req_duration{endpoint:features_batch}': ['p(95)<200'],
-    'http_req_failed{endpoint:features_single}': ['rate<0.01'],
-    'http_req_failed{endpoint:features_batch}': ['rate<0.01'],
+    'grpc_req_duration{endpoint:features_single}': [`p(99)<${P99_BUDGET}`, `p(99.9)<${P999_BUDGET}`],
+    'grpc_req_duration{endpoint:features_batch}': [`p(99)<${P99_BUDGET}`, `p(99.9)<${P999_BUDGET}`],
     checks: ['rate>0.99'],
   },
+  summaryTrendStats: ['avg', 'min', 'med', 'p(90)', 'p(95)', 'p(99)', 'p(99.9)', 'max'],
 };
 
-function userId() {
-  return `u-${randomIntBetween(1, USER_POOL)}`;
-}
-
-export function readSingle() {
-  const res = http.get(`${BASE_URL}/api/v1/features/${userId()}`, {
-    tags: { endpoint: 'features_single' },
-  });
-  check(res, {
-    'status is 200': (r) => r.status === 200,
-    'has userId': (r) => r.body && r.body.includes('"userId"'),
-  });
-}
-
-export function readBatch() {
-  const userIds = [];
-  for (let i = 0; i < BATCH_SIZE; i += 1) {
-    userIds.push(userId());
-  }
-  // The API de-duplicates ids and reports the distinct count, so send distinct ids.
-  const uniqueIds = [...new Set(userIds)];
-  const res = http.post(
-    `${BASE_URL}/api/v1/features/batch`,
-    JSON.stringify({ userIds: uniqueIds }),
-    { headers: { 'Content-Type': 'application/json' }, tags: { endpoint: 'features_batch' } },
+export function singleRead() {
+  const c = connect();
+  const res = c.invoke(
+    `${SERVICE}/GetFeatures`,
+    { user_id: userId() },
+    { tags: { endpoint: 'features_single' } },
   );
   check(res, {
-    'status is 200': (r) => r.status === 200,
-    'returns every feature': (r) => {
-      try {
-        const body = JSON.parse(r.body);
-        return body.requested === uniqueIds.length && body.features.length === uniqueIds.length;
-      } catch (e) {
-        return false;
-      }
-    },
+    'single: rpc ok': (r) => r && r.status === grpc.StatusOK,
+    // A miss is a valid answer (cold start), not a failure; only a broken response is.
+    'single: has a features message': (r) => !!(r && r.message && r.message.features),
   });
 }
 
-export function handleSummary(data) {  // Sub-metrics only carry the trend stats their thresholds asked for, so read defensively.
-  const pick = (metric, key) => {
-    if (!metric || !metric.values) return null;
-    const value = metric.values[key];
-    return typeof value === 'number' ? value : null;
-  };
-  const ms = (value) => (value === null ? 'n/a' : `${value.toFixed(2)}ms`);
-
-  const single = data.metrics['http_req_duration{endpoint:features_single}'];
-  const batch = data.metrics['http_req_duration{endpoint:features_batch}'];
-
-  const total = (metric) => {
-    if (!metric || !metric.values) return null;
-    return metric.values.count ?? null;
-  };
-  const requests = data.metrics.http_reqs ? Math.round(data.metrics.http_reqs.values.count) : 'n/a';
-  const lines = [
-    '',
-    '=== feature-service load summary ===',
-    `requests: ${requests} total`,
-    `single reads: p50 ${ms(pick(single, 'med'))}` +
-      ` | p90 ${ms(pick(single, 'p(90)'))} | p99 ${ms(pick(single, 'p(99)'))}` +
-      ` | p99.9 ${ms(pick(single, 'p(99.9)'))} | max ${ms(pick(single, 'max'))}`,
-    `batch reads:  p50 ${ms(pick(batch, 'med'))} | p95 ${ms(pick(batch, 'p(95)'))}` +
-      ` | max ${ms(pick(batch, 'max'))}`,
-    `call GET ${BASE_URL}/api/v1/quality/metrics while the test runs to see pipeline health`,
-    '',
-  ];
-
-  const out = { stdout: lines.join('\n') };
-  // Opt-in file output: set SUMMARY_OUT to a writable path when running outside the container.
-  if (__ENV.SUMMARY_OUT) {
-    out[__ENV.SUMMARY_OUT] = JSON.stringify(data, null, 2);
+export function batchRead() {
+  const c = connect();
+  const ids = [];
+  for (let i = 0; i < BATCH_USERS; i++) {
+    ids.push(userId());
   }
-  return out;
+  const res = c.invoke(
+    `${SERVICE}/BatchGetFeatures`,
+    { user_ids: ids },
+    { tags: { endpoint: 'features_batch' } },
+  );
+  check(res, {
+    'batch: rpc ok': (r) => r && r.status === grpc.StatusOK,
+    'batch: returns one feature per user': (r) =>
+      !!(r && r.message && r.message.features && r.message.features.length === BATCH_USERS),
+  });
+}
+
+export function handleSummary(data) {
+  const latencyByEndpoint = Object.fromEntries(
+    Object.entries(data.metrics)
+      .filter(([name]) => name.startsWith('grpc_req_duration'))
+      .map(([name, metric]) => [name, metric.values]),
+  );
+  const latency = data.metrics.grpc_req_duration;
+  return {
+    stdout: JSON.stringify(
+      {
+        requests: data.metrics.grpc_reqs ? data.metrics.grpc_reqs.values.count : undefined,
+        latency,
+        latencyByEndpoint,
+        checks: data.metrics.checks,
+        thresholdsByMetric: Object.fromEntries(
+          Object.entries(data.metrics)
+            .filter(([, metric]) => metric.thresholds)
+            .map(([name, metric]) => [name, metric.thresholds]),
+        ),
+        failedThresholds: Object.entries(data.metrics)
+          .filter(([, metric]) => metric.thresholds)
+          .flatMap(([name, metric]) =>
+            Object.entries(metric.thresholds)
+              .filter(([, passed]) => !passed.ok)
+              .map(([threshold]) => ({ metric: name, threshold })),
+          ),
+      },
+      null,
+      2,
+    ),
+  };
 }

@@ -1,0 +1,193 @@
+// Command feature-serving is the Go + gRPC half of the demo: it answers feature lookups from
+// Redis in one round trip per request (or per batch) and reports its own latency tail.
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"log"
+	"net"
+	"net/http"
+	"os"
+	"os/signal"
+	"strconv"
+	"syscall"
+	"time"
+
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/health"
+	healthpb "google.golang.org/grpc/health/grpc_health_v1"
+	"google.golang.org/grpc/reflection"
+
+	"feature-serving/gen/fspb"
+	"feature-serving/internal/server"
+	"feature-serving/internal/store"
+	"feature-serving/internal/telemetry"
+)
+
+func main() {
+	var (
+		healthcheck = flag.Bool("healthcheck", false, "dial the gRPC address, run a health check and exit")
+		version     = flag.Bool("version", false, "print the build and exit")
+	)
+	flag.Parse()
+
+	if *version {
+		fmt.Println("feature-serving 0.2.0")
+		return
+	}
+
+	grpcAddr := env("GRPC_ADDR", ":50051")
+	if *healthcheck {
+		os.Exit(runHealthcheck(grpcAddr))
+	}
+
+	logger := log.New(os.Stdout, "feature-serving ", log.LstdFlags|log.LUTC)
+	metricsAddr := env("METRICS_ADDR", ":8080")
+
+	redisStore := store.NewRedis(store.RedisOptions{
+		Addr:     env("REDIS_ADDR", "localhost:6379"),
+		Password: os.Getenv("REDIS_PASSWORD"),
+		PoolSize: envInt("REDIS_POOL_SIZE", 64),
+		Timeout:  time.Duration(envInt("REDIS_TIMEOUT_MS", 500)) * time.Millisecond,
+	})
+	defer redisStore.Close()
+
+	startedAt := time.Now()
+	tracker := telemetry.NewTracker(envInt("LATENCY_WINDOW", 20000), startedAt)
+	service := server.New(redisStore, tracker, server.DefaultBudget(), envInt("MAX_BATCH_USERS", server.DefaultMaxBatchUsers))
+
+	grpcServer := grpc.NewServer(
+		grpc.MaxRecvMsgSize(4<<20),
+		grpc.MaxSendMsgSize(8<<20),
+	)
+	fspb.RegisterFeatureStoreServiceServer(grpcServer, service)
+
+	healthServer := health.NewServer()
+	healthpb.RegisterHealthServer(grpcServer, healthServer)
+	healthServer.SetServingStatus("", healthpb.HealthCheckResponse_SERVING)
+	// Reflection is on so grpcurl and k6 can discover the schema without a local .proto copy.
+	reflection.Register(grpcServer)
+
+	lis, err := net.Listen("tcp", grpcAddr)
+	if err != nil {
+		logger.Fatalf("listen %s: %v", grpcAddr, err)
+	}
+
+	metricsServer := &http.Server{
+		Addr:              metricsAddr,
+		Handler:           metricsHandler(service, redisStore, logger),
+		ReadHeaderTimeout: 2 * time.Second,
+	}
+	go func() {
+		logger.Printf("metrics on %s", metricsAddr)
+		if err := metricsServer.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+			logger.Fatalf("metrics server: %v", err)
+		}
+	}()
+
+	go func() {
+		logger.Printf("gRPC on %s (reflection enabled)", grpcAddr)
+		if err := grpcServer.Serve(lis); err != nil {
+			logger.Fatalf("grpc serve: %v", err)
+		}
+	}()
+
+	stop := make(chan os.Signal, 1)
+	signal.Notify(stop, syscall.SIGINT, syscall.SIGTERM)
+	<-stop
+	logger.Println("shutting down")
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	_ = metricsServer.Shutdown(ctx)
+	grpcServer.GracefulStop()
+}
+
+// metricsHandler serves the same numbers as GetQualityMetrics, for humans and for a scrape.
+func metricsHandler(service *server.Service, s store.Store, logger *log.Logger) http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
+		ctx, cancel := context.WithTimeout(r.Context(), time.Second)
+		defer cancel()
+		if _, err := s.PipelineQuality(ctx); err != nil {
+			writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status": "feature store unavailable"})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
+	})
+	mux.HandleFunc("/metrics", func(w http.ResponseWriter, r *http.Request) {
+		ctx, cancel := context.WithTimeout(r.Context(), time.Second)
+		defer cancel()
+		pipeline, err := s.PipelineQuality(ctx)
+		if err != nil {
+			logger.Printf("quality read failed: %v", err)
+			writeJSON(w, http.StatusServiceUnavailable, map[string]string{"error": err.Error()})
+			return
+		}
+		report := service.ReportWith(pipeline)
+		writeJSON(w, http.StatusOK, map[string]any{
+			"status":        report.Status,
+			"startedAt":     report.StartedAt,
+			"uptimeSeconds": report.UptimeSeconds,
+			"errors":        report.Errors,
+			"serving": map[string]any{
+				"single": report.Single,
+				"batch":  report.Batch,
+			},
+			"pipeline": pipeline,
+		})
+	})
+	return mux
+}
+
+func writeJSON(w http.ResponseWriter, code int, body any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(code)
+	_ = json.NewEncoder(w).Encode(body)
+}
+
+// runHealthcheck is how the container healthcheck knows the service can serve, not just that
+// the process exists: it performs a real gRPC health call over the network.
+func runHealthcheck(addr string) int {
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	conn, err := grpc.NewClient(addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "dial %s: %v\n", addr, err)
+		return 1
+	}
+	defer conn.Close()
+	resp, err := healthpb.NewHealthClient(conn).Check(ctx, &healthpb.HealthCheckRequest{})
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "health check: %v\n", err)
+		return 1
+	}
+	if resp.GetStatus() != healthpb.HealthCheckResponse_SERVING {
+		fmt.Fprintf(os.Stderr, "not serving: %s\n", resp.GetStatus())
+		return 1
+	}
+	return 0
+}
+
+func env(key, fallback string) string {
+	if v := os.Getenv(key); v != "" {
+		return v
+	}
+	return fallback
+}
+
+func envInt(key string, fallback int) int {
+	raw := os.Getenv(key)
+	if raw == "" {
+		return fallback
+	}
+	v, err := strconv.Atoi(raw)
+	if err != nil {
+		return fallback
+	}
+	return v
+}

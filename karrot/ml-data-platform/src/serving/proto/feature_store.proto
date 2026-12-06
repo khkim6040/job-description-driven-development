@@ -1,0 +1,107 @@
+syntax = "proto3";
+
+package featurestore.v1;
+
+option go_package = "feature-serving/gen/fspb;fspb";
+
+// FeatureStoreService is the read API a recommender calls while assembling a feed.
+//
+// The posting describes this path as "100K+ requests per second answered in under 30ms at
+// p99.9". That number shapes the contract: one request maps to at most one feature-store
+// lookup per user, there is no server-side fan-out across services, and a user the store has
+// never seen comes back as found=false rather than as an error, so a cold start never fails a
+// feed request.
+service FeatureStoreService {
+  // GetFeatures returns the serving projection for a single user.
+  rpc GetFeatures(GetFeaturesRequest) returns (GetFeaturesResponse);
+
+  // BatchGetFeatures returns the projection for up to 500 users, in request order. The
+  // recommender uses this shape when one feed request needs features for a page of candidates.
+  rpc BatchGetFeatures(BatchGetFeaturesRequest) returns (BatchGetFeaturesResponse);
+
+  // GetQualityMetrics reports serving latency percentiles and the data-quality counters the
+  // ingestion pipeline maintains in the feature store.
+  rpc GetQualityMetrics(GetQualityMetricsRequest) returns (GetQualityMetricsResponse);
+}
+
+message GetFeaturesRequest {
+  string user_id = 1;
+}
+
+message CategoryCount {
+  string category = 1;
+  int64 count = 2;
+}
+
+// UserFeatures is the compact serving projection: the counters a ranking model consumes,
+// not the full 1,000+ feature set the posting mentions.
+message UserFeatures {
+  string user_id = 1;
+  // false means the feature store has no record for this user (cold start). All numeric
+  // fields are then zero and the caller should fall back to defaults.
+  bool found = 2;
+  int64 impressions = 3;
+  int64 clicks = 4;
+  int64 hides = 5;
+  double ctr = 6;
+  int64 last_event_at = 7;
+  int64 last_click_at = 8;
+  string last_category = 9;
+  repeated CategoryCount top_categories = 10;
+  int64 updated_at = 11;
+  // Server-side timestamp (epoch millis) taken when the lookup completed.
+  int64 served_at = 12;
+  // Where the answer came from. "redis" for a store hit, "miss" for a cold start.
+  string source = 13;
+}
+
+message GetFeaturesResponse {
+  UserFeatures features = 1;
+}
+
+message BatchGetFeaturesRequest {
+  repeated string user_ids = 1;
+}
+
+message BatchGetFeaturesResponse {
+  repeated UserFeatures features = 1;
+}
+
+message GetQualityMetricsRequest {}
+
+message LatencySnapshot {
+  double p50_ms = 1;
+  double p99_ms = 2;
+  double p99_9_ms = 3;
+  double max_ms = 4;
+  int64 samples = 5;
+}
+
+message EndpointQuality {
+  int64 requests = 1;
+  int64 hits = 2;
+  int64 misses = 3;
+  LatencySnapshot latency = 4;
+}
+
+// PipelineQuality mirrors the counters the Kotlin pipeline writes to the feature store.
+message PipelineQuality {
+  int64 events_processed = 1;
+  int64 batches_processed = 2;
+  int64 invalid_events = 3;
+  int64 stale_events = 4;
+  int64 clock_skew_events = 5;
+  int64 users_tracked = 6;
+  double invalid_rate = 7;
+  double last_batch_lag_ms = 8;
+}
+
+message GetQualityMetricsResponse {
+  // "OK" or "DEGRADED", decided by the same budgets the load test asserts.
+  string status = 1;
+  EndpointQuality single_read = 2;
+  EndpointQuality batch_read = 3;
+  PipelineQuality pipeline = 4;
+  int64 uptime_seconds = 5;
+  int64 errors = 6;
+}

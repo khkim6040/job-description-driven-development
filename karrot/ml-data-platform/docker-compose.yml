@@ -1,102 +1,132 @@
+# One command brings up the whole demo: Redpanda (Kafka API), Redis (feature store),
+# the Kotlin ingestion pipeline and the Go gRPC serving service.
+#
+# Sizing: the stack is tuned for a laptop — Redpanda 1G, Redis 512MB, two JVMs at 512MB each.
+# That is ~3GB of RAM; on a smaller machine lower Redpanda's --memory and the JVM heaps.
 name: karrot-ml-data-platform
-
-# Local stand-in for the real stack:
-#   Kafka + GCP Pub/Sub  -> Redpanda (single node, Kafka API compatible)
-#   Feature store        -> Redis 7 (hash per user, Lua upserts)
-#   Serving              -> feature-service (Kotlin / Spring WebFlux)
-#   Load generator       -> k6 (profile "loadtest", so it stays out of the normal path)
 
 services:
   redpanda:
     image: redpandadata/redpanda:v24.2.9
-    container_name: karrot-redpanda
-    command:
-      - redpanda
-      - start
-      - --smp=1
-      - --memory=1G
-      - --overprovisioned
-      - --node-id=0
-      - --check=false
-      - --kafka-addr=PLAINTEXT://0.0.0.0:29092,OUTSIDE://0.0.0.0:9092
-      - --advertise-kafka-addr=PLAINTEXT://redpanda:29092,OUTSIDE://127.0.0.1:9092
+    # One broker, one core, one partition set: enough for the Kafka wire protocol and consumer
+    # groups this demo needs, not a production cluster.
+    command: redpanda start --overprovisioned --smp 1 --memory 1G --reserve-memory 0M --node-id 0 --check=false --kafka-addr PLAINTEXT://0.0.0.0:29092,OUTSIDE://0.0.0.0:9092 --advertise-kafka-addr PLAINTEXT://redpanda:29092,OUTSIDE://localhost:9092
     ports:
       - "9092:9092"
     healthcheck:
       test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
       interval: 5s
       timeout: 5s
-      retries: 30
-      start_period: 5s
+      retries: 24
     volumes:
       - redpanda-data:/var/lib/redpanda/data
 
   redis:
     image: redis:7.4-alpine
-    container_name: karrot-redis
+    # No persistence: the demo's store is a hot layer, not a source of truth (see architecture.md).
+    # allkeys-lru is the safety net when a load test writes more users than the memory allows.
     command:
       - redis-server
+      - --maxmemory
+      - 512mb
+      - --maxmemory-policy
+      - allkeys-lru
       - --save
       - ""
       - --appendonly
       - "no"
-      - --maxmemory
-      - 1gb
-      - --maxmemory-policy
-      - allkeys-lru
     ports:
       - "6379:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       timeout: 3s
-      retries: 20
+      retries: 12
 
-  feature-service:
-    build:
-      context: ./src
-      dockerfile: Dockerfile
-    container_name: karrot-feature-service
-    environment:
-      KAFKA_BOOTSTRAP_SERVERS: redpanda:29092
-      REDIS_HOST: redis
-      REDIS_PORT: "6379"
-      SIMULATOR_ENABLED: "true"
-      SIMULATOR_USERS: "5000"
-      SIMULATOR_EPS: "300"
-    ports:
-      - "8080:8080"
+  feature-pipeline:
+    build: ./src/pipeline
     depends_on:
       redpanda:
         condition: service_healthy
       redis:
         condition: service_healthy
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: redpanda:29092
+      KAFKA_TOPIC: feed.events
+      KAFKA_GROUP: feature-pipeline
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      FEATURE_TTL_SECONDS: "900"
+      SIMULATOR_ENABLED: "true"
+      SIMULATOR_EPS: "300"
+      SIMULATOR_USERS: "5000"
+      PIPELINE_HTTP_PORT: "8081"
+    ports:
+      - "8081:8081"
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/api/v1/quality/metrics >/dev/null || exit 1"]
-      interval: 10s
-      timeout: 5s
+      test: ["CMD", "curl", "-fsS", "http://localhost:8081/healthz"]
+      interval: 5s
+      timeout: 3s
       retries: 12
-      start_period: 30s
-    deploy:
-      resources:
-        limits:
-          memory: 1g
+      start_period: 20s
 
-  # Only started with:  docker compose --profile loadtest run --rm k6
+  feature-serving:
+    build: ./src/serving
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      GRPC_ADDR: ":50051"
+      METRICS_ADDR: ":8080"
+      REDIS_ADDR: redis:6379
+      REDIS_POOL_SIZE: "128"
+      LATENCY_WINDOW: "20000"
+    ports:
+      - "50051:50051"
+      - "8080:8080"
+    healthcheck:
+      # The binary health-checks itself over gRPC; distroless has no shell to do it any other way.
+      test: ["CMD", "/feature-serving", "-healthcheck"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  # Optional: write 5,000 synthetic users straight to Redis (same Lua script as the pipeline)
+  # so a load test has hits even when the stream is not the thing under test.
+  #   docker compose --profile loadtest run --rm feature-seed
+  feature-seed:
+    build: ./src/pipeline
+    profiles: ["loadtest"]
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      SEED_USERS: "5000"
+    command: ["--seed-only"]
+
+  # Optional: k6 gRPC load test against the serving service.
+  #   docker compose --profile loadtest run --rm k6
   k6:
     image: grafana/k6:0.54.0
-    container_name: karrot-k6
     profiles: ["loadtest"]
-    environment:
-      BASE_URL: http://feature-service:8080
-      USER_POOL: "5000"
-      BATCH_SIZE: "50"
-    volumes:
-      - ./loadtest:/scripts:ro
-    command: ["run", "/scripts/k6-script.js"]
     depends_on:
-      feature-service:
-        condition: service_started
+      feature-serving:
+        condition: service_healthy
+    environment:
+      GRPC_ADDR: feature-serving:50051
+      PROTO_DIR: /repo/src/serving/proto
+      USER_POOL: "5000"
+      SINGLE_RPS: "400"
+      BATCH_RPS: "20"
+      BATCH_USERS: "20"
+      DURATION: "2m"
+    volumes:
+      - ./:/repo:ro
+    working_dir: /repo
+    command: ["run", "loadtest/k6-script.js"]
 
 volumes:
   redpanda-data:
