@@ -282,3 +282,42 @@ Findings:
 Reading: the bursts line up with the Mac running out of CPU, not with anything one container
 does first. The Docker VM needs ~7 of the Mac's 12 cores for k6, the serving pod and DynamoDB
 Local at 10,000 rps, and shares them with the desktop.
+
+## Re-run at the laptop's scale
+
+Decided (2026-12-06): "jd 에 무조건 맞추기보다는 rps 를 비롯해 물리적인 한계는 내 노트북 사양에 맞게
+줄이자". Physical limits are scaled to this laptop; the stack and the pass criteria P1–P5 stay.
+
+Why: CPU per container at 10,000 rps without faults (`074335Z`), scaled linearly.
+
+| Component | 10,000 rps, measured | 100,000 rps, estimated |
+| --- | --- | --- |
+| Serving (Go) | 2.55 cores | ~25 cores |
+| k6 | 1.98 cores | ~20 cores |
+| DynamoDB Local | 1.76 cores | ~18 cores |
+| Redis (rate limit) | 0.16 cores | ~1.6 cores, past one Redis thread |
+| Total | ~6.5 cores | ~65 cores |
+
+The Mac has 12 cores (8 performance, 4 efficiency) and the desktop uses ~2 of them.
+
+Config changes (everything else as in Scope):
+
+| Setting | Before | Now | Why |
+| --- | --- | --- | --- |
+| `GetFeatures` load | 10,000/s | 2,000/s | the only measured load whose no-fault baseline passed P1 and P2 (6.2ms, 0.006%) |
+| `BatchGetFeatures` load | 20/s | 4/s | the same share of reads as before |
+| Rate limit | 5,000/s per caller | 1,000/s per caller | 2× the normal per-caller load (500/s) |
+| Diagnostic instrumentation | added after the first run | on | explains a miss without another run |
+
+Unchanged: the 10ms limiter deadline, pool 128 (in-flight checks during a 10ms stall at 2,000 rps
+≈ 20), the faults, the windows, the alert rule. The 90ms stall is still the threshold at this
+load: (T − 30ms) × rate ≥ 0.1% × rate × 60s gives T ≥ 90ms whatever the rate.
+
+Sequence: a no-fault baseline (3 windows), then the experiment schedule (10 windows), without
+recreating DynamoDB Local in between.
+
+Known measurement limits, in addition to the ones above:
+- Desktop apps keep running on the Mac (VS Code, Chrome, GarageBand); host idle is recorded.
+- Diagnostic logging and samplers are on; their cost is not separated from the result.
+- A one-minute window now has ~120,000 calls, so p99.9 is the 120th slowest call.
+- The baseline behind 2,000 rps was one one-minute run, made before the diagnostics existed.
