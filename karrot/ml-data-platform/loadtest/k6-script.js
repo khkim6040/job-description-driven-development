@@ -12,6 +12,7 @@
 //   docker compose --profile loadtest run --rm k6
 import grpc from 'k6/net/grpc';
 import { check } from 'k6';
+import { Counter } from 'k6/metrics';
 
 const GRPC_ADDR = __ENV.GRPC_ADDR || 'localhost:50051';
 const PROTO_DIR = __ENV.PROTO_DIR || '../src/serving/proto';
@@ -21,6 +22,12 @@ const BATCH_RPS = Number(__ENV.BATCH_RPS || 20);
 const BATCH_USERS = Number(__ENV.BATCH_USERS || 20);
 const DURATION = __ENV.DURATION || '2m';
 const P999_BUDGET = Number(__ENV.P999_BUDGET || 30);
+// Calling services named in x-caller-id, picked at random per request (rate limiting is per caller).
+const CALLERS = (__ENV.CALLERS || 'k6').split(',');
+// WINDOW_SECONDS > 0 tags every request with the window it started in (after WARMUP_SECONDS) and
+// reports p99.9 per window; requests during the warm-up are tagged "warmup".
+const WINDOW_SECONDS = Number(__ENV.WINDOW_SECONDS || 0);
+const WARMUP_SECONDS = Number(__ENV.WARMUP_SECONDS || 0);
 
 const SERVICE = 'featurestore.v1.FeatureStoreService';
 
@@ -37,9 +44,52 @@ function connect() {
   return client;
 }
 
+// A rate-limited (RESOURCE_EXHAUSTED) or limiter-down (UNAVAILABLE) answer is a deliberate
+// rejection, not a broken response: it is counted here and kept out of the check failures.
+const rejections = new Counter('grpc_rejections');
+
+function durationSeconds(text) {
+  const m = /^(\d+)(s|m)$/.exec(text);
+  if (!m) throw new Error(`DURATION must look like 630s or 10m, got ${text}`);
+  return Number(m[1]) * (m[2] === 'm' ? 60 : 1);
+}
+
+function windowTag(start) {
+  const elapsed = (Date.now() - start) / 1000 - WARMUP_SECONDS;
+  return elapsed < 0 ? 'warmup' : String(Math.floor(elapsed / WINDOW_SECONDS));
+}
+
+function tagsFor(endpoint, data) {
+  return WINDOW_SECONDS > 0 ? { endpoint, window: windowTag(data.start) } : { endpoint };
+}
+
+function metadata() {
+  return { 'x-caller-id': CALLERS[Math.floor(Math.random() * CALLERS.length)] };
+}
+
+function isRejection(res) {
+  return !!res && (res.status === grpc.StatusResourceExhausted || res.status === grpc.StatusUnavailable);
+}
+
 function userId() {
   // Local RNG on purpose: no jslib import, so the script also runs on an air-gapped machine.
   return `u-${1 + Math.floor(Math.random() * USER_POOL)}`;
+}
+
+const thresholds = {
+  'grpc_req_duration{endpoint:features_single}': [`p(99.9)<${P999_BUDGET}`],
+  'grpc_req_duration{endpoint:features_batch}': [`p(99.9)<${P999_BUDGET}`],
+  checks: ['rate>0.99'],
+};
+if (WINDOW_SECONDS > 0) {
+  // A threshold per window makes k6 report that window's submetric in the summary.
+  const windows = Math.ceil((durationSeconds(DURATION) - WARMUP_SECONDS) / WINDOW_SECONDS);
+  for (let w = 0; w < windows; w++) {
+    for (const endpoint of ['features_single', 'features_batch']) {
+      thresholds[`grpc_req_duration{endpoint:${endpoint},window:${w}}`] = [`p(99.9)<${P999_BUDGET}`];
+      thresholds[`grpc_rejections{endpoint:${endpoint},window:${w}}`] = ['count>=0'];
+    }
+  }
 }
 
 export const options = {
@@ -67,21 +117,24 @@ export const options = {
       tags: { scenario: 'batch' },
     },
   },
-  thresholds: {
-    'grpc_req_duration{endpoint:features_single}': [`p(99.9)<${P999_BUDGET}`],
-    'grpc_req_duration{endpoint:features_batch}': [`p(99.9)<${P999_BUDGET}`],
-    checks: ['rate>0.99'],
-  },
+  thresholds,
   summaryTrendStats: ['avg', 'min', 'med', 'p(90)', 'p(95)', 'p(99)', 'p(99.9)', 'max'],
 };
 
-export function singleRead() {
+export function setup() {
+  const start = Date.now();
+  console.log(`T0 ${start}`); // experiment harnesses align fault injection to this line
+  return { start };
+}
+
+export function singleRead(data) {
   const c = connect();
-  const res = c.invoke(
-    `${SERVICE}/GetFeatures`,
-    { user_id: userId() },
-    { tags: { endpoint: 'features_single' } },
-  );
+  const tags = tagsFor('features_single', data);
+  const res = c.invoke(`${SERVICE}/GetFeatures`, { user_id: userId() }, { tags, metadata: metadata() });
+  if (isRejection(res)) {
+    rejections.add(1, tags);
+    return;
+  }
   check(res, {
     'single: rpc ok': (r) => r && r.status === grpc.StatusOK,
     // A miss is a valid answer (cold start), not a failure; only a broken response is.
@@ -89,17 +142,18 @@ export function singleRead() {
   });
 }
 
-export function batchRead() {
+export function batchRead(data) {
   const c = connect();
   const ids = [];
   for (let i = 0; i < BATCH_USERS; i++) {
     ids.push(userId());
   }
-  const res = c.invoke(
-    `${SERVICE}/BatchGetFeatures`,
-    { user_ids: ids },
-    { tags: { endpoint: 'features_batch' } },
-  );
+  const tags = tagsFor('features_batch', data);
+  const res = c.invoke(`${SERVICE}/BatchGetFeatures`, { user_ids: ids }, { tags, metadata: metadata() });
+  if (isRejection(res)) {
+    rejections.add(1, tags);
+    return;
+  }
   check(res, {
     'batch: rpc ok': (r) => r && r.status === grpc.StatusOK,
     'batch: returns one feature per user': (r) =>
@@ -113,6 +167,11 @@ export function handleSummary(data) {
       .filter(([name]) => name.startsWith('grpc_req_duration'))
       .map(([name, metric]) => [name, metric.values]),
   );
+  const rejectionsByTag = Object.fromEntries(
+    Object.entries(data.metrics)
+      .filter(([name]) => name.startsWith('grpc_rejections'))
+      .map(([name, metric]) => [name, metric.values.count]),
+  );
   const latency = data.metrics.grpc_req_duration;
   return {
     stdout: JSON.stringify(
@@ -120,6 +179,7 @@ export function handleSummary(data) {
         requests: data.metrics.grpc_reqs ? data.metrics.grpc_reqs.values.count : undefined,
         latency,
         latencyByEndpoint,
+        rejectionsByTag,
         checks: data.metrics.checks,
         thresholdsByMetric: Object.fromEntries(
           Object.entries(data.metrics)
