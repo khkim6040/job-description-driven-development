@@ -40,6 +40,8 @@ type FeatureView struct {
 	LastCategory  string
 	TopCategories []CategoryCount
 	UpdatedAt     int64
+	// Source names the store that answered ("redis" or "dynamodb"); empty on a miss.
+	Source string
 }
 
 // PipelineQuality mirrors the counters the Kotlin pipeline writes into QualityKey.
@@ -182,6 +184,7 @@ func viewFromFields(userID string, fields map[string]string) FeatureView {
 		LastClickAt:  parseInt(fields["last_click_at"]),
 		LastCategory: fields["last_category"],
 		UpdatedAt:    parseInt(fields["updated_at"]),
+		Source:       "redis",
 	}
 	categories := make([]CategoryCount, 0, len(fields))
 	for name, raw := range fields {
@@ -193,7 +196,13 @@ func viewFromFields(userID string, fields map[string]string) FeatureView {
 			Count:    parseInt(raw),
 		})
 	}
-	// Deterministic order: count descending, then name, so ties do not make responses flaky.
+	view.TopCategories = topCategories(categories)
+	return view
+}
+
+// topCategories orders by count descending, then name, so ties do not make responses flaky,
+// and keeps the first three.
+func topCategories(categories []CategoryCount) []CategoryCount {
 	sort.Slice(categories, func(i, j int) bool {
 		if categories[i].Count != categories[j].Count {
 			return categories[i].Count > categories[j].Count
@@ -203,8 +212,7 @@ func viewFromFields(userID string, fields map[string]string) FeatureView {
 	if len(categories) > maxTopCategores {
 		categories = categories[:maxTopCategores]
 	}
-	view.TopCategories = categories
-	return view
+	return categories
 }
 
 func parseInt(raw string) int64 {

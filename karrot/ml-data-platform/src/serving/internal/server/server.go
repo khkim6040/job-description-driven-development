@@ -199,7 +199,7 @@ func toProto(view store.FeatureView) *fspb.UserFeatures {
 	}
 	source := "miss"
 	if view.Found {
-		source = "redis"
+		source = view.Source
 	}
 	return &fspb.UserFeatures{
 		UserId:        view.UserID,
