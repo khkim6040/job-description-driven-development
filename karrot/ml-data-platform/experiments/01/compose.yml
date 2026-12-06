@@ -1,0 +1,49 @@
+# Experiment 01 overlay: Go serving reads DynamoDB Local behind a fail-closed Redis rate limiter,
+# and Prometheus + Alertmanager raise the alert. Used by run.py together with the base file:
+#   docker compose -f docker-compose.yml -f experiments/01/compose.yml --profile dynamodb ...
+services:
+  redis:
+    # Base settings plus DEBUG (localhost only), which the fault injector uses for DEBUG SLEEP.
+    command:
+      - redis-server
+      - --maxmemory
+      - 512mb
+      - --maxmemory-policy
+      - allkeys-lru
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --enable-debug-command
+      - local
+
+  feature-serving:
+    depends_on:
+      dynamodb-local:
+        condition: service_started
+    environment:
+      FEATURE_STORE: dynamodb
+      DYNAMODB_ENDPOINT: http://dynamodb-local:8000
+      DYNAMODB_MAX_CONNS: "128"
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+      # 2x the per-caller load run.py generates (10,000 rps over 4 callers = 2,500 each).
+      RATE_LIMIT_PER_SECOND: "5000"
+      RATE_LIMIT_TIMEOUT_MS: "10"
+      RATE_LIMIT_POOL_SIZE: "128"
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    volumes:
+      - ./experiments/01/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./experiments/01/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports:
+      - "9090:9090"
+
+  alertmanager:
+    image: prom/alertmanager:v0.28.0
+    volumes:
+      - ./experiments/01/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    ports:
+      - "9093:9093"
