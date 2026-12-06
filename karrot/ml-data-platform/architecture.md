@@ -45,6 +45,11 @@ builds features.**
 | Vertex AI embeddings, model inference | not reproduced | — | everything about ML serving |
 | Python (analysis/offline jobs) | not reproduced | — | — |
 
+The rows marked "not reproduced" are scope cuts, not things a laptop cannot run: DynamoDB Local,
+the Pub/Sub and BigQuery emulators and Beam's DirectRunner all run locally (Vertex AI has no local
+form). This demo spends its budget on the serving and ingestion path the 30ms figure constrains;
+§15 lists DynamoDB as the first thing to add.
+
 The substitution that matters most: **the read path keeps its shape**. Every choice in the Go
 service is about producing one answer from one key without a second hop, because that is what the
 30ms figure constrains.

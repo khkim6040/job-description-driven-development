@@ -23,8 +23,10 @@ More postings go in as new top-level folders, one per company: `<company>/<syste
 - **Every demo strictly mirrors the tech stack stated in the original JD (no personal stack
   substitution).** If the posting says Go, gRPC, Kotlin, Kafka and Redis, the folders contain Go
   gRPC services, Kotlin producers and consumers, Kafka and Redis — not the author's favourite
-  framework. Where a named technology cannot run on a laptop (DynamoDB, GCP Pub/Sub, BigQuery,
-  Vertex AI), the mapping table in `architecture.md` says what stands in and what that costs.
+  framework. Most managed services in a posting have a local form (DynamoDB Local, the Pub/Sub
+  and BigQuery emulators, Beam's DirectRunner); a few have none (Vertex AI). Leaving any of them
+  out is a scope decision, not a feasibility one, and the mapping table in `architecture.md` says
+  so and states what the omission costs.
 - **Every demo folder carries a `jd.md`.** It records the source URL, the date the posting was
   read (`Archived: YYYY-MM-DD`) and the posting text itself, in the posting's original language.
   The rest of the documentation is written in English; quoted posting text is not translated.
