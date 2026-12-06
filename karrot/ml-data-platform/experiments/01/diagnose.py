@@ -13,6 +13,8 @@
 5. The 100 buckets with the most slow calls ("burst") against every other measured bucket: CPU
    used and CPU-pressure stall share per container (cgroupstat), Go scheduler wake-ups that
    waited 10ms or more.
+6. The host Mac's CPU idle (host-top.txt): its mean, the busiest host processes, and calls >= 30ms
+   per second in the third of seconds with the least host idle against the third with the most.
 """
 import json
 import os
@@ -137,6 +139,36 @@ def main(run_dir):
     n_other = (measured_to - measured_from) / 100 - len(burst)
     out["go_sched_waits_10ms_per_100ms"] = {"burst": round(in_burst / max(1, len(burst)), 2),
                                             "other": round((sum(n for _, n in sched) - in_burst) / n_other, 3)}
+    host_path = os.path.join(run_dir, "host-top.txt")
+    if os.path.exists(host_path):
+        seconds, current = [], None
+        for line in open(host_path):
+            ts, _, rest = line.rstrip("\n").partition(" ")
+            m = re.match(r"CPU usage: .* ([\d.]+)% idle", rest)
+            if m:
+                current = {"t": int(ts), "idle": float(m.group(1)), "procs": {}}
+                seconds.append(current)
+            elif current and (m := re.match(r"(\S.*?)\s+([\d.]+)\s*$", rest)) and not rest.startswith("COMMAND"):
+                current["procs"][m.group(1)] = float(m.group(2))
+        seconds = [x for x in seconds[1:] if measured_from <= x["t"] <= measured_to]  # first top sample is not an interval
+        if len(seconds) >= 3:
+            per_second = Counter(s[1] // 1000 for s in slow)
+            ranked_idle = sorted((x["idle"], per_second[x["t"] // 1000 - 1] + per_second[x["t"] // 1000]) for x in seconds)
+            third = len(ranked_idle) // 3
+            procs = Counter()
+            for x in seconds:
+                procs.update(x["procs"])
+            out["host"] = {
+                "mean_idle_pct": round(statistics.fmean(x["idle"] for x in seconds), 1),
+                "min_idle_pct": min(x["idle"] for x in seconds),
+                "busiest_cores": {k: round(v / 100 / len(seconds), 2) for k, v in procs.most_common(8)},
+                "slow_calls_per_2s": {
+                    "least_idle_third": {"idle_pct": round(statistics.fmean(i for i, _ in ranked_idle[:third]), 1),
+                                         "slow": round(statistics.fmean(n for _, n in ranked_idle[:third]))},
+                    "most_idle_third": {"idle_pct": round(statistics.fmean(i for i, _ in ranked_idle[-third:]), 1),
+                                        "slow": round(statistics.fmean(n for _, n in ranked_idle[-third:]))},
+                },
+            }
     json.dump(out, open(os.path.join(run_dir, "diagnosis.json"), "w"), indent=2)
     print(json.dumps(out, indent=2))
 

@@ -11,7 +11,8 @@ batch/s) for a 30s warm-up and --windows one-minute windows, injecting faults on
 Everything lands in experiments/01/runs/<UTC timestamp>/: meta.json, events.json, poll.csv
 (serving counters every 100ms), k6.log (with k6's JSON summary at the end and every GetFeatures
 over 30ms) and services.log (serving's slow-request and GC lines, DynamoDB Local's GC lines and the
-canary's late wake-ups, cgroupstat's CPU samples, each with Docker's timestamp). analyze.py and diagnose.py read it.
+canary's late wake-ups, cgroupstat's CPU samples, each with Docker's timestamp) and host-top.txt
+(the Mac's own `top` every second, each line prefixed with the host's epoch ms). analyze.py and diagnose.py read it.
 
     python3 experiments/01/run.py              # the experiment
     python3 experiments/01/run.py --no-faults --windows 1   # harness smoke test
@@ -73,6 +74,18 @@ def poll(path, stop):
             except Exception:  # noqa: BLE001 - a failed scrape is data, not a crash
                 out.write(f"{started},,,\n")
             time.sleep(max(0.0, 0.1 - (now_ms() - started) / 1000))
+
+
+def host_top(path, stop):
+    """The host's CPU idle and busiest processes every second: the Docker VM competes with them."""
+    top = subprocess.Popen(["top", "-l", "0", "-s", "1", "-n", "8", "-o", "cpu", "-stats", "command,cpu"],
+                           stdout=subprocess.PIPE, text=True)
+    with open(path, "w") as out:
+        for line in top.stdout:
+            out.write(f"{now_ms()} {line}")
+            if stop.is_set():
+                break
+    top.kill()
 
 
 def alert_active():
@@ -142,6 +155,8 @@ def main():
     stop = threading.Event()
     poller = threading.Thread(target=poll, args=(os.path.join(out_dir, "poll.csv"), stop))
     poller.start()
+    host = threading.Thread(target=host_top, args=(os.path.join(out_dir, "host-top.txt"), stop))
+    host.start()
 
     k6 = subprocess.Popen(
         COMPOSE + ["run", "--rm",
@@ -184,6 +199,7 @@ def main():
     time.sleep(1)
     stop.set()
     poller.join()
+    host.join()
     meta["t0"] = t0
     with open(os.path.join(out_dir, "services.log"), "w") as f:
         compose("logs", "--timestamps", "--no-color", "--no-log-prefix", "--since", started_at,
