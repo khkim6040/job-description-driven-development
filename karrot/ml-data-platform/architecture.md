@@ -39,7 +39,7 @@ builds features.**
 | Feature store (DynamoDB as source of truth, Redis as the low-latency layer) | Redis hashes only | the read shape: one key, one round trip, precomputed aggregates | durability (Redis is the only copy here), offline/online consistency, backfill |
 | Beam / Dataflow streaming jobs | in-process fold in the Kotlin consumer | windowing at batch granularity, per-user folding before the write | exactly-once state, event-time windows, late-arrival handling at scale, checkpointing |
 | 100+ streams → 1,000+ features | 10 categories × 4 event types → ~15 fields per user | the shape of "many inputs, one per-user projection" | feature count, per-source schema ownership, embedding features |
-| 100K rps, p99.9 ≤ 30ms | k6 gRPC thresholds `p(99)<30`, `p(99.9)<50` at a laptop-sized rate | the measurement method and the tail-sensitive design | fleet behaviour (LB, multi-AZ, connection reuse at 100K rps) |
+| 100K rps, p99.9 ≤ 30ms | k6 gRPC threshold `p(99.9)<30` at a laptop-sized rate | the measurement method and the tail-sensitive design | fleet behaviour (LB, multi-AZ, connection reuse at 100K rps) |
 | Data Quality monitoring system | counters in Redis + processing-lag gauge + serving latency windows, exposed by `GetQualityMetrics` | the questions an on-call engineer asks: is data arriving, is it valid, is it fresh, is serving slow | alert routing, windowed aggregation, dashboards, anomaly detection |
 | BigQuery (offline analysis) | not reproduced | — | everything about the offline path |
 | Vertex AI embeddings, model inference | not reproduced | — | everything about ML serving |

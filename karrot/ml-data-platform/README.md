@@ -32,7 +32,7 @@ you want the reasoning. This README is about running it and reading the numbers.
 | Requirement in the posting | Local demo equivalent |
 | --- | --- |
 | 21M MAU recommendation serving | 5,000 simulated users (configurable), same key-per-user access pattern |
-| 100K+ rps, p99.9 ≤ 30ms | Go gRPC serving + k6 gRPC thresholds `p(99)<30`, `p(99.9)<50` at a laptop-sized rate |
+| 100K+ rps, p99.9 ≤ 30ms | Go gRPC serving + k6 gRPC threshold `p(99.9)<30` at a laptop-sized rate |
 | 100+ Kafka / GCP Pub/Sub streams | One `feed.events` topic in Apache Kafka (single KRaft node), fed by a Kotlin simulator standing in for upstream services |
 | 1,000+ features via a feature store | 4 counters, CTR, recency timestamps and per-category counters per user, served from one Redis hash |
 | Near-real-time pipelines (Kafka, Beam/Dataflow) | Kotlin consumer: classify → fold per user → one atomic Lua upsert per user → commit offsets |
@@ -155,12 +155,14 @@ The event the pipeline consumes (`POST /simulate` produces the same envelope):
 ## 5. Verifying the 30ms budget with k6
 
 [`loadtest/k6-script.js`](loadtest/k6-script.js) uses k6's built-in `k6/net/grpc` module — no
-extra binary or extension — and encodes the posting's SLA as thresholds:
+extra binary or extension — and encodes the posting's SLA, "p99.9 기준 30ms 이하", as thresholds.
+It is the same 30ms budget `GetQualityMetrics` uses to report `DEGRADED`, so k6 and the server
+cannot disagree about a pass:
 
 ```js
 'thresholds': {
-  'grpc_req_duration{endpoint:features_single}': ['p(99)<30', 'p(99.9)<50'],
-  'grpc_req_duration{endpoint:features_batch}':  ['p(99)<30', 'p(99.9)<50'],
+  'grpc_req_duration{endpoint:features_single}': ['p(99.9)<30'],
+  'grpc_req_duration{endpoint:features_batch}':  ['p(99.9)<30'],
   'checks': ['rate>0.99'],
 }
 ```

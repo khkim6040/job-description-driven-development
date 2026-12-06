@@ -1,8 +1,9 @@
 // k6 gRPC load test for the Karrot ML data platform demo.
 //
-// The thresholds are the posting's own numbers: p99 under 30ms and p99.9 under 50ms. They are
-// asserted on grpc_req_duration, which k6 measures end to end (client -> gRPC -> Go -> Redis and
-// back), while the service reports its own n-side percentiles at GET :8080/metrics.
+// The threshold is the posting's own number: p99.9 under 30ms ("p99.9 기준 30ms 이하"), the same
+// budget the server uses to call itself DEGRADED. It is asserted on grpc_req_duration, which k6
+// measures end to end (client -> gRPC -> Go -> Redis and back), while the service reports its own
+// server-side percentiles at GET :8080/metrics.
 //
 // Run locally:
 //   k6 run loadtest/k6-script.js
@@ -19,8 +20,7 @@ const SINGLE_RPS = Number(__ENV.SINGLE_RPS || 400);
 const BATCH_RPS = Number(__ENV.BATCH_RPS || 20);
 const BATCH_USERS = Number(__ENV.BATCH_USERS || 20);
 const DURATION = __ENV.DURATION || '2m';
-const P99_BUDGET = Number(__ENV.P99_BUDGET || 30);
-const P999_BUDGET = Number(__ENV.P999_BUDGET || 50);
+const P999_BUDGET = Number(__ENV.P999_BUDGET || 30);
 
 const SERVICE = 'featurestore.v1.FeatureStoreService';
 
@@ -68,8 +68,8 @@ export const options = {
     },
   },
   thresholds: {
-    'grpc_req_duration{endpoint:features_single}': [`p(99)<${P99_BUDGET}`, `p(99.9)<${P999_BUDGET}`],
-    'grpc_req_duration{endpoint:features_batch}': [`p(99)<${P99_BUDGET}`, `p(99.9)<${P999_BUDGET}`],
+    'grpc_req_duration{endpoint:features_single}': [`p(99.9)<${P999_BUDGET}`],
+    'grpc_req_duration{endpoint:features_batch}': [`p(99.9)<${P999_BUDGET}`],
     checks: ['rate>0.99'],
   },
   summaryTrendStats: ['avg', 'min', 'med', 'p(90)', 'p(95)', 'p(99)', 'p(99.9)', 'max'],
