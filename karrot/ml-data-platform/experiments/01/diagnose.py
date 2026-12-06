@@ -65,7 +65,7 @@ def main(run_dir):
         a, b, c = float(m.group(2)), float(m.group(3)), float(m.group(4))
         go_gc.append((end - a - b - c, end, max(a, c)))
     jvm_gc = [(docker_ms(m.group(1)) - float(m.group(2)), docker_ms(m.group(1)), float(m.group(2))) for m in
-              re.finditer(r"(\S+Z) \[[\d.]+s\]\[info\]\[gc\] GC\(\d+\) Pause.* ([\d.]+)ms", services)]
+              re.finditer(r"(\S+Z) \[[\d.]+s\]\[info\]\[gc[^\]]*\] GC\(\d+\) Pause.* ([\d.]+)ms", services)]
     faults = [(e["issued_ms"], e["done_ms"] + 1000) for e in events if "issued_ms" in e]
     canary = [(int(m.group(1)), int(m.group(1)) + 1 + float(m.group(2)), float(m.group(2))) for m in
               re.finditer(r"late start_ms=(\d+) late_ms=([\d.]+)", services)]
