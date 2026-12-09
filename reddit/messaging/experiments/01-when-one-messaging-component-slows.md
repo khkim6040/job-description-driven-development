@@ -214,7 +214,7 @@
 - event-collector는 2개. feed-service는 배치를 한 번에 하나씩 보내고 응답을 기다림. gRPC 시간 제한은 없고, 실패한 배치는 버리고 셈
 - 컨슈머: franz-go와 Java 클라이언트 기본값(자동 커밋 등). 배경 부하: kafka-producer-perf-test 기본값에 acks=all
 - k6: VU를 미리 할당함(post 1,500개, feed 200개). VU는 응답을 받아야 다음 요청을 보내므로 응답이 1초 늦어지면 post에 약 1,000개가 필요하고, 도중에 VU를 만들면 그동안 요청이 빠짐. VU 1,700개는 약 420MiB를 씀(로컬에서 잼)
-- 메모리 한도: Schema Registry 512MiB(힙 256MiB), Prometheus 512MiB, 토픽 오퍼레이터 384MiB, Go 서비스 64–128MiB, ml-features 384MiB(힙 192MiB), k6 768MiB(실행 1의 OOM 뒤 2GiB로 바꿈, Result 참고), 배경 부하 384MiB(힙 256MiB)
+- 메모리 한도: Schema Registry 512MiB(힙 256MiB), Prometheus 512MiB, 토픽 오퍼레이터 384MiB, Go 서비스 64–128MiB, ml-features 384MiB(힙 192MiB), k6 768MiB(실행 1·2 뒤 한도 2GiB, 요청 768MiB로 바꿈, Result 참고), 배경 부하 384MiB(힙 256MiB)
 - 표에 없던 파일: `proto/collector.proto`(feed-service와 event-collector 사이의 gRPC 계약), `src/go/gen/`(생성 코드), Dockerfile 2개, `pom.xml`. k6·배경 부하·canary는 `run.py`가 실행마다 띄움
 
 ## Known measurement limits
@@ -261,6 +261,11 @@
 | 8 | | 20.5 | 78.6 | 205.4 | 11.9 | 25.5 | 46.4 |
 | 9 | | 7.6 | 23.2 | 65.7 | 8.6 | 19.6 | 31.7 |
 | 10(부분) | broker-2 1,009ms | 14.5 | 612.5 | 1072.7 | 7.8 | 20.8 | 996.3 |
+
+### 실행 2 — `runs/20261209T141149Z`, 커밋 `3e981d3` (하네스 결함으로 무효)
+
+- 하네스 결함: k6의 메모리 요청까지 2GiB로 올려 노드에 배치되지 못함. 노드에서 요청할 수 있는 11.67GiB 중 10,050MiB가 이미 요청돼 있었음(`Insufficient memory`). k6 파드가 Pending인 채로 `run.py`가 일정대로 멈춤 3번을 넣어, 부하 없이 멈춤만 들어감 → 측정값 없음
+- 수정: k6는 메모리 요청 768MiB, 한도 2GiB. 계획한 부하 시작 시각까지 k6 파드가 Running이 아니면 멈춤을 넣지 않고 중단함. k6 Job은 끝 시각 5분 뒤까지만 기다림(커밋 `2f1baff`)
 
 ## First unexpected observation
 
