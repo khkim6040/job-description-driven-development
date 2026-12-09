@@ -214,7 +214,7 @@
 - event-collector는 2개. feed-service는 배치를 한 번에 하나씩 보내고 응답을 기다림. gRPC 시간 제한은 없고, 실패한 배치는 버리고 셈
 - 컨슈머: franz-go와 Java 클라이언트 기본값(자동 커밋 등). 배경 부하: kafka-producer-perf-test 기본값에 acks=all
 - k6: VU를 미리 할당함(post 1,500개, feed 200개). VU는 응답을 받아야 다음 요청을 보내므로 응답이 1초 늦어지면 post에 약 1,000개가 필요하고, 도중에 VU를 만들면 그동안 요청이 빠짐. VU 1,700개는 약 420MiB를 씀(로컬에서 잼)
-- 메모리 한도: Schema Registry 512MiB(힙 256MiB), Prometheus 512MiB, 토픽 오퍼레이터 384MiB, Go 서비스 64–128MiB, ml-features 384MiB(힙 192MiB), k6 768MiB, 배경 부하 384MiB(힙 256MiB)
+- 메모리 한도: Schema Registry 512MiB(힙 256MiB), Prometheus 512MiB, 토픽 오퍼레이터 384MiB, Go 서비스 64–128MiB, ml-features 384MiB(힙 192MiB), k6 768MiB(실행 1의 OOM 뒤 2GiB로 바꿈, Result 참고), 배경 부하 384MiB(힙 256MiB)
 - 표에 없던 파일: `proto/collector.proto`(feed-service와 event-collector 사이의 gRPC 계약), `src/go/gen/`(생성 코드), Dockerfile 2개, `pom.xml`. k6·배경 부하·canary는 `run.py`가 실행마다 띄움
 
 ## Known measurement limits
@@ -236,6 +236,31 @@
 <!-- commit here, before the first run -->
 
 ## Result
+
+실행 기계:
+
+- Apple M4 Pro, 메모리 24GiB, macOS 26.5.1
+- Docker Desktop VM: 12 vCPU, 11.67GiB, 엔진 29.2.1(aarch64). kind 노드의 Kubernetes v1.37.0
+
+### 실행 1 — `runs/20261209T135214Z`, 커밋 `fa1ed41` (하네스 결함으로 무효)
+
+- 멈춤(컨테이너 안에서 잰 STOP→CONT): 창 4 broker-0 1,006ms, 창 7 broker-1 1,006ms, 창 10 broker-2 1,009ms
+- 하네스 결함: 창 10의 멈춤 약 14초 뒤, k6가 메모리 한도(768MiB)를 넘어 OOM으로 죽음(anon RSS 776MB). k6는 요약을 내려고 측정값을 모두 메모리에 쌓아 두므로 실행이 길어질수록 커짐. 실행 전에 25초만 재서 이를 놓침 → 창 10의 +44초 이후로는 부하가 없고, k6 요약(API 지연)도 남지 않음
+- 수정: k6 메모리 한도를 2GiB로 올리고, k6 Job이 실패하면 더 기다리지 않고 경고를 남기게 함(커밋 `af0149f`). 같은 설정으로 다시 실행함
+- 남은 원시 값(produce ack, ms, 성공한 호출만). 창 1–9는 온전하고 창 10은 +44초까지임. 모든 창에서 실패 0건
+
+| 창 | 결함 | post p95 | post p99 | post max | collector p95 | collector p99 | collector max |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | | 6.3 | 22.6 | 91.5 | 6.9 | 14.2 | 38.6 |
+| 2 | | 6.9 | 26.3 | 113.1 | 7.2 | 15.7 | 45.7 |
+| 3 | | 8.4 | 26.6 | 92.2 | 8.3 | 16.6 | 34.5 |
+| 4 | broker-0 1,006ms | 14.0 | 437.4 | 1027.7 | 9.5 | 18.1 | 953.9 |
+| 5 | | 8.4 | 35.1 | 130.0 | 8.7 | 20.0 | 46.4 |
+| 6 | | 8.3 | 30.9 | 217.1 | 9.1 | 21.6 | 135.7 |
+| 7 | broker-1 1,006ms | 19.0 | 430.7 | 1019.7 | 10.0 | 20.1 | 938.0 |
+| 8 | | 20.5 | 78.6 | 205.4 | 11.9 | 25.5 | 46.4 |
+| 9 | | 7.6 | 23.2 | 65.7 | 8.6 | 19.6 | 31.7 |
+| 10(부분) | broker-2 1,009ms | 14.5 | 612.5 | 1072.7 | 7.8 | 20.8 | 996.3 |
 
 ## First unexpected observation
 
