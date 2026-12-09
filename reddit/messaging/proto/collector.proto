@@ -1,0 +1,17 @@
+// gRPC contract between feed-service and event-collector. Not registered in Schema Registry.
+syntax = "proto3";
+
+package reddit.messaging.v1;
+
+import "events.proto";
+
+service EventCollector {
+  // Answers after every event in the batch is acknowledged by Kafka (acks=all).
+  rpc Collect(CollectRequest) returns (CollectResponse);
+}
+
+message CollectRequest {
+  repeated AnalyticsEvent events = 1;
+}
+
+message CollectResponse {}
