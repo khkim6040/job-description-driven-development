@@ -125,12 +125,12 @@ def up():
         kubectl("rollout", "status", f"deploy/{d}", "--timeout=5m")
 
 
-def workload(kind, name, image, args, env=(), memory="64Mi", root=False, volumes=()):
+def workload(kind, name, image, args, env=(), memory="64Mi", request=None, root=False, volumes=()):
     """A run-scoped Pod or Job, labelled so the next run can delete it."""
     container = {
         "name": name, "image": image, "args": args,
         "env": [{"name": k, "value": str(v)} for k, v in env],
-        "resources": {"requests": {"memory": memory}, "limits": {"memory": memory}},
+        "resources": {"requests": {"memory": request or memory}, "limits": {"memory": memory}},
         "volumeMounts": [{"name": v, "mountPath": path} for v, path, _ in volumes],
     }
     if root:  # to write into the node's /runs
@@ -218,13 +218,20 @@ def run(windows, faults):
             "--num-records", str(background_records), "--record-size", str(RECORD_BYTES),
             "--throughput", str(BACKGROUND_RPS), "--bootstrap-server", BOOTSTRAP, "--command-property", "acks=all",
         ], env=[("KAFKA_HEAP_OPTS", "-Xms256m -Xmx256m")], memory="384Mi"),
+        # k6 keeps every sample for its summary and grows during a run. A 2Gi request would not fit the
+        # node's schedulable memory, so it requests what it starts with.
         workload("Job", "k6", K6_IMAGE, ["run", "-q", "/scripts/k6.js"], env=[
             ("LOAD_MS", load_ms), ("START_MS", start_ms), ("WINDOW_S", WINDOW), ("WINDOWS", windows),
             ("POST_RPS", POST_RPS), ("FEED_RPS", FEED_RPS), ("POST_VUS", POST_VUS), ("FEED_VUS", FEED_VUS),
             ("OUT", f"/runs/{ts}"),
-        ], memory="2Gi", root=True, volumes=[runs, script]),  # k6 keeps every sample for its summary
+        ], memory="2Gi", request="768Mi", root=True, volumes=[runs, script]),
     ]
     kubectl("apply", "-f", "-", input=json.dumps({"apiVersion": "v1", "kind": "List", "items": manifests}))
+    while (phase := kubectl("get", "pods", "-l", "job-name=k6", "-o", "jsonpath={.items[*].status.phase}",
+                            capture=True)) != "Running":
+        if now_ms() > load_ms:
+            sys.exit(f"k6 pod is {phase or 'missing'} at the planned load start; no faults injected")
+        time.sleep(1)
 
     events = []
     for i, w in enumerate(PAUSE_WINDOWS if faults else ()):
@@ -236,10 +243,10 @@ def run(windows, faults):
     save(out, "events.json", json.dumps(events, indent=1))
 
     while not (done := {c["type"] for c in json.loads(kubectl("get", "job", "k6", "-o", "json", capture=True))
-                        ["status"].get("conditions", [])} & {"Complete", "Failed"}):
+                        ["status"].get("conditions", [])} & {"Complete", "Failed"}) and now_ms() < end_ms + 300_000:
         time.sleep(5)
-    if "Failed" in done:
-        print("WARNING: the k6 job failed; see pods.txt", flush=True)
+    if "Complete" not in done:
+        print("WARNING: the k6 job did not complete; see pods.txt", flush=True)
     since = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(load_ms / 1000 - LEAD))
     save(out, "k6.log", kubectl("logs", "job/k6", capture=True))
     save(out, "background.log", kubectl("logs", "job/background-load", capture=True))
