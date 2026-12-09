@@ -1,6 +1,6 @@
-# 01 — 메시지 컴포넌트 하나(브로커, 프로듀서, 혹은 컨슈머)가 순간 지연되었을 때 어떻게 장애로 전파되지 않고 견디는가?
+# 01 — 브로커가 느려졌을 때도 프로듀서 쪽은 영향이 없을까?
 
-- 제목은 에이전트가 아래 예측 칸(4번 항목)에서 옮긴 가제이며, 실험 A의 질문이 정해지면 바뀜
+- 제목은 실험 A의 질문(2026-12-09). 이전 가제는 에이전트가 예측 칸(4번 항목)에서 옮긴 "메시지 컴포넌트 하나(브로커, 프로듀서, 혹은 컨슈머)가 순간 지연되었을 때 어떻게 장애로 전파되지 않고 견디는가?"였음
 - 조사할 질문(2번 항목)으로는 "1번의 가정에 필요한 것들"을 적음
 - 사용자 기록은 내용을 그대로 두고 개조식으로 다듬음(2026-12-07 사용자 요청). 2026-12-06 입력의 원래 문장은 커밋 `da8eea0`에 있음
 
@@ -29,6 +29,34 @@
 
 - 지연 목표, 메시지 크기, 가용성 수치가 없음 → 대략적으로 정해야 함
 - 메시지를 어떻게 처리하는지, 데이터 처리 메시지 토폴로지도 정해야 함
+
+### 지연 목표 (2026-12-09)
+
+- 지연 목표를 p99, p95로 잡음. 50ms, 100ms가 적절한지 질문
+- 에이전트 피드백
+  - p95는 p99보다 클 수 없으므로 p95 50ms, p99 100ms로 읽음
+  - 어느 지연인지 빠짐: post-service API 응답 시간, produce ack 시간, 컨슈머가 받기까지(end-to-end) 중 무엇인지에 따라 같은 숫자의 뜻이 다름. 컨슈머(search-indexer, ml-features)는 요청 지연이 아니라 lag로 보므로 목표가 따로 필요함. feed-service는 Kafka를 기다리지 않아 분석 이벤트 경로는 전달 지연과 유실로 봐야 함
+  - 값: API SLO로는 흔한 형태임([Google SRE 책](https://sre.google/sre-book/service-level-objectives/) 예시 "99% (averaged over 1 minute) of Get RPC calls will complete in less than 100 ms"). Kafka 기준으로는 느슨함: [Confluent 벤치마크](https://www.confluent.io/blog/kafka-fastest-messaging-system/)(브로커 3대, acks=all, min.insync.replicas=2)에서 end-to-end p99가 200MB/s 부하에 5ms였음. Reddit이 적은 100–200ms는 Kafka 트랜잭션 발행 한 번의 시간임([G](../architecture.md#6-sources)). 이 값으로는 중간 정도로 나빠져도 통과할 수 있음
+  - 노트북: 당근 실험에서 2,000 rps에도 Docker VM이 10–103ms 동안 아무것도 실행하지 않는 순간이 있었고, 이번 구성은 JVM이 더 많음 → 결함 없는 기준선을 먼저 재고 값을 확정하자고 제안함
+  - 측정 창: 실행 전체로 계산한 p99는 짧은 결함을 숨길 수 있음. 10분 실행에 결함이 10초면 결함 구간은 1.7%이고, 느려진 요청이 전체의 1% 미만이면 전체 p99는 변하지 않음 → 당근 실험처럼 창 단위로 계산하고, 실패나 시간 초과로 끝난 요청을 넣을지 정해야 함
+- produce ack로 보는 것이 맞다고 봄. 이유: 대상이 브로커이니 브로커 입장의 지표가 맞고, API는 그 앞단이며, 컨슈머까지 하기에는 너무 광범위해 보임
+- 에이전트 피드백
+  - 맞는 부분: 공고상 팀이 맡는 것은 "produce and consume requests"를 받치는 인프라이고, API 응답 시간에는 post-service의 HTTP 처리가 섞임 → 목표를 produce ack에 두는 것은 플랫폼 팀의 기준과 맞음
+  - 깨지는 부분: 브로커 쪽에서 재면 이번 결함이 거의 보이지 않음. 브로커의 produce 지연 지표(`kafka.network:type=RequestMetrics,name=TotalTimeMs,request=Produce`)는 브로커가 요청을 소켓에서 다 읽은 뒤부터 시간을 잼([`SocketServer.processCompletedReceives`](https://github.com/apache/kafka/blob/trunk/core/src/main/scala/kafka/network/SocketServer.scala)). SIGSTOP 동안 요청은 커널 버퍼에서 기다리고, 브로커는 그 요청을 읽지도 시간을 재지도 못하며, Prometheus도 그 브로커의 지표를 가져가지 못함 → 같은 produce ack라도 프로듀서 쪽에서 보낸 시점부터 ack를 받은 시점까지를 재야 함. 이것이 실험 A의 정의(플랫폼 사용자 쪽 지표)와도 맞고, 브로커 쪽 지표는 실험 B에서 봄
+  - 컨슈머를 빼면 A의 답은 "프로듀서가 받는 영향"으로 좁혀짐. 실험 하나에 질문 하나라는 원칙과는 맞음
+  - 제안: 목표는 acks=all을 기다리는 두 프로듀서(post-service, event-collector)의 produce ack에 두고 배경 부하는 뺌. k6가 어차피 재는 API 응답 시간과 Kafka Exporter가 어차피 모으는 컨슈머 lag는 목표 없이 기록만 함
+- 3번 항목(측정 창, 실패한 요청을 넣을지)에 대해: 넣고, 실패한 요청은 제거하기로 함. 이유: 실패한 요청의 시간은 들쭉날쭉해 평균을 흐릴 것으로 봄
+- 에이전트 피드백
+  - "넣고"는 창 단위로 계산하는 것으로 읽음. 창 길이는 3단계 설정 값으로 정함
+  - 맞는 부분: 실패 요청의 시간을 섞으면 지연 계산이 왜곡됨. [SRE 책](https://sre.google/sre-book/monitoring-distributed-systems/)도 빠르게 끝나는 HTTP 500을 예로 "factoring 500s into your overall latency might result in misleading calculations"라고 함. 평균이 아니라 백분위수를 보지만, 빨리 끝난 실패는 p99를 낮추고 시간 초과로 끝난 실패는 높이므로 이 걱정은 백분위수에도 해당함
+  - 깨지는 부분 1: 같은 글이 바로 이어서 "a slow error is even worse than a fast error! Therefore, it's important to track error latency, as opposed to just filtering out errors."라고 함. 빼기만 하면 결함이 가려짐. 극단적으로 멈춘 동안의 요청이 모두 실패하면 성공한 요청만의 p99는 깨끗하게 나옴 → 창마다 실패 수(또는 비율)와 실패까지 걸린 시간을 따로 세고, 실패 수에도 기준이 필요함. 비어 있던 가용성 가정이 여기에 해당함. 당근 실험은 거절 응답을 p99.9에 넣었고(P1), 거절률에도 기준을 따로 뒀음(P2)
+  - 깨지는 부분 2: produce가 실패로 끝날지 느린 성공으로 끝날지는 프로듀서의 시간 제한과 재시도 설정이 정함. 시간 제한이 짧을수록 느린 요청이 실패로 바뀌어 지연 계산에서 빠지므로, 설정만 바꿔도 지연 목표를 통과할 수 있음 → 이 설정들을 3단계 설정 값 목록에 넣음
+- 제안대로 진행하기로 함: 목표는 post-service와 event-collector의 produce ack에 두고 프로듀서 쪽에서 잼. 배경 부하는 뺌. API 응답 시간과 컨슈머 lag는 목표 없이 기록만 함. 실패 수와 실패까지 걸린 시간은 창마다 따로 세고, 실패 수의 기준은 3단계에서 정함
+- 목표를 더 타이트하게 잡음: e2e에서 5ms라고 했으니 p99 5ms, p95 3ms. 환경이 다르니 일단 이 목표대로 하면서 값이 나오는 것을 봄
+- 에이전트 피드백
+  - 맞는 부분: produce ack는 e2e(프로듀서 → 브로커 → 컨슈머)의 앞부분이라, e2e p99를 produce ack의 상한으로 빌려 오는 방향은 맞음. 환경이 다르니 값을 보고 조정한다는 것도 맞음
+  - 깨지는 부분 1: 그 5ms는 조건이 붙은 값임. 브로커 전용 머신 3대(i3en.2xlarge, 8 vCPU, NVMe SSD), 1KB 메시지 초당 20만 개, fsync 끔, 그리고 지연 테스트용으로 프로듀서가 메시지를 최대 1ms만 모으게 한 설정("batch messages up to a maximum of 1 ms only (versus the 10 ms we used for throughput tests)"). franz-go는 v1.20.0부터 기본으로 10ms까지 모음([`config.go`](https://github.com/twmb/franz-go/blob/master/pkg/kgo/config.go)의 `linger`). 현재 버전은 `ProduceSync`로 보내면 기다리지 않고 바로 보내지만, 비동기 `Produce`는 이 시간을 기다림 → 모으는 시간과 보내는 방식을 3단계 설정 값 목록에 넣음
+  - 깨지는 부분 2: 결함이 없어도 5ms를 넘을 수 있음. 당근 실험에서 2,000 rps에도 Docker VM이 10–103ms 동안 아무것도 실행하지 않는 순간이 있었고, 이번 구성은 JVM이 더 많음. 결함 없는 창이 이미 5ms를 넘으면, 결함 창이 5ms를 넘어도 결함 때문인지 알 수 없음 → 카오스 엔지니어링도 정상 상태를 측정 가능한 값으로 먼저 정의하는 데서 시작함([Principles of Chaos Engineering](https://principlesofchaos.org/): "Start by defining 'steady state' as some measurable output of a system that indicates normal behavior"). 같은 실행 안에 결함 없는 창을 두고 결함 창과 비교해야 함. 일정은 3단계에서 정함
 
 ## My design (before feedback)
 
@@ -62,7 +90,8 @@
 ## Prediction
 
 - 당근 실험과 비슷하게, 메시지 컴포넌트 하나(브로커, 프로듀서, 혹은 컨슈머)가 순간 지연되었을 때 대규모 트래픽 처리에서 장애로 전파되지 않고 잘 견디는 시스템을 어떻게 만드는지 알아봐야 함
-- 아직 없음: 지표, 예상 값이나 방향, 메커니즘
+- 지표: 창 단위 produce ack p95/p99(목표 p95 3ms, p99 5ms)와 창별 실패 수(2026-12-09, My assumptions의 지연 목표 참고)
+- 예상 값이나 방향, 메커니즘: 아래 "예측 (2026-12-09)"
 
 ### 실험 유형 정하기 (2026-12-07)
 
@@ -81,11 +110,111 @@
 - 순서: 에이전트가 권한 B → A → C 대신 A → B → C로 함
 - AGENTS.md는 실험 하나에 질문 하나와 실패 시나리오 하나를 두므로, 세 유형은 토폴로지를 함께 쓰는 실험 세 개가 됨. 이 파일이 실험 A이고, B와 C는 시작할 때 `02-`, `03-` 파일로 만듦
 
+### 브로커를 느리게 하는 방식 (2026-12-09)
+
+- 질문: 브로커를 느리게 만드는 방식에는 무엇이 있는지. 브로커 쪽은 잘 모름. 외부에서 브로커 컨테이너에 timeout 보내기, pause, 어플리케이션 자체 랙 같은 것인지. 브로커가 느려질 수 있는 상황은 무엇인지
+- 에이전트 답
+  - 브로커는 JVM 프로세스 하나로, 프로듀서가 보낸 메시지를 디스크의 로그에 붙이고, 복제본을 가진 다른 브로커가 가져가게 하고, 컨슈머의 읽기 요청에 답함. 이 중 어디든 느려질 수 있음
+  - timeout은 보내는 것이 아니라, 답이 제한 시간 안에 오지 않을 때 클라이언트가 겪는 결과임. 바깥에서 할 수 있는 것은 프로세스를 멈추거나(pause) 브로커의 패킷을 늦추거나 버리는 것(tc netem). 패킷을 건드리면 브로커끼리의 복제 통신까지 포함해 그 브로커의 모든 통신에 걸리므로 네트워크 결함(B)이 됨. 브로커 코드를 고치지 않고 바깥에서 주입하는 방향은 카오스 엔지니어링의 일반적인 방식과 같음
+  - pause는 실제로는 긴 GC 멈춤(stop-the-world)이나 VM 순간 정지에 해당함. kind에서 `docker pause`는 노드 컨테이너 전체(모든 파드)를 멈추므로, 브로커 하나만 멈추려면 그 브로커의 java 프로세스에 SIGSTOP/SIGCONT를 보내거나 컨테이너의 cgroup을 얼려야 함. Strimzi 생존 검사([`kafka_liveness.sh`](https://github.com/strimzi/strimzi-kafka-operator/blob/main/docker-images/kafka-based/kafka/scripts/kafka_liveness.sh))는 java 프로세스가 있는지만 보므로 SIGSTOP은 실제 GC 멈춤처럼 통과함. cgroup을 얼리면 검사도 실패하고, 기본값(5초 제한, 10초 간격, 3회 실패)이면 20–30초 뒤 재시작될 수 있음
+  - 어플리케이션 자체 랙: JVM 브로커에서 가장 흔한 원인은 GC임. [Kafka 문서](https://github.com/apache/kafka/blob/trunk/docs/operations/java-version.md)의 LinkedIn 사례(브로커 60대, 초당 80만 메시지 유입)가 "90% GC pause time of about 21ms"로, 평소에도 20ms 안팎의 멈춤은 흔하고 문제는 이것이 초 단위로 길어질 때임. 그 밖에 CPU 부족(CPU limit 스로틀링, 같은 노드의 다른 파드, TLS 같은 요청당 비용)과 요청 처리 스레드 포화가 있음
+  - 원인 위치별 분류: 브로커 프로세스(긴 GC, VM 정지, CPU 부족, 재시작) → A. 브로커 아래의 디스크(클라우드 디스크의 IOPS·처리량 상한), 네트워크, 컨트롤러 → B. 플랫폼 사용자 하나의 요청 폭주나 오래된 데이터 일괄 읽기 → C. 재시작은 느려지는 것이 아니라 잠시 사라지는 것이라 A의 변형으로 봄
+  - 추천: A는 브로커 하나의 java 프로세스를 SIGSTOP으로 N초 멈추는 방식. 이유: 제목의 순간 지연에 맞고, 실제 원인(긴 GC)에 대응하고, 길이를 정확히 제어할 수 있고, Kubernetes 생존 검사에도 실제 GC 멈춤과 같게 보임. CPU 부족은 "느리지만 살아 있는" 더 현실적인 형태지만, 12 vCPU를 모든 컴포넌트가 나눠 쓰는 VM에서는 정도를 맞추기 어려워 다음 실험 후보로 둠. 멈추는 길이와 횟수는 3단계 설정 값으로 정함
+- 결정: SIGSTOP으로 함
+
+### 예측 (2026-12-09)
+
+- 예상 값이나 방향: 프로듀서 쪽에 영향이 없어야 함. 있다면 프로듀서 쪽 produce 지연이나 API 응답 시간 지연이 생길 듯
+- 메커니즘: 처리가 늦어지면 프로듀스할 때 큐잉이 생기고, API 쪽에서도 프로듀스를 동기적으로 한다면 응답 시간 지연이 생길 수 있음
+- 멈춰 둘 길이는 5ms인지 질문
+- 에이전트 답: 5ms는 너무 짧음. 정상 브로커의 GC 멈춤(Kafka 문서의 LinkedIn 사례에서 90%가 약 21ms)보다 짧고, 이 노트북의 VM 멈춤(당근 실험에서 10–103ms)보다도 짧아 결함과 평소 흔들림을 구분할 수 없음. 1초를 추천함(정상 GC의 약 50배, VM 멈춤 최댓값의 약 10배). 다른 후보와 함께 3단계 표에서 확정함
+- 질문: 실험 전에 질문이 너무 많은데 지금까지 질의응답을 총 몇 번 했는지
+- 에이전트 답: 이 실험만 16번(2026-12-06 첫 입력부터, 대화창 선택 2번 포함). 실험 방향 6, 기록 방식 3, 토폴로지 세부 2, 결함·지표·목표 3, 1단계 입력 2. 답마다 질문을 여러 개 열고 피드백 안에서 하위 질문을 새로 만든 에이전트 쪽 원인이 큼 → 남은 결정은 AGENTS.md가 요구하는 두 번(반례를 보고 고칠지, 3단계 표 승인)으로 줄이고, 3단계는 추천값을 채운 표 하나로 한 번에 받기로 함
+- 앞으로 질문 왕복을 최대 4번으로 제한하자고 함. 이유: 진행이 너무 느림. 객관적 이견이 있는지 질문
+- 에이전트 답: 막을 근거는 없음. AGENTS.md가 실행 전에 요구하는 최소 왕복이 3번(1단계 입력, 2단계 수정, 3단계 승인)이라 1번이 남음. 조건 두 가지를 붙임. 하나, 에이전트가 결정을 요청하는 왕복만 세고 사용자가 배우려고 묻는 질문은 세지 않음(학습 질문을 아끼게 되면 AGENTS.md의 목적과 부딪힘). 둘, 4번을 넘기면 남은 결정은 에이전트 추천값으로 정하고 표시함. 예측만은 결과를 보기 전에 사용자가 적어야 의미가 있어 기본값으로 대신하지 않음 → AGENTS.md "Question rounds"에 반영
+
 ## Counterexample → revision
+
+### 반례 1 (2026-12-09)
+
+- 상황: 브로커 하나(B1)를 SIGSTOP으로 1초 멈춤. 부하는 고르게 들어오고 창은 1분이라고 가정함
+- 브로커 3대에 RF 3이면 B1은 모든 파티션의 복제본을 갖고 있고, 모든 파티션의 ISR에 들어 있음
+- acks=all에서 리더는 ISR 전원이 기록할 때까지 기다린 뒤 응답함([Kafka 문서](https://github.com/apache/kafka/blob/trunk/clients/src/main/java/org/apache/kafka/clients/producer/ProducerConfig.java): "the leader will wait for the full set of in-sync replicas to acknowledge the record")
+- → B1이 리더인 파티션(약 1/3)뿐 아니라, 멀쩡한 B2·B3가 리더인 파티션(약 2/3)의 produce도 멈춘 B1을 기다림. 멈춘 1초 동안 보낸 기록은 모두 B1이 돌아오거나 ISR에서 빠질 때까지 ack를 받지 못함
+- 숫자: 1분 창에서 1초는 기록의 1.7%. 이 기록들이 0–1초씩 더 기다리므로 그 창의 p99는 약 400ms(목표 5ms의 80배)이고, p95는 평소 값에 머묾. post-service는 ack를 기다린 뒤 응답하므로 API 응답 시간도 함께 늘어남
+- 예측과 다른 점: "영향 없음"이 깨짐. 큐잉은 생기지만, 멈춘 브로커와 직접 통신하지 않는 요청까지 기다리게 만드는 원인은 처리 지연이 아니라 다른 브로커의 복제 대기임
+- 운영 환경과의 차이: 브로커가 수백 대면 브로커 하나는 일부 파티션의 ISR에만 들어 있어 영향 범위가 좁음. 이 구성(3대, RF 3)에서는 모든 파티션이 영향을 받음([`architecture.md`](../architecture.md) §3)
+- 수정: 없음. 예측과 설계를 그대로 두고 실험하기로 함(2026-12-09)
 
 ## Scope
 
+에이전트 제안을 사용자가 그대로 승인함(2026-12-09, "제안대로 진행"). 한 번에 승인할 수 있게 모든 값에 추천값을 채웠음
+
+바꿀 파일(모두 새 파일, `reddit/messaging/` 기준):
+
+| 파일 | 내용 |
+| --- | --- |
+| `proto/events.proto` | `PostEvent`, `AnalyticsEvent` 스키마. 배포 때 Schema Registry에 등록 |
+| `src/go/cmd/post-service/` | HTTP 요청마다 `post-events`에 `ProduceSync`(acks=all) 후 응답. 레코드마다 ack 지연과 성공 여부를 CSV로 남김 |
+| `src/go/cmd/feed-service/` | HTTP 요청마다 분석 이벤트를 메모리에 모아 gRPC 배치로 보냄(응답은 기다리지 않음). 버퍼가 차면 버리고 버린 수를 남김 |
+| `src/go/cmd/event-collector/` | gRPC 배치를 받아 `analytics-events`에 `ProduceSync` 후 응답. 배치마다 ack 지연을 CSV로 남김(배치 안 레코드 수만큼 셈) |
+| `src/go/cmd/search-indexer/`, `src/go/cmd/analytics-sink/` | 각자 컨슈머 그룹으로 읽고 디코드만 함 |
+| `src/go/internal/` | Kafka 클라이언트 설정, Schema Registry 형식 인코딩, CSV 기록 |
+| `src/java/ml-features/` | `post-events`를 읽는 Java 컨슈머 그룹(kafka-clients) |
+| `deploy/kind.yaml` | kind 노드 1개. 실행 결과 폴더를 노드에 마운트 |
+| `deploy/kafka.yaml` | Strimzi Kafka(KRaft), 노드 풀(컨트롤러 3, 브로커 3), 토픽 3개, Kafka Exporter, 브로커 지표 |
+| `deploy/schema-registry.yaml`, `deploy/services.yaml`, `deploy/prometheus.yaml` | Schema Registry, 서비스 6개, Prometheus |
+| `experiments/01/k6.js` | post-service와 feed-service에 도착률 고정 부하(클러스터 안에서 실행) |
+| `experiments/01/run.py` | 클러스터 준비, 예열, 결함 일정(SIGSTOP/SIGCONT와 그 시각 기록), 결과 수집 |
+| `experiments/01/analyze.py` | 창별 p95/p99, 실패 수, API 지연, 컨슈머 lag 표 |
+| `experiments/01/canary/` | 당근 실험의 VM 멈춤 canary를 가져옴 |
+
+합격 기준:
+
+| # | 기준 | 값 |
+| --- | --- | --- |
+| P1 | post-service·event-collector의 produce ack p95, 1분 창, 성공한 요청만 | ≤ 3ms(사용자 결정) |
+| P2 | 같은 조건의 p99 | ≤ 5ms(사용자 결정) |
+| P3 | 창별 produce 실패 수 | 0건(추천) |
+| 기록만 | API 응답 시간(k6), 컨슈머 lag, 실패까지 걸린 시간, 브로커 지표, VM canary | — |
+
+- 결함 없는 창 1–3이 P1·P2를 못 맞추면, 결함 창의 판정에 노트북 한계를 함께 적음
+
+설정 값:
+
+| 설정 | 추천 | 다른 후보 | 이유 |
+| --- | --- | --- | --- |
+| 멈춤 길이 | 1초 | 10초, 30초, 1·10·30초 각 1번 | 정상 GC(약 21ms)와 VM 멈춤(최대 103ms)보다 확실히 긺 |
+| 멈춤 대상·횟수 | 3번, 브로커를 하나씩 돌아가며 | 같은 브로커 3번 | 반복으로 흔들림을 보고 특정 브로커 편향을 피함 |
+| 일정 | 예열 2분(제외) + 1분 창 12개, 창 4·7·10의 +30초에 멈춤 | — | 창 1–3이 결함 없는 기준선 |
+| 창 길이 | 1분 | 10초 | SRE 책 예시, 당근 실험과 같음 |
+| post-service 요청률 | 1,000 rps | 500, 2,000 | 당근 실험(2,000 rps)보다 JVM이 많아 낮춤(추정) |
+| feed-service | 500 rps, 요청당 이벤트 2개, 100ms나 100개마다 배치 전송, 버퍼 10,000개 | — | 콜렉터에 초당 이벤트 약 1,000개 |
+| 배경 부하 | 5MB/s(1KB × 초당 5,000개, acks=all) | 0, 20MB/s | 실제 브로커당 부하(50–100MB/s)는 노트북에서 불가, 바닥 부하만 둠 |
+| 메시지 크기 | 1KB | 400B, 2KB | Reddit 텔레메트리 "Often 1KB in size or less"([F](../architecture.md#6-sources)) |
+| 파티션 수 | 토픽마다 6 | 3, 12 | 브로커마다 리더 2개씩. Reddit 큐 토픽은 "usually, 4 or 8 partitions per topic"([G](../architecture.md#6-sources)) |
+| 보내는 방식 | `ProduceSync`(linger 적용 안 됨) | 비동기 `Produce` + linger 10ms | 응답 전에 ack를 기다린다는 결정과 같은 형태 |
+| 프로듀서 시간 제한 | franz-go 기본: 요청 10초 + 여유 10초, 전달 시간 제한 없음, 재시도 무제한 | Java 클라이언트 기본(요청 30초, 전달 120초) | 실패와 느린 성공을 가르는 값 |
+| 브로커당 동시 produce 요청 | 1(franz-go 기본, 멱등 프로듀서) | 5 | 프로듀서 안에서 기다리는 방식이 바뀜 |
+| 압축 | snappy(franz-go 기본) | 없음 | CPU와 요청 크기에 영향 |
+| Kafka 브로커·컨트롤러 설정 | Kafka 기본값(`broker.session.timeout.ms` 9초, `replica.lag.time.max.ms` 30초 등) | — | 운영과 같게 둠. 긴 멈춤에서는 결과를 바꿀 수 있음 |
+| 브로커 자원 | 메모리 1.5GiB, 힙 1GiB, G1, CPU limit 없음 | 힙 1.5GiB, CPU limit 2 | 메모리 한도 안에서. CPU limit 스로틀링은 그 자체로 지연을 만듦 |
+| 컨트롤러 자원 | 메모리 768MiB, 힙 512MiB | — | 메모리 한도 안에서 |
+| 컨슈머 처리 비용 | 없음(디코드만) | 메시지당 0.5ms | lag는 기록만 함 |
+| produce ack 측정 | 레코드마다 CSV(`ProduceSync` 호출부터 반환까지) | Prometheus 히스토그램 | ms 단위 백분위수를 정확히 계산 |
+| Prometheus 수집 간격 | 5초 | 1초, 15초 | lag·브로커 지표의 해상도 |
+| 버전 | 설치 시점의 Strimzi 최신 안정판, Kafka 4.x, franz-go v1.22, Confluent Schema Registry 8.x | — | 고정 |
+
 ## Known measurement limits
+
+- 모든 컴포넌트와 부하 생성기(k6)가 Docker VM 하나(12 vCPU, 11.67GiB)를 나눠 씀. 당근 실험에서 이 VM은 결함 없이도 10–103ms씩 멈춘 적이 있음 → canary로 기록함
+- 브로커 3대에 RF 3이라 멈춘 브로커가 모든 파티션의 ISR에 들어 있음. 운영에서는 일부 파티션만 해당함
+- 브로커끼리의 통신이 같은 VM 안에서 일어나 복제 왕복이 운영(여러 AZ)보다 짧음 → 결함 없을 때의 produce 지연은 운영보다 낮게 나올 것으로 봄(추정)
+- 멈춤 시작 시각은 `kubectl exec` 때문에 약 100ms 오차가 있음(당근 실험의 `docker exec` 기준). 컨테이너 안에서 STOP·CONT 시각을 기록해 창 계산에 씀. 멈춤 길이는 같은 명령 안의 `sleep`으로 재므로 오차가 작음
+- produce ack는 프로듀서 프로세스 안에서 잼. 프로듀서 안에서 기다린 시간과 네트워크 왕복이 함께 들어감(의도한 것)
+- 디스크는 노트북 SSD(kind local-path). fsync는 Kafka 기본값(끔)이라 운영 기본값과 같음
+- 예열은 2분. JIT이 덜 데워졌는지는 결함 없는 창 1–3으로 확인함
+- k6는 도착률 고정 방식이라 응답이 늦어져도 요청을 계속 보냄. 응답을 기다린 뒤 다음 요청을 보내는 방식에서 생기는 coordinated omission은 없음
 
 <!-- commit here, before the first run -->
 
