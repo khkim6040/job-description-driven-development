@@ -222,7 +222,7 @@ def run(windows, faults):
             ("LOAD_MS", load_ms), ("START_MS", start_ms), ("WINDOW_S", WINDOW), ("WINDOWS", windows),
             ("POST_RPS", POST_RPS), ("FEED_RPS", FEED_RPS), ("POST_VUS", POST_VUS), ("FEED_VUS", FEED_VUS),
             ("OUT", f"/runs/{ts}"),
-        ], memory="768Mi", root=True, volumes=[runs, script]),
+        ], memory="2Gi", root=True, volumes=[runs, script]),  # k6 keeps every sample for its summary
     ]
     kubectl("apply", "-f", "-", input=json.dumps({"apiVersion": "v1", "kind": "List", "items": manifests}))
 
@@ -235,9 +235,11 @@ def run(windows, faults):
         print("paused", events[-1], flush=True)
     save(out, "events.json", json.dumps(events, indent=1))
 
-    remaining = max(0, (end_ms - now_ms()) // 1000)
-    subprocess.run(["kubectl", "--context", f"kind-{CLUSTER}", "wait", "job/k6", "--for=condition=complete",
-                    f"--timeout={remaining + 180}s"], check=False)
+    while not (done := {c["type"] for c in json.loads(kubectl("get", "job", "k6", "-o", "json", capture=True))
+                        ["status"].get("conditions", [])} & {"Complete", "Failed"}):
+        time.sleep(5)
+    if "Failed" in done:
+        print("WARNING: the k6 job failed; see pods.txt", flush=True)
     since = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(load_ms / 1000 - LEAD))
     save(out, "k6.log", kubectl("logs", "job/k6", capture=True))
     save(out, "background.log", kubectl("logs", "job/background-load", capture=True))
