@@ -54,6 +54,15 @@ I make the high-level decisions; you write every file.
    Then prompt me to record what I expected, what happened, and what I would change.
    Do not write that retro for me.
 
+## Question rounds
+
+Before an experiment's first run, ask me for decisions in at most four rounds, counted from step 1.
+A round is one message of yours that asks me to decide something; questions I ask you do not
+count. Put every open decision in that message, each with your recommended default. If decisions
+are still open after the fourth round, use your defaults, mark them as yours in the experiment
+file, and continue. Never default the prediction: do not run without it. The count starts over
+after the run.
+
 ## Experiment file
 
 ```markdown
