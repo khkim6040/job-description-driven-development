@@ -103,6 +103,37 @@ def canary(run, meta):
     return rows
 
 
+def counters(run, meta):
+    """Per window, from Prometheus' 5s samples: the most under-replicated partitions at once (summed
+    over brokers), ISR shrinks and expands (counter increases summed over brokers), and
+    feed-service's dropped and failed events (increases) and longest queue."""
+    prom = load(run, "prom.json", {})
+    rows = {w: dict.fromkeys(("urp_max", "isr_shrinks", "isr_expands", "feed_dropped", "feed_failed",
+                              "feed_queue_max"), 0) for w in range(1, meta["windows"] + 1)}
+    gauges = {"feed_queue_length": "feed_queue_max"}
+    increases = {"feed_events_dropped_total": "feed_dropped", "feed_events_failed_total": "feed_failed"}
+    urp = {}
+    for s in prom.get("under_replicated", []):
+        for t, v in s["values"]:
+            urp[t] = urp.get(t, 0) + float(v)
+    series = [("urp_max", {"values": sorted(urp.items())}, max)]
+    series += [(key, s, sum) for key in ("isr_shrinks", "isr_expands") for s in prom.get(key, [])]
+    for s in prom.get("feed", []):
+        name = s["metric"].get("__name__")
+        if name in gauges:
+            series.append((gauges[name], s, max))
+        elif name in increases:
+            series.append((increases[name], s, sum))
+    for key, s, how in series:
+        prev = float(s["values"][0][1]) if s["values"] else 0
+        for t, v in s["values"]:
+            if w := window_of(float(t) * 1000, meta):
+                # gauges keep their highest sample; counters add the step from the previous sample
+                rows[w][key] = max(rows[w][key], float(v)) if how is max else rows[w][key] + float(v) - prev
+            prev = float(v)
+    return rows
+
+
 def fmt(v):
     return "–" if v is None else f"{v:.1f}" if isinstance(v, float) else str(v)
 
@@ -116,6 +147,7 @@ def main(run):
     }
     results["k6"], results["k6_totals"] = k6(run, meta)
     results["lag"], results["canary"] = lag(run, meta), canary(run, meta)
+    results["counters"] = counters(run, meta)
     with open(os.path.join(run, "results.json"), "w") as f:
         json.dump(results, f, indent=1)
 
@@ -147,6 +179,14 @@ def main(run):
               f"{fmt(post['failed'])} | {fmt(feed['p99_ms'])} | {fmt(feed['max_ms'])} | {fmt(feed['failed'])} | "
               + " | ".join(fmt(results["lag"].get(w, {}).get(g)) for g in groups)
               + f" | {c['stalls']} | {fmt(c['max_ms'])} |")
+    print("\nRecorded only: brokers and feed-service (Prometheus, 5s samples)\n")
+    print("| window | fault | under-replicated max | ISR shrinks | ISR expands | feed dropped | feed failed | "
+          "feed queue max |")
+    print("|---" * 8 + "|")
+    for w in windows:
+        c = results["counters"][w]
+        print(f"| {w} | {fault(w)} | {c['urp_max']:.0f} | {c['isr_shrinks']:.0f} | {c['isr_expands']:.0f} | "
+              f"{c['feed_dropped']:.0f} | {c['feed_failed']:.0f} | {c['feed_queue_max']:.0f} |")
     print(f"\nk6 totals: {results['k6_totals']}")
 
 
