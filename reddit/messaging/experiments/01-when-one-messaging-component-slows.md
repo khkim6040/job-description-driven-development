@@ -205,6 +205,18 @@
 | Prometheus 수집 간격 | 5초 | 1초, 15초 | lag·브로커 지표의 해상도 |
 | 버전 | 설치 시점의 Strimzi 최신 안정판, Kafka 4.x, franz-go v1.22, Confluent Schema Registry 8.x | — | 고정 |
 
+### 구현 세부 (에이전트가 정함, 2026-12-09)
+
+- 위 표에 없던 구현 선택. 승인 뒤 더 묻지 않기로 해서 에이전트 기본값으로 정함(Question rounds 규칙대로 표시)
+- 버전: kind v0.33.0(Kubernetes v1.37.0), Strimzi 1.3.1, Kafka 4.3.2, franz-go v1.22.4, Confluent Schema Registry 8.4.1, kafka-clients 4.4.0(ml-features), Prometheus v3.16.0, k6 1.8.3, Go 1.27.4
+- 키: post-events는 게시물 ID를 키로 보내 파티션 6개에 고르게 퍼짐. analytics-events는 키 없이 보내 franz-go 기본 파티셔너가 정함
+- 메시지: 필드 + 무작위 대문자 채움으로 약 1KB(post 약 1,008바이트, analytics 약 1,005바이트). 채움 방식이 배경 부하의 kafka-producer-perf-test와 같아 압축률도 비슷함
+- event-collector는 2개. feed-service는 배치를 한 번에 하나씩 보내고 응답을 기다림. gRPC 시간 제한은 없고, 실패한 배치는 버리고 셈
+- 컨슈머: franz-go와 Java 클라이언트 기본값(자동 커밋 등). 배경 부하: kafka-producer-perf-test 기본값에 acks=all
+- k6: VU를 미리 할당함(post 1,500개, feed 200개). VU는 응답을 받아야 다음 요청을 보내므로 응답이 1초 늦어지면 post에 약 1,000개가 필요하고, 도중에 VU를 만들면 그동안 요청이 빠짐. VU 1,700개는 약 420MiB를 씀(로컬에서 잼)
+- 메모리 한도: Schema Registry 512MiB(힙 256MiB), Prometheus 512MiB, 토픽 오퍼레이터 384MiB, Go 서비스 64–128MiB, ml-features 384MiB(힙 192MiB), k6 768MiB, 배경 부하 384MiB(힙 256MiB)
+- 표에 없던 파일: `proto/collector.proto`(feed-service와 event-collector 사이의 gRPC 계약), `src/go/gen/`(생성 코드), Dockerfile 2개, `pom.xml`. k6·배경 부하·canary는 `run.py`가 실행마다 띄움
+
 ## Known measurement limits
 
 - 모든 컴포넌트와 부하 생성기(k6)가 Docker VM 하나(12 vCPU, 11.67GiB)를 나눠 씀. 당근 실험에서 이 VM은 결함 없이도 10–103ms씩 멈춘 적이 있음 → canary로 기록함
@@ -215,6 +227,11 @@
 - 디스크는 노트북 SSD(kind local-path). fsync는 Kafka 기본값(끔)이라 운영 기본값과 같음
 - 예열은 2분. JIT이 덜 데워졌는지는 결함 없는 창 1–3으로 확인함
 - k6는 도착률 고정 방식이라 응답이 늦어져도 요청을 계속 보냄. 응답을 기다린 뒤 다음 요청을 보내는 방식에서 생기는 coordinated omission은 없음
+- 멈춘 브로커는 Prometheus가 수집하지 못해 그동안의 브로커 지표가 비어 있음
+- 창 경계는 호스트 시계(`run.py`)로 정하고, CSV·canary·STOP/CONT 시각은 VM 시계임. 둘의 차이를 실행마다 재서 `meta.json`에 남김(하네스 점검에서 28–41ms)
+- event-collector는 배치 하나의 `ProduceSync` 시간을 배치 안 모든 레코드의 값으로 씀. 레코드마다 실제로 ack를 받은 시점보다 길게 잡힐 수 있음
+- k6의 post API 지연에는 post-service가 CSV 한 줄을 쓰는 시간(잠금 대기 포함)이 들어감. produce ack는 잠금 전에 잼
+- 하네스 점검 실행(2026-12-09, 결함 없음, 예열 2분 + 1분 창 1개)에서 결함 없이도 목표를 넘음: post-service p95 9.1ms·p99 34.5ms, event-collector p95 8.8ms·p99 20.4ms. 같은 1분 동안 canary가 5ms 이상 늦게 깨어난 것이 21번(최대 44.6ms) → 합의대로 결함 창 판정에 노트북 한계를 함께 적음
 
 <!-- commit here, before the first run -->
 
