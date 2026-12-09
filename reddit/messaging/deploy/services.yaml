@@ -1,0 +1,209 @@
+# Platform users of the Kafka cluster: post-service and event-collector wait for acks=all and log
+# every produce call to $RUN_DIR on the node's /runs; feed-service sits in front of the
+# collectors; search-indexer, ml-features and analytics-sink are consumer groups that only decode.
+# experiments/01/run.py up builds the images and loads them into kind.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: post-service
+spec:
+  selector:
+    matchLabels:
+      app: post-service
+  template:
+    metadata:
+      labels:
+        app: post-service
+    spec:
+      containers:
+        - name: post-service
+          image: reddit-messaging-go:dev
+          imagePullPolicy: Never
+          command: [/post-service]
+          env:
+            - name: RUN_DIR
+              value: /runs/adhoc
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 128Mi
+          volumeMounts:
+            - name: runs
+              mountPath: /runs
+      volumes:
+        - name: runs
+          hostPath:
+            path: /runs
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: post-service
+spec:
+  selector:
+    app: post-service
+  ports:
+    - port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: feed-service
+spec:
+  selector:
+    matchLabels:
+      app: feed-service
+  template:
+    metadata:
+      labels:
+        app: feed-service
+      annotations:
+        prometheus.io/scrape: "true"
+    spec:
+      containers:
+        - name: feed-service
+          image: reddit-messaging-go:dev
+          imagePullPolicy: Never
+          command: [/feed-service]
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: feed-service
+spec:
+  selector:
+    app: feed-service
+  ports:
+    - port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-collector
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: event-collector
+  template:
+    metadata:
+      labels:
+        app: event-collector
+    spec:
+      containers:
+        - name: event-collector
+          image: reddit-messaging-go:dev
+          imagePullPolicy: Never
+          command: [/event-collector]
+          env:
+            - name: RUN_DIR
+              value: /runs/adhoc
+          ports:
+            - containerPort: 9090
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 128Mi
+          volumeMounts:
+            - name: runs
+              mountPath: /runs
+      volumes:
+        - name: runs
+          hostPath:
+            path: /runs
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: event-collector
+spec:
+  clusterIP: None # headless: feed-service balances gRPC calls over the pods itself
+  selector:
+    app: event-collector
+  ports:
+    - port: 9090
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: search-indexer
+spec:
+  selector:
+    matchLabels:
+      app: search-indexer
+  template:
+    metadata:
+      labels:
+        app: search-indexer
+    spec:
+      containers:
+        - name: search-indexer
+          image: reddit-messaging-go:dev
+          imagePullPolicy: Never
+          command: [/search-indexer]
+          resources:
+            requests:
+              memory: 64Mi
+            limits:
+              memory: 64Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analytics-sink
+spec:
+  selector:
+    matchLabels:
+      app: analytics-sink
+  template:
+    metadata:
+      labels:
+        app: analytics-sink
+    spec:
+      containers:
+        - name: analytics-sink
+          image: reddit-messaging-go:dev
+          imagePullPolicy: Never
+          command: [/analytics-sink]
+          resources:
+            requests:
+              memory: 64Mi
+            limits:
+              memory: 64Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-features
+spec:
+  selector:
+    matchLabels:
+      app: ml-features
+  template:
+    metadata:
+      labels:
+        app: ml-features
+    spec:
+      containers:
+        - name: ml-features
+          image: reddit-messaging-ml-features:dev
+          imagePullPolicy: Never
+          env:
+            - name: JAVA_TOOL_OPTIONS
+              value: -Xms192m -Xmx192m
+          resources:
+            requests:
+              memory: 384Mi
+            limits:
+              memory: 384Mi
