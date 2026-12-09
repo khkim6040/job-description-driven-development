@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Pretendard", "Inter", ui-sans-serif;
+
+  --canvas: #f7f8fa;
+  --canvas-rgb: 247 248 250;
+  --panel: #ffffff;
+  --panel-rgb: 255 255 255;
+  --panel-2: #f1f3f7;
+  --panel-2-rgb: 241 243 247;
+  --line: #dde2ea;
+  --line-rgb: 221 226 234;
+  --ink: #12151b;
+  --ink-rgb: 18 21 27;
+  --muted: #5a6474;
+  --muted-rgb: 90 100 116;
+  --accent: #4f46e5;
+  --accent-rgb: 79 70 229;
+  --accent-soft: #eeefff;
+  --accent-soft-rgb: 238 239 255;
+
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #07090d;
+  --canvas-rgb: 7 9 13;
+  --panel: #0e1117;
+  --panel-rgb: 14 17 23;
+  --panel-2: #141924;
+  --panel-2-rgb: 20 25 36;
+  --line: #222936;
+  --line-rgb: 34 41 54;
+  --ink: #e9edf4;
+  --ink-rgb: 233 237 244;
+  --muted: #93a0b4;
+  --muted-rgb: 147 160 180;
+  --accent: #9aa2ff;
+  --accent-rgb: 154 162 255;
+  --accent-soft: #191d2e;
+  --accent-soft-rgb: 25 29 46;
+
+  color-scheme: dark;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-feature-settings: "ss01", "cv02";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Faint grid, the same idea as the architecture canvas. */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: center;
+}
+
+.panel {
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-ligatures: none;
+}
+
+/* Thin scrollbars for the inspector and tab rail. */
+.scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.scroll-slim::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+
+/* --- React Flow skin ------------------------------------------------------ */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-edge-stroke-default: var(--muted);
+  --xy-edge-stroke-selected-default: var(--accent);
+  --xy-handle-background-color-default: var(--muted);
+  --xy-handle-border-color-default: var(--panel);
+  /* Controls follow the page theme instead of the library's light defaults. */
+  --xy-controls-button-background-color-default: var(--panel);
+  --xy-controls-button-background-color-hover-default: var(--panel-2);
+  --xy-controls-button-color-default: var(--muted);
+  --xy-controls-button-color-hover-default: var(--ink);
+  --xy-controls-button-border-color-default: var(--line);
+  --xy-controls-box-shadow-default: none;
+}
+
+.react-flow__attribution {
+  background: transparent !important;
+  color: var(--muted) !important;
+  font-size: 9px;
+  opacity: 0.55;
+}
+
+.react-flow__attribution a {
+  background: transparent !important;
+  color: var(--muted) !important;
+}
+
+.react-flow__controls {
+  box-shadow: none !important;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--panel) !important;
+}
+
+.react-flow__controls-button {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+  fill: var(--ink) !important;
+  width: 24px;
+  height: 24px;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--panel-2) !important;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor !important;
+}
+
+.react-flow__handle {
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  min-height: 6px;
+  border: none;
+  background: transparent;
+  /* Handles are edge anchors only; nodes are not connectable. */
+  opacity: 0;
+}
+
+.react-flow__edge-textbg {
+  fill: var(--panel);
+}
+
+.react-flow__edge-text {
+  fill: var(--muted);
+  font-size: 9.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.react-flow__node {
+  font-family: inherit;
+}
+
+.react-flow__node.selected .node-card {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
+}

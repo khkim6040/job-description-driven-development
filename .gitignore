@@ -16,3 +16,10 @@ out/
 # Local env / load-test output
 .env
 loadtest/summary.json
+
+# Web portfolio (web/ Next.js app)
+web/node_modules/
+web/.next/
+web/.next*/
+web/out/
+web/next-env.d.ts
