@@ -1,0 +1,17 @@
+import type { Demo } from "./types";
+import { karrotMlDataPlatform } from "./karrot-ml-data-platform";
+
+/**
+ * The demo catalog.
+ *
+ * To add a posting: create `./<slug>.ts` exporting a `Demo` and add it here. The landing page,
+ * the catalog rail and the topology view all read from this array, so nothing else changes.
+ */
+export const demos: Demo[] = [karrotMlDataPlatform].sort((a, b) => a.order - b.order);
+
+export function getDemo(slug: string): Demo | undefined {
+  return demos.find((demo) => demo.slug === slug);
+}
+
+export type { Demo } from "./types";
+export type * from "./types";

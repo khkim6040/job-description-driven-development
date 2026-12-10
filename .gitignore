@@ -23,3 +23,10 @@ HANDOFF.md
 # Reddit messaging: host-built binaries and per-record CSVs from runs
 reddit/messaging/src/go/bin/
 reddit/messaging/experiments/*/runs/*/*.csv
+
+# Web portfolio (web/ Next.js app)
+web/node_modules/
+web/.next/
+web/.next*/
+web/out/
+web/next-env.d.ts
