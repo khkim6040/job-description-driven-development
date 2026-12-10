@@ -1,0 +1,10 @@
+# One kind node for everything. Run from reddit/messaging (experiments/01/run.py up does): kind
+# resolves the relative hostPath against the working directory. Producers and k6 write run
+# results to /runs on the node, which is experiments/01/runs on the host.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraMounts:
+      - hostPath: experiments/01/runs
+        containerPath: /runs

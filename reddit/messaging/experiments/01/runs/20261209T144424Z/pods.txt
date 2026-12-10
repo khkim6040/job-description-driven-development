@@ -1,0 +1,22 @@
+NAME                                         READY   STATUS      RESTARTS   AGE   IP            NODE                             NOMINATED NODE   READINESS GATES
+analytics-sink-69f57464dc-ld8pd              1/1     Running     0          73m   10.244.0.33   reddit-messaging-control-plane   <none>           <none>
+background-load-mhjvg                        1/1     Running     0          14m   10.244.0.57   reddit-messaging-control-plane   <none>           <none>
+canary                                       1/1     Running     0          14m   10.244.0.56   reddit-messaging-control-plane   <none>           <none>
+event-collector-5b67d6dcf-4pkgz              1/1     Running     0          14m   10.244.0.54   reddit-messaging-control-plane   <none>           <none>
+event-collector-5b67d6dcf-rdwpl              1/1     Running     0          14m   10.244.0.55   reddit-messaging-control-plane   <none>           <none>
+feed-service-85cc7fb5c9-65dcp                1/1     Running     0          73m   10.244.0.30   reddit-messaging-control-plane   <none>           <none>
+k6-t6whf                                     0/1     Completed   0          14m   10.244.0.58   reddit-messaging-control-plane   <none>           <none>
+messaging-broker-0                           1/1     Running     0          77m   10.244.0.12   reddit-messaging-control-plane   <none>           <none>
+messaging-broker-1                           1/1     Running     0          77m   10.244.0.10   reddit-messaging-control-plane   <none>           <none>
+messaging-broker-2                           1/1     Running     0          77m   10.244.0.14   reddit-messaging-control-plane   <none>           <none>
+messaging-controller-3                       1/1     Running     0          77m   10.244.0.15   reddit-messaging-control-plane   <none>           <none>
+messaging-controller-4                       1/1     Running     0          77m   10.244.0.16   reddit-messaging-control-plane   <none>           <none>
+messaging-controller-5                       1/1     Running     0          77m   10.244.0.17   reddit-messaging-control-plane   <none>           <none>
+messaging-entity-operator-6789d45dfd-qnnh6   1/1     Running     0          75m   10.244.0.18   reddit-messaging-control-plane   <none>           <none>
+messaging-kafka-exporter-7749484598-78nr9    1/1     Running     0          75m   10.244.0.19   reddit-messaging-control-plane   <none>           <none>
+ml-features-77bf845df9-nfz2c                 1/1     Running     0          73m   10.244.0.34   reddit-messaging-control-plane   <none>           <none>
+post-service-8678488cc9-bh6xq                1/1     Running     0          14m   10.244.0.53   reddit-messaging-control-plane   <none>           <none>
+prometheus-76b7d649bf-wrsrn                  1/1     Running     0          73m   10.244.0.28   reddit-messaging-control-plane   <none>           <none>
+schema-registry-9568796f5-47lwz              1/1     Running     0          75m   10.244.0.20   reddit-messaging-control-plane   <none>           <none>
+search-indexer-56f969dbb5-5dfsk              1/1     Running     0          73m   10.244.0.32   reddit-messaging-control-plane   <none>           <none>
+strimzi-cluster-operator-9c5c6c75b-8x7vr     1/1     Running     0          78m   10.244.0.5    reddit-messaging-control-plane   <none>           <none>

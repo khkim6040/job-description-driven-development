@@ -1,0 +1,8 @@
+==> pod/messaging-broker-0
+2026-12-09 13:52:46 INFO  [kafka-0-raft-outbound-request-thread] NetworkClient:1072 - [RaftManager id=0] Node 4 disconnected.
+2026-12-09 13:57:07 INFO  [broker-0-to-controller-forwarding-channel-manager] NetworkClient:1072 - [NodeToControllerChannelManager id=0 name=forwarding] Node 3 disconnected.
+==> pod/messaging-broker-1
+2026-12-09 13:55:09 INFO  [broker-1-to-controller-forwarding-channel-manager] NetworkClient:1072 - [NodeToControllerChannelManager id=1 name=forwarding] Node 3 disconnected.
+==> pod/messaging-broker-2
+2026-12-09 13:52:45 INFO  [kafka-2-raft-outbound-request-thread] NetworkClient:1072 - [RaftManager id=2] Node 4 disconnected.
+2026-12-09 13:57:08 INFO  [broker-2-to-controller-forwarding-channel-manager] NetworkClient:1072 - [NodeToControllerChannelManager id=2 name=forwarding] Node 3 disconnected.

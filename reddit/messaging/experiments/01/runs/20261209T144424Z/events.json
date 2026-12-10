@@ -1,0 +1,29 @@
+[
+ {
+  "window": 4,
+  "pod": "messaging-broker-0",
+  "pid": 651,
+  "issued_ms": 1796827827997,
+  "stop_ms": 1796827828246.389,
+  "cont_ms": 1796827829253.3398,
+  "returned_ms": 1796827829265
+ },
+ {
+  "window": 7,
+  "pod": "messaging-broker-1",
+  "pid": 651,
+  "issued_ms": 1796828008007,
+  "stop_ms": 1796828008267.7568,
+  "cont_ms": 1796828009280.0518,
+  "returned_ms": 1796828009288
+ },
+ {
+  "window": 10,
+  "pod": "messaging-broker-2",
+  "pid": 651,
+  "issued_ms": 1796828187992,
+  "stop_ms": 1796828188193.034,
+  "cont_ms": 1796828189202.2236,
+  "returned_ms": 1796828189214
+ }
+]

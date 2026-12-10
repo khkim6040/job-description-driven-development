@@ -1,0 +1,25 @@
+// Event schemas for the post-events and analytics-events topics. experiments/01/run.py up
+// registers this file in Schema Registry under post-events-value and analytics-events-value;
+// clients do not register schemas themselves.
+syntax = "proto3";
+
+package reddit.messaging.v1;
+
+// One new post. post-service sends it keyed by post_id; search-indexer and ml-features read it.
+message PostEvent {
+  string post_id = 1;
+  string author_id = 2;
+  string subreddit = 3;
+  string title = 4;
+  string body = 5;
+  int64 created_at_unix_ms = 6;
+}
+
+// One analytics event from feed-service, written by event-collector; analytics-sink reads it.
+message AnalyticsEvent {
+  string event_type = 1;
+  string user_id = 2;
+  string post_id = 3;
+  int64 occurred_at_unix_ms = 4;
+  bytes payload = 5;
+}
