@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: "Pretendard", "Inter", ui-sans-serif;
+  --font-sans: "Pretendard Variable", "Pretendard", ui-sans-serif;
 
   --canvas: #f7f8fa;
   --canvas-rgb: 247 248 250;
