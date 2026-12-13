@@ -1,6 +1,12 @@
-import type { Demo } from "./types";
+import type { Demo, NoteBlock } from "./types";
 
 const REPO = "karrot/ml-data-platform";
+
+// Shared by the always-visible lead block and the places these sentences first appeared.
+const experimentQuestion: NoteBlock = { kind: "quote", text: "각 컴포넌트의 지연이 클 때 어떻게 처리하기에 p99.9 를 30ms 이내로 유지할 수 있지?", cite: "실험 01 제목" };
+const retroQuote: NoteBlock = { kind: "quote", text: "그렇게 보장되었지만 이는 레디스만 문제가 생겼을 때인 이상적인 staged 된 장애 상황이었을 때였다. 다른 인프라(현 세팅에서는 vm 문제)에 예상치 못한 문제가 생긴다면 fail closed 라도 p99.9 SLO 를 보장할 수 없을 수 있다", cite: "회고 — 예상과 달랐던 것", };
+const missCause =
+  "P1·P2 실패의 원인은 주입한 장애가 아니었다: 장애 밖 30ms 초과 호출의 96%가 canary가 10ms 이상 늦게 깨어난 1초 이내(런의 7%). 10,000 rps 런(063220Z)도 P1·P2를 놓쳤고, 100K rps에는 ~65코어가 필요하다는 추정으로 끝났다.";
 
 /**
  * Demo 1 — the Karrot (당근) ML data platform posting.
@@ -20,77 +26,98 @@ export const karrotMlDataPlatform: Demo = {
   postingUrl: "https://about.daangn.com/jobs/6652141003/",
   archived: "2026-12-06",
   summary:
-    "공고가 말하는 21M MAU · 100K+ rps · p99.9 30ms를 그대로 사양으로 삼아, 서빙(Go+gRPC)과 수집(Kotlin+Kafka) 두 경로를 실제로 돌아가는 형태로 다시 만들고, 30ms 예산이 어디서 깨지는지를 10개의 1분 창으로 측정한 기록입니다.",
+    "공고가 말하는 월 사용자 2,100만 · 초당 요청 10만 건 이상 · 요청 1,000건 중 999건을 30ms 안에 응답(p99.9)을 그대로 사양으로 삼아, 서빙(Go+gRPC)과 수집(Kotlin+Kafka) 두 경로를 실제로 돌아가는 형태로 다시 만들고, 30ms 예산이 어디서 깨지는지를 10개의 1분 창으로 측정한 기록입니다.",
 
   stack: [
     {
       group: "서빙 · 재현",
       items: ["Go", "gRPC", "Redis"],
-      note: "요청당 Redis 1회, 팬아웃 없음",
     },
     {
       group: "수집 · 재현",
       items: ["Kotlin", "Kafka", "Redis (Lua)"],
-      note: "poll 500 → 분류 → 사용자별 fold → 원자적 upsert",
     },
     {
       group: "실험 01이 추가",
       items: ["DynamoDB Local", "Prometheus", "Alertmanager"],
-      note: "피쳐 스토어를 DynamoDB로 바꾸고 장애를 주입",
     },
     {
       group: "공고에 있으나 미재현",
       items: ["GCP Pub/Sub", "BigQuery", "Python", "Apache Beam", "Dataflow", "Vertex AI"],
-      note: "범위 제외 — architecture.md §2에 보존/상실 표기",
     },
   ],
 
-  jdNumbers: [
-    { label: "MAU", value: "2,100만" },
-    { label: "처리량", value: "100K+ rps" },
-    { label: "지연 예산", value: "p99.9 ≤ 30ms", tone: "warn" },
-    { label: "이벤트 스트림", value: "100+" },
-    { label: "피쳐 수", value: "1,000+" },
-  ],
+  comparison: {
+    posting: [
+      {
+        claim: "MAU",
+        claimValue: "2,100만",
+        measured: "재현하지 않음",
+        condition: "공고 수치는 사양으로만 사용",
+        verdict: "not-reproduced",
+      },
+      {
+        claim: "처리량 (초당 요청 수)",
+        claimValue: "100K+ rps",
+        measured: "40K rps",
+        condition:
+          "이 부하에서 응답 시간 중앙값이 두 배가 됨 (Run D). 장비 한 대, 부하 생성기가 같은 VM 안",
+        verdict: "not-reproduced",
+      },
+      {
+        claim: "응답 시간 한도 (1,000건 중 999건)",
+        claimValue: "p99.9 ≤ 30ms",
+        measured: "9.26 ms",
+        condition:
+          "400 rps로 2분 측정 (Run C), 응답 검증 100,804건 중 실패 0. 공고의 100K+ rps 조건은 아님",
+        verdict: "pass",
+      },
+      {
+        measured: "34.4–65.2 ms",
+        condition: "2,000 rps, 장애를 주입한 실험 01의 1분 창 10개 중 4개",
+        verdict: "fail",
+      },
+      {
+        claim: "이벤트 스트림",
+        claimValue: "100+",
+        measured: "300 events/s",
+        condition: "스트림 수는 축소 (architecture.md §2). 처리 지연 7ms 유지 (Run C)",
+        verdict: "reduced",
+      },
+      {
+        claim: "피쳐 수",
+        claimValue: "1,000+",
+        measured: "축소",
+        condition: "architecture.md §2",
+        verdict: "reduced",
+      },
+    ],
+    own: [
+      {
+        claim: "Redis 30초 정지 → 알림 도착",
+        claimValue: "15초 이내",
+        measured: "9.5 s",
+        condition: "실험 01, 2,000 rps",
+        verdict: "pass",
+      },
+      {
+        claim: "Redis 복구 → 거절이 멈추기까지",
+        claimValue: "5초 이내",
+        measured: "0.40 s",
+        condition: "실험 01, 2,000 rps",
+        verdict: "pass",
+      },
+      {
+        claim: "장애가 없을 때도 거절된 요청",
+        claimValue: "0.01% 이하",
+        measured: "0.152 %",
+        condition: "실험 01, 2,000 rps. 10ms 안에 확인되지 않으면 거절하는 정책의 대가",
+        verdict: "fail",
+      },
+    ],
+  },
 
-  measuredNumbers: [
-    {
-      label: "p99.9 · Compose",
-      value: "9.26 ms",
-      note: "Run C, k6 end-to-end (단일 읽기)",
-      tone: "good",
-    },
-    {
-      label: "이 호스트의 무릎",
-      value: "40K rps",
-      note: "Run D: 중앙값 2배, p99 16.6–18.2ms",
-      tone: "default",
-    },
-    {
-      label: "k6 checks (Run C)",
-      value: "100,804",
-      note: "2분 · 실패 0",
-      tone: "good",
-    },
-    {
-      label: "30s 정지 → 알림",
-      value: "9.5 s",
-      note: "실험 01, P4 ≤ 15s",
-      tone: "good",
-    },
-    {
-      label: "복구 → 거절 0",
-      value: "0.40 s",
-      note: "실험 01, P5 ≤ 5s",
-      tone: "good",
-    },
-    {
-      label: "무고장 거절률",
-      value: "0.152 %",
-      note: "실험 01 P2 실패 — fail-closed의 값",
-      tone: "bad",
-    },
-  ],
+  lead: [experimentQuestion, { kind: "p", text: missCause }, retroQuote],
 
   jdRows: [
     {
@@ -99,7 +126,7 @@ export const karrotMlDataPlatform: Demo = {
       implementation:
         "요청당 Redis 1회(HGETALL)만 두고, k6 threshold를 공고와 같은 p(99.9)<30으로 건다. 실험 01은 30ms 예산이 의존성 timeout·fail-closed 정책·측정 창에 어떻게 걸리는지 10개 1분 창으로 측정.",
       evidence:
-        "Compose Run C: p99.9 9.26ms(단일)·8.79ms(20명 배치), 100,804 checks 0 실패. 실험 01 2,000 rps: p99.9 34.4–65.2ms로 P1 실패 — 원인은 VM 스케줄링(canary 지연).",
+        "Compose Run C: p99.9 9.26ms(단일)·8.79ms(20명 배치), 100,804 checks 0 실패. 실험 01 2,000 rps: p99.9 34.4–65.2ms로 합격 기준(30ms 이하) 미달 — 원인은 VM 스케줄링(canary 지연).",
       status: "partial",
     },
     {
@@ -147,7 +174,7 @@ export const karrotMlDataPlatform: Demo = {
       implementation:
         "invalid/stale/clock-skew/lag 카운터를 Redis에 두고 GetQualityMetrics·/metrics로 노출. Prometheus는 거절/요청 비율 15s > 1%로 알림.",
       evidence:
-        "Run E: 악성 1/5 주입 → invalid +100 정확히, 누적 5.03%에서 DEGRADED. 실험 01: 30s 정지 감지 9.5s(P4), 복구 0.40s(P5).",
+        "Run E: 악성 1/5 주입 → invalid +100 정확히, 누적 5.03%에서 DEGRADED. 실험 01: 30s 정지 감지 9.5s(기준 15s 이내), 복구 0.40s(기준 5s 이내).",
       status: "verified",
     },
     {
@@ -685,11 +712,10 @@ export const karrotMlDataPlatform: Demo = {
     {
       id: "happy-path",
       label: "정상 요청 흐름",
-      short: "Happy path",
       intent:
         "docker-compose.yml 그대로: 합성 이벤트가 Kafka로 들어와 사용자별 피쳐가 되고, 피드 요청은 gRPC로 한 번의 Redis 조회를 받는다.",
       highlights: [
-        "빨간 테두리 = 30ms 예산이 걸린 읽기 경로(k6 → serving ← Redis).",
+        "진한 테두리 = 30ms 예산이 걸린 읽기 경로(k6 → serving ← Redis).",
         "쓰기 경로(simulator → Kafka → pipeline → Redis)는 지연이 아니라 신선도(freshness) 문제다.",
         "회색 점선 = 품질 카운터가 Data Quality 판정으로 모이는 경로. 운영면(/status · /metrics)은 각 노드 인스펙터에 있다.",
       ],
@@ -812,6 +838,7 @@ export const karrotMlDataPlatform: Demo = {
         },
       ],
       result: {
+        source: "README §6",
         title: "Run C — Compose 스택 그대로, 2분",
         context:
           "400 단일 읽기/s + 20 배치 요청/s(20명) · 시뮬레이터 300 events/s · Apple M4 Pro, Docker VM 12 vCPU / 7.65 GiB. k6는 같은 VM 안에서 돌았다.",
@@ -830,7 +857,6 @@ export const karrotMlDataPlatform: Demo = {
     {
       id: "stress",
       label: "부하 · 장애 · 백프레셔",
-      short: "Stress & failure",
       intent:
         "실험 01: 피쳐 스토어를 DynamoDB Local로 바꾸고, Redis rate limiter에 90ms stall과 30초 pause를 주입해 30ms p99.9가 어디서 깨지는지 10개의 1분 창으로 잰다.",
       highlights: [
@@ -985,6 +1011,7 @@ export const karrotMlDataPlatform: Demo = {
         },
       ],
       result: {
+        source: "experiments/01",
         title: "실험 01 — 2,000 rps, 10개 1분 창 (100641Z)",
         context:
           "10창 중 9창에 90ms stall(+30s), 6번 창은 30초 pause(+15s~+45s). Mac은 다른 작업 없이 두었고, Mac idle 평균 69.0% / 최저 37.6%.",
@@ -997,7 +1024,7 @@ export const karrotMlDataPlatform: Demo = {
           { metric: "30초 pause 총 거절", value: "61,455 건", verdict: "record" },
         ],
         footnote:
-          "P1·P2 실패의 원인은 주입한 장애가 아니었다: 장애 밖 30ms 초과 호출의 96%가 canary가 10ms 이상 늦게 깨어난 1초 이내(런의 7%). 10,000 rps 런(063220Z)도 P1·P2를 놓쳤고, 100K rps에는 ~65코어가 필요하다는 추정으로 끝났다.",
+          missCause,
       },
     },
   ],
@@ -1011,7 +1038,7 @@ export const karrotMlDataPlatform: Demo = {
           kind: "p",
           text: "실험은 공고 수치를 사양으로 삼아 시작했고, 반증을 먼저 적는 형식(AGENTS.md)을 따른다. 예측 → 반증 → 수정 → 범위 합의 → 실행 → 결과 → 회고 순서로 파일에 남아 있다.",
         },
-        { kind: "quote", text: "각 컴포넌트의 지연이 클 때 어떻게 처리하기에 p99.9 를 30ms 이내로 유지할 수 있지?", cite: "실험 01 제목" },
+        experimentQuestion,
         {
           kind: "items",
           items: [
@@ -1054,11 +1081,7 @@ export const karrotMlDataPlatform: Demo = {
           kind: "p",
           text: "첫 예상 밖 관찰(2,000 rps): 1번 창 +35–37초에 30ms 초과 96건과 거절 ~325건이, 자기 초에는 거절 171건뿐이고 느린 호출이 없던 90ms stall의 5–7초 뒤에 나타났다. 그때 호스트 디스크는 조용했다.",
         },
-        {
-          kind: "quote",
-          text: "그렇게 보장되었지만 이는 레디스만 문제가 생겼을 때인 이상적인 staged 된 장애 상황이었을 때였다. 다른 인프라(현 세팅에서는 vm 문제)에 예상치 못한 문제가 생긴다면 fail closed 라도 p99.9 SLO 를 보장할 수 없을 수 있다",
-          cite: "회고 — 예상과 달랐던 것",
-        },
+        retroQuote,
         {
           kind: "p",
           text: "그래서 다음 실험의 방향이 “서빙 프로세스 자체가 GC로 느려지는 장애”와 “측정 창을 길게 잡은 다중 파드”로 남았다. 이 사이트의 두 번째 시나리오는 그 결론까지의 데이터를 보여준다.",

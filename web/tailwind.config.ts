@@ -40,19 +40,6 @@ const config: Config = {
           "monospace",
         ],
       },
-      keyframes: {
-        "edge-dash": {
-          to: { strokeDashoffset: "-20" },
-        },
-        "pulse-ring": {
-          "0%, 100%": { opacity: "0.55" },
-          "50%": { opacity: "1" },
-        },
-      },
-      animation: {
-        "edge-dash": "edge-dash 1s linear infinite",
-        "pulse-ring": "pulse-ring 2.4s ease-in-out infinite",
-      },
     },
   },
   plugins: [],

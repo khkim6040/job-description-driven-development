@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: "Pretendard", "Inter", ui-sans-serif;
+  --font-sans: "Pretendard Variable", "Pretendard", ui-sans-serif;
 
   --canvas: #f7f8fa;
   --canvas-rgb: 247 248 250;
@@ -55,6 +55,11 @@ body {
   color: var(--ink);
   font-feature-settings: "ss01", "cv02";
   text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 ::selection {
@@ -114,7 +119,7 @@ body {
 .react-flow__attribution {
   background: transparent !important;
   color: var(--muted) !important;
-  font-size: 9px;
+  font-size: 12px;
   opacity: 0.55;
 }
 
@@ -165,7 +170,7 @@ body {
 
 .react-flow__edge-text {
   fill: var(--muted);
-  font-size: 9.5px;
+  font-size: 11px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -173,7 +178,23 @@ body {
   font-family: inherit;
 }
 
+/* Touch: let a drag over the canvas scroll the page (panning is off there, see Topology.tsx). */
+@media (pointer: coarse) {
+  .react-flow__pane {
+    touch-action: auto;
+  }
+}
+
 .react-flow__node.selected .node-card {
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+/* The marching dashes mark the path under the 30ms budget: slow them, and stop them on request. */
+.react-flow__edge.animated path {
+  animation-duration: 1.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .react-flow__edge.animated path {
+    animation: none;
+  }
 }
