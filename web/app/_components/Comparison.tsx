@@ -31,7 +31,7 @@ const verdictMeta: Record<
   },
 };
 
-const columns = "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.75fr)_minmax(0,1.6fr)_88px]";
+const columns = "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.75fr)_88px_minmax(0,1.6fr)]";
 
 function VerdictChip({ verdict }: { verdict: ComparisonRow["verdict"] }) {
   const meta = verdictMeta[verdict];
@@ -85,7 +85,7 @@ function Group({
               <span className="mb-0.5 block text-[13px] font-normal text-muted lg:hidden">{headers[1]}</span>
               {row.measured}
             </div>
-            <div role="cell" className="self-end lg:order-last lg:self-auto">
+            <div role="cell" className="self-end lg:self-auto">
               <VerdictChip verdict={row.verdict} />
             </div>
             <p role="cell" className="col-span-2 text-[14px] leading-relaxed text-muted lg:col-span-1">
@@ -101,14 +101,14 @@ function Group({
 export function Comparison({ demo }: { demo: Demo }) {
   return (
     <section id="comparison" className="scroll-mt-20 pt-10">
-      <h2 className="text-[17px] font-semibold">
+      <h2 className="text-[20px] font-semibold tracking-tight">
           공고 주장과 측정
         </h2>
 
       <div className="mt-4 overflow-hidden rounded-xl border border-line bg-panel">
         <Group
           title="공고 주장과 측정"
-          headers={["공고 주장 (jd.md)", "측정값", "조건", "판정"]}
+          headers={["공고 주장 (jd.md)", "측정값", "판정", "조건"]}
           rows={demo.comparison.posting}
         />
         <h3 className="border-y border-line bg-panel-2 px-4 py-2.5 text-[14px] font-semibold sm:px-5">
@@ -116,7 +116,7 @@ export function Comparison({ demo }: { demo: Demo }) {
         </h3>
         <Group
           title="이 레포가 정한 기준"
-          headers={["기준", "측정값", "조건", "판정"]}
+          headers={["기준", "측정값", "판정", "조건"]}
           rows={demo.comparison.own}
         />
       </div>

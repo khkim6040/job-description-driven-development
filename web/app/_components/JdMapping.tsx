@@ -38,25 +38,20 @@ function StatusChip({ status }: { status: JdRow["status"] }) {
 export function JdMapping({ demo }: { demo: Demo }) {
   return (
     <section id="jd-mapping" className="scroll-mt-20 pt-14">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="text-[17px] font-semibold">
+      <div className="mb-5">
+          <h2 className="text-[20px] font-semibold tracking-tight">
               JD 요구사항 ↔ 내 구현
             </h2>
           <p className="mt-2 max-w-[70ch] text-[14px] leading-relaxed text-muted">
             공고 문장을 그대로 인용하고, 그 문장에 대응하는 구현과 근거를 같은 줄에 둡니다. 근거가
             없는 줄은 만들지 않았습니다.
           </p>
-        </div>
-        <p className="mono text-[12px] leading-relaxed text-muted">
-          검증 = 측정으로 확인 · 부분 재현 = 형태는 같고 규모는 축소 · 범위 제외 = 손실을 §2에 명시
-        </p>
       </div>
 
-      <div className="mb-5 space-y-2.5">
+      <div className="mb-8 space-y-2.5">
         {demo.stack.map((group) => (
-          <div key={group.group} className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
-            <span className="w-[124px] shrink-0 whitespace-nowrap text-[12px] text-muted">
+          <div key={group.group} className="grid items-baseline gap-x-3 gap-y-1.5 sm:grid-cols-[124px_minmax(0,1fr)]">
+            <span className="text-[12px] text-muted">
               {group.group}
             </span>
             <span className="flex flex-wrap gap-1.5">
@@ -72,6 +67,10 @@ export function JdMapping({ demo }: { demo: Demo }) {
           </div>
         ))}
       </div>
+
+      <p className="mb-2 text-[12px] leading-relaxed text-muted">
+        검증 = 측정으로 확인 · 부분 재현 = 형태는 같고 규모는 축소 · 범위 제외 = 손실을 §2에 명시
+      </p>
 
       <div className="overflow-hidden rounded-xl border border-line bg-panel">
         <div className="hidden grid-cols-[minmax(0,1.05fr)_minmax(0,1.1fr)_minmax(0,1.1fr)] gap-6 border-b border-line bg-panel-2 px-5 py-2.5 lg:grid">

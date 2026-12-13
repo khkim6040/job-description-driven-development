@@ -56,7 +56,7 @@ export function Inspector({
   }
 
   return (
-    <aside className="panel flex max-h-[720px] flex-col rounded-2xl">
+    <aside className="panel flex flex-col rounded-2xl xl:max-h-[720px]">
       <header className="border-b border-line px-4 py-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -67,7 +67,7 @@ export function Inspector({
         <p className="mt-2 text-[13px] leading-relaxed text-muted">{detail.role}</p>
       </header>
 
-      <div className="scroll-slim min-h-0 flex-1 space-y-5 overflow-y-auto px-4 py-4">
+      <div className="scroll-slim min-h-0 flex-1 space-y-5 px-4 py-4 xl:overflow-y-auto">
         <section>
           <SectionTitle icon={Target}>
             해결하는 JD 요구사항

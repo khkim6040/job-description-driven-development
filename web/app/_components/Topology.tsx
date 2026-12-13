@@ -226,10 +226,10 @@ export function Topology({ demo }: { demo: Demo }) {
   const selectedComponent = demo.components.find((component) => component.id === selectedComponentId);
 
   return (
-    <section id="topology" className="scroll-mt-20 pt-14">
+    <section id="topology" className="scroll-mt-20 pt-10">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="text-[17px] font-semibold">
+          <h2 className="text-[20px] font-semibold tracking-tight">
               인터랙티브 아키텍처 토폴로지
             </h2>
           <p className="mt-2 max-w-[74ch] text-[14px] leading-relaxed text-muted">
@@ -270,7 +270,9 @@ export function Topology({ demo }: { demo: Demo }) {
             <p className="max-w-[70ch] text-[13px] leading-relaxed text-ink/85">{scenario.intent}</p>
           </div>
 
-          <div className="grid-bg h-[420px] w-full sm:h-[470px] xl:h-[500px]">
+          {/* Below 720px the graph would shrink past legibility, so the canvas scrolls sideways instead. */}
+          <div className="scroll-slim overflow-x-auto">
+          <div className="grid-bg h-[420px] w-full min-w-[720px] sm:h-[470px] xl:h-[500px]">
             <ReactFlow
               key={scenario.id}
               nodes={nodes}
@@ -295,6 +297,7 @@ export function Topology({ demo }: { demo: Demo }) {
                 className="!bottom-3 !right-3"
               />
             </ReactFlow>
+          </div>
           </div>
 
           <div className="border-t border-line px-4 py-2.5">

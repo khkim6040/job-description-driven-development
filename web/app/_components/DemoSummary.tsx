@@ -24,7 +24,7 @@ export function DemoSummary({ demo }: { demo: Demo }) {
           </h1>
           <p className="mt-1.5 text-[15px] font-medium text-muted sm:text-[17px]">{demo.role}</p>
           <p className="mt-1 text-[12px] text-muted">{demo.team}</p>
-          <p className="mt-5 max-w-[62ch] text-[15px] leading-[1.75] text-ink/90">{demo.summary}</p>
+          <p className="mt-5 max-w-[62ch] text-pretty break-keep text-[15px] leading-[1.75] text-ink/90">{demo.summary}</p>
 
       </div>
     </section>

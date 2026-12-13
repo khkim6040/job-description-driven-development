@@ -4,7 +4,7 @@ import type { Demo } from "@/src/data/demos/types";
 export function DemoCatalog({ demos, activeSlug }: { demos: Demo[]; activeSlug: string }) {
   return (
     <section id="demos" className="scroll-mt-20 pt-10">
-      <div className="mb-3"><h2 className="text-[17px] font-semibold">데모 카탈로그</h2></div>
+      <div className="mb-3"><h2 className="text-[20px] font-semibold tracking-tight">데모 카탈로그</h2></div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {demos.map((demo, index) => {

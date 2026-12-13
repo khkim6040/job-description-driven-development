@@ -25,7 +25,7 @@ export default function Page() {
         <Comparison demo={demo} />
         <NoteSection id="question" title="실험이 던진 질문" blocks={demo.lead} />
         <JdMapping demo={demo} />
-        <p className="mt-14 border-t border-line pt-4 text-[14px] text-muted">
+        <p className="mt-20 border-t border-line pt-4 text-[14px] text-muted">
           여기부터는 면접관용 심화 자료입니다.
         </p>
         <Topology demo={demo} />

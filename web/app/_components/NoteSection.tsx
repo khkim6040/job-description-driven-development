@@ -13,7 +13,7 @@ export function NoteSection({
 }) {
   return (
     <section id={id} className="scroll-mt-20 pt-14">
-      <h2 className="text-[17px] font-semibold">{title}</h2>
+      <h2 className="text-[20px] font-semibold tracking-tight">{title}</h2>
       <div className="mt-4 max-w-[80ch] space-y-4">
         {blocks.map((block, index) => (
           <Block key={index} block={block} />
