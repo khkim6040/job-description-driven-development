@@ -1,0 +1,39 @@
+==> pod/messaging-broker-0
+2026-12-09 14:51:16 INFO  [ReplicaFetcherThread-0-2] LocalLog:644 - [LocalLog partition=background-0, dir=/var/lib/kafka/data-0/kafka-log0/background-0] Rolled new log segment at offset 2070348 in 10 ms.
+2026-12-09 14:51:16 INFO  [ReplicaFetcherThread-0-2] ProducerStateManager:441 - [ProducerStateManager partition=background-0] Wrote producer snapshot at offset 2070348 with 4 producer ids in 1 ms.
+2026-12-09 14:51:22 INFO  [ReplicaFetcherThread-0-1] LocalLog:644 - [LocalLog partition=background-3, dir=/var/lib/kafka/data-0/kafka-log0/background-3] Rolled new log segment at offset 2070338 in 5 ms.
+2026-12-09 14:51:22 INFO  [ReplicaFetcherThread-0-1] ProducerStateManager:441 - [ProducerStateManager partition=background-3] Wrote producer snapshot at offset 2070338 with 4 producer ids in 1 ms.
+2026-12-09 14:51:23 INFO  [ReplicaFetcherThread-0-2] LocalLog:644 - [LocalLog partition=background-4, dir=/var/lib/kafka/data-0/kafka-log0/background-4] Rolled new log segment at offset 2070332 in 1 ms.
+2026-12-09 14:51:23 INFO  [ReplicaFetcherThread-0-2] ProducerStateManager:441 - [ProducerStateManager partition=background-4] Wrote producer snapshot at offset 2070332 with 4 producer ids in 0 ms.
+2026-12-09 14:51:25 INFO  [data-plane-kafka-request-handler-7] LocalLog:644 - [LocalLog partition=background-5, dir=/var/lib/kafka/data-0/kafka-log0/background-5] Rolled new log segment at offset 2070355 in 7 ms.
+2026-12-09 14:51:25 INFO  [data-plane-kafka-request-handler-7] ProducerStateManager:441 - [ProducerStateManager partition=background-5] Wrote producer snapshot at offset 2070355 with 4 producer ids in 0 ms.
+2026-12-09 14:51:29 INFO  [ReplicaFetcherThread-0-1] LocalLog:644 - [LocalLog partition=background-2, dir=/var/lib/kafka/data-0/kafka-log0/background-2] Rolled new log segment at offset 2070356 in 35 ms.
+2026-12-09 14:51:29 INFO  [ReplicaFetcherThread-0-1] ProducerStateManager:441 - [ProducerStateManager partition=background-2] Wrote producer snapshot at offset 2070356 with 4 producer ids in 1 ms.
+2026-12-09 14:51:31 INFO  [data-plane-kafka-request-handler-5] LocalLog:644 - [LocalLog partition=background-1, dir=/var/lib/kafka/data-0/kafka-log0/background-1] Rolled new log segment at offset 2070345 in 3 ms.
+2026-12-09 14:51:31 INFO  [data-plane-kafka-request-handler-5] ProducerStateManager:441 - [ProducerStateManager partition=background-1] Wrote producer snapshot at offset 2070345 with 4 producer ids in 1 ms.
+==> pod/messaging-broker-1
+2026-12-09 14:51:16 INFO  [ReplicaFetcherThread-0-2] LocalLog:644 - [LocalLog partition=background-0, dir=/var/lib/kafka/data-0/kafka-log1/background-0] Rolled new log segment at offset 2070348 in 9 ms.
+2026-12-09 14:51:16 INFO  [ReplicaFetcherThread-0-2] ProducerStateManager:441 - [ProducerStateManager partition=background-0] Wrote producer snapshot at offset 2070348 with 4 producer ids in 1 ms.
+2026-12-09 14:51:22 INFO  [data-plane-kafka-request-handler-7] LocalLog:644 - [LocalLog partition=background-3, dir=/var/lib/kafka/data-0/kafka-log1/background-3] Rolled new log segment at offset 2070338 in 7 ms.
+2026-12-09 14:51:22 INFO  [data-plane-kafka-request-handler-7] ProducerStateManager:441 - [ProducerStateManager partition=background-3] Wrote producer snapshot at offset 2070338 with 4 producer ids in 0 ms.
+2026-12-09 14:51:23 INFO  [ReplicaFetcherThread-0-2] LocalLog:644 - [LocalLog partition=background-4, dir=/var/lib/kafka/data-0/kafka-log1/background-4] Rolled new log segment at offset 2070332 in 2 ms.
+2026-12-09 14:51:23 INFO  [ReplicaFetcherThread-0-2] ProducerStateManager:441 - [ProducerStateManager partition=background-4] Wrote producer snapshot at offset 2070332 with 4 producer ids in 1 ms.
+2026-12-09 14:51:25 INFO  [ReplicaFetcherThread-0-0] LocalLog:644 - [LocalLog partition=background-5, dir=/var/lib/kafka/data-0/kafka-log1/background-5] Rolled new log segment at offset 2070355 in 9 ms.
+2026-12-09 14:51:25 INFO  [ReplicaFetcherThread-0-0] ProducerStateManager:441 - [ProducerStateManager partition=background-5] Wrote producer snapshot at offset 2070355 with 4 producer ids in 1 ms.
+2026-12-09 14:51:29 INFO  [data-plane-kafka-request-handler-1] LocalLog:644 - [LocalLog partition=background-2, dir=/var/lib/kafka/data-0/kafka-log1/background-2] Rolled new log segment at offset 2070356 in 32 ms.
+2026-12-09 14:51:29 INFO  [data-plane-kafka-request-handler-1] ProducerStateManager:441 - [ProducerStateManager partition=background-2] Wrote producer snapshot at offset 2070356 with 4 producer ids in 3 ms.
+2026-12-09 14:51:31 INFO  [ReplicaFetcherThread-0-0] LocalLog:644 - [LocalLog partition=background-1, dir=/var/lib/kafka/data-0/kafka-log1/background-1] Rolled new log segment at offset 2070345 in 3 ms.
+2026-12-09 14:51:31 INFO  [ReplicaFetcherThread-0-0] ProducerStateManager:441 - [ProducerStateManager partition=background-1] Wrote producer snapshot at offset 2070345 with 4 producer ids in 0 ms.
+==> pod/messaging-broker-2
+2026-12-09 14:51:16 INFO  [data-plane-kafka-request-handler-1] LocalLog:644 - [LocalLog partition=background-0, dir=/var/lib/kafka/data-0/kafka-log2/background-0] Rolled new log segment at offset 2070348 in 84 ms.
+2026-12-09 14:51:16 INFO  [data-plane-kafka-request-handler-1] ProducerStateManager:441 - [ProducerStateManager partition=background-0] Wrote producer snapshot at offset 2070348 with 4 producer ids in 0 ms.
+2026-12-09 14:51:22 INFO  [ReplicaFetcherThread-0-1] LocalLog:644 - [LocalLog partition=background-3, dir=/var/lib/kafka/data-0/kafka-log2/background-3] Rolled new log segment at offset 2070338 in 5 ms.
+2026-12-09 14:51:22 INFO  [ReplicaFetcherThread-0-1] ProducerStateManager:441 - [ProducerStateManager partition=background-3] Wrote producer snapshot at offset 2070338 with 4 producer ids in 1 ms.
+2026-12-09 14:51:23 INFO  [data-plane-kafka-request-handler-6] LocalLog:644 - [LocalLog partition=background-4, dir=/var/lib/kafka/data-0/kafka-log2/background-4] Rolled new log segment at offset 2070332 in 1 ms.
+2026-12-09 14:51:23 INFO  [data-plane-kafka-request-handler-6] ProducerStateManager:441 - [ProducerStateManager partition=background-4] Wrote producer snapshot at offset 2070332 with 4 producer ids in 0 ms.
+2026-12-09 14:51:25 INFO  [ReplicaFetcherThread-0-0] LocalLog:644 - [LocalLog partition=background-5, dir=/var/lib/kafka/data-0/kafka-log2/background-5] Rolled new log segment at offset 2070355 in 13 ms.
+2026-12-09 14:51:25 INFO  [ReplicaFetcherThread-0-0] ProducerStateManager:441 - [ProducerStateManager partition=background-5] Wrote producer snapshot at offset 2070355 with 4 producer ids in 1 ms.
+2026-12-09 14:51:29 INFO  [ReplicaFetcherThread-0-1] LocalLog:644 - [LocalLog partition=background-2, dir=/var/lib/kafka/data-0/kafka-log2/background-2] Rolled new log segment at offset 2070356 in 55 ms.
+2026-12-09 14:51:29 INFO  [ReplicaFetcherThread-0-1] ProducerStateManager:441 - [ProducerStateManager partition=background-2] Wrote producer snapshot at offset 2070356 with 4 producer ids in 2 ms.
+2026-12-09 14:51:31 INFO  [ReplicaFetcherThread-0-0] LocalLog:644 - [LocalLog partition=background-1, dir=/var/lib/kafka/data-0/kafka-log2/background-1] Rolled new log segment at offset 2070345 in 2 ms.
+2026-12-09 14:51:31 INFO  [ReplicaFetcherThread-0-0] ProducerStateManager:441 - [ProducerStateManager partition=background-1] Wrote producer snapshot at offset 2070345 with 4 producer ids in 0 ms.

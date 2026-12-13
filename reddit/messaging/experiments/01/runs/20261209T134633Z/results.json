@@ -1,0 +1,74 @@
+{
+ "run": "20261209T134633Z",
+ "commit": "a0d32c144da753ec8f127b0c436f91fcd9d96f3f",
+ "dirty": true,
+ "clock_offset_ms": 27.52256,
+ "faults": {},
+ "produce": {
+  "post-service": {
+   "1": {
+    "records_ok": 60000,
+    "p50_ms": 0.74,
+    "p95_ms": 9.093,
+    "p99_ms": 34.522,
+    "max_ms": 215.826,
+    "failures": 0,
+    "max_ms_to_failure": null,
+    "errors": [],
+    "P1": false,
+    "P2": false,
+    "P3": true
+   }
+  },
+  "event-collector": {
+   "1": {
+    "records_ok": 60000,
+    "p50_ms": 1.88,
+    "p95_ms": 8.753,
+    "p99_ms": 20.36,
+    "max_ms": 101.971,
+    "failures": 0,
+    "max_ms_to_failure": null,
+    "errors": [],
+    "P1": false,
+    "P2": false,
+    "P3": true
+   }
+  }
+ },
+ "k6": {
+  "1": {
+   "post": {
+    "requests": 60000,
+    "p95_ms": 9.808575649999993,
+    "p99_ms": 37.5268505,
+    "max_ms": 228.285583,
+    "failed": 0
+   },
+   "feed": {
+    "requests": 30000,
+    "p95_ms": 0.6160913499999998,
+    "p99_ms": 2.7693854999999985,
+    "max_ms": 77.518625,
+    "failed": 0
+   }
+  }
+ },
+ "k6_totals": {
+  "http_reqs": 270002,
+  "dropped_iterations": 0
+ },
+ "lag": {
+  "1": {
+   "analytics-sink": 102.0,
+   "ml-features": 4559.0,
+   "search-indexer": 433.0
+  }
+ },
+ "canary": {
+  "1": {
+   "stalls": 21,
+   "max_ms": 44.6
+  }
+ }
+}
