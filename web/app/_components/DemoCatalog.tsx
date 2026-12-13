@@ -34,7 +34,7 @@ export function DemoCatalog({ demos, activeSlug }: { demos: Demo[]; activeSlug: 
                 </span>
               </div>
               <p className="mt-2 text-[14px] font-medium leading-snug">{demo.role}</p>
-              <div className="mono mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted">
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted">
                 <span>아카이브 {demo.archived}</span>
                 <span aria-hidden>·</span>
                 <span>{demo.scenarios.length} 시나리오</span>

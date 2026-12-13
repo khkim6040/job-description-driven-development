@@ -117,7 +117,7 @@ function ResultBanner({ scenario }: { scenario: Scenario }) {
                 <td className="px-4 py-2">
                   {row.verdict ? (
                     <span
-                      className={`mono inline-flex whitespace-nowrap rounded-full border px-1.5 py-0.5 text-[12px] ${verdictStyle[row.verdict]}`}
+                      className={`inline-flex whitespace-nowrap rounded-full border px-1.5 py-0.5 text-[12px] ${verdictStyle[row.verdict]}`}
                     >
                       {verdictText[row.verdict]}
                     </span>
@@ -335,7 +335,7 @@ export function Topology({ demo }: { demo: Demo }) {
                 </li>
               ))}
             </ul>
-            <p className="mono mt-2 flex items-center gap-1.5 text-[12px] text-muted">
+            <p className="mt-2 flex items-center gap-1.5 text-[12px] text-muted">
               <MousePointerClick className="h-3 w-3 shrink-0" aria-hidden />
               노드를 클릭하거나 위 목록에서 고르면 인스펙터에 근거가 열립니다 · 확대는 +/− 버튼
             </p>

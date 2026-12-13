@@ -27,7 +27,7 @@ function StatusChip({ status }: { status: JdRow["status"] }) {
   const Icon = meta.icon;
   return (
     <span
-      className={`mono inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[12px] font-medium ${meta.className}`}
+      className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[12px] font-medium ${meta.className}`}
     >
       <Icon className="h-3 w-3" aria-hidden />
       {meta.label}

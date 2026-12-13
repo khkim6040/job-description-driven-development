@@ -90,7 +90,7 @@ export function Inspector({
             {detail.decisions.map((decision) => (
               <div key={decision.choice} className="py-2.5 first:pt-0 last:pb-0">
                 <p className="text-[13px] font-semibold leading-snug">{decision.choice}</p>
-                <p className="mono mt-1 text-[12px] text-muted">대안 · {decision.alternative}</p>
+                <p className="mt-1 text-[12px] text-muted">대안 · {decision.alternative}</p>
                 <p className="mt-1.5 text-[12px] leading-[1.6] text-ink/80">{decision.reason}</p>
               </div>
             ))}
