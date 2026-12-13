@@ -1,0 +1,82 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Primary: hiring staff and recruiters at the companies whose postings the demos rebuild. They
+arrive from a résumé or application link during screening, are not necessarily backend
+specialists, and spend a short time on the page. (Confirmed by the author, 2026-12-13. This
+supersedes the "interviewer-facing" wording in `web/README.md`.)
+
+Secondary, not confirmed as a design target: the backend engineers who run the interview, and
+the author rereading their own experiments.
+
+## Product Purpose
+
+The site presents the demos in this repository, one posting per page: the posting's own numbers,
+a table mapping each requirement to the implementation behind it, an interactive architecture
+topology, and the measured results from `experiments/`.
+
+Success: the reader leaves with concrete interview questions — a design decision, a trade-off or
+a failed experiment they want the author to explain. (Confirmed, 2026-12-13.)
+
+Handoff (decided 2026-12-13): one page, two depths. The recruiter reads the top — summary, claim
+versus measured, the experiment's question, the mapping table — and forwards the same link; the
+technical interviewer continues below a marked line into the topology, notes and reproduce steps.
+
+## Positioning
+
+The job posting is the specification. Each demo keeps the posting's stack exactly, rebuilds the
+load-bearing part of the system locally, and publishes what the run measured next to what the
+posting claims — including where the demo misses.
+
+## Operating Context
+
+- Reached by link from a résumé or application; read alongside the original posting.
+- The GitHub repository (`khkim6040/job-description-driven-development`) is the source of truth;
+  the site links into its files and directories.
+- Deployed on Vercel at jddd-web.vercel.app, Root Directory `web`, `main` auto-deploys.
+
+## Capabilities and Constraints
+
+- **Binding (confirmed): every number on the page is copied from a file in this repository** —
+  `jd.md`, the demo `README.md`, `experiments/`, `architecture.md` — and estimates are labelled
+  as estimates. Nothing is invented for presentation.
+- Current page: demo catalog → summary → JD mapping → topology with scenario tabs and component
+  inspector → notes → reproduce commands.
+- Content lives only in `src/data/demos/`; a posting is added as one data file plus a catalog entry.
+- Terminology: JD / posting, demo, scenario, experiment, mapping table, verdict (pass / fail /
+  record), requirement status (verified / partial / out).
+- Current state, not confirmed as binding: Korean UI copy with posting quotes left in the
+  original language; fully static build with no environment variables; failed experiments shown
+  as failures; light and dark themes.
+- Only `karrot/ml-data-platform` is on the site. `reddit/` exists in the repository and is not
+  yet a demo page.
+
+## Brand Commitments
+
+- Name: "JDDD Architecture", expansion "Job-Description-Driven Development".
+- Tagline in use: "JD의 문제를 실제 아키텍처와 실험으로 증명하는 백엔드 포트폴리오".
+- Footer disclaimer: independent learning work, no affiliation with or endorsement by the
+  companies referenced, no company code or internal documents, synthetic traffic and users only.
+
+## Evidence on Hand
+
+- `karrot/ml-data-platform/`: `jd.md`, `README.md`, `architecture.md`, `experiments/`.
+- `web/src/data/demos/karrot-ml-data-platform.ts`: the site's copy of that evidence.
+- `reddit/`: experiment 01 with three recorded runs, not yet on the site.
+- None exist and none may be fabricated: testimonials, employer logos or endorsements,
+  production benchmarks, user counts.
+
+## Product Principles
+
+1. The posting is the specification; where a demo and `jd.md` disagree, the demo is wrong.
+2. A number without a file behind it does not go on the page.
+3. The page exists to provoke a question in an interview, not to close one.
+4. A reader who is not a backend specialist must still be able to tell what was claimed, what
+   was built and what was measured.
