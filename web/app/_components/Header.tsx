@@ -23,19 +23,19 @@ function Glyph() {
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas">
       <div className="mx-auto flex max-w-[1440px] items-center gap-4 px-4 py-3 sm:px-7">
         <a href="#top" className="flex items-center gap-2.5">
           <Glyph />
           <span className="leading-tight">
             <span className="block text-[15px] font-semibold tracking-tight">JDDD Architecture</span>
-            <span className="mono block text-[10.5px] uppercase tracking-[0.14em] text-muted">
+            <span className="mono block text-[12px] uppercase tracking-[0.14em] text-muted">
               Job-Description-Driven Development
             </span>
           </span>
         </a>
 
-        <p className="ml-6 hidden max-w-[520px] text-[12.5px] leading-snug text-muted xl:block">
+        <p className="ml-6 hidden max-w-[520px] text-[14px] leading-snug text-muted xl:block">
           JD의 문제를 실제 아키텍처와 실험으로 증명하는 백엔드 포트폴리오
         </p>
 
@@ -44,7 +44,7 @@ export function Header() {
             href={REPO_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-panel px-3 text-[12.5px] font-medium text-muted transition-colors hover:text-ink"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-panel px-3 text-[14px] font-medium text-muted transition-colors hover:text-ink"
           >
             <Github className="h-[15px] w-[15px]" aria-hidden />
             <span className="hidden sm:inline">khkim6040/job-description-driven-development</span>

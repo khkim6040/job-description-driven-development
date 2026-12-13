@@ -72,7 +72,7 @@ invented for presentation, including the parts where the demo misses the posting
 
 | Path | Contents |
 | --- | --- |
-| `app/page.tsx` | Page composition: catalog → summary → JD mapping → topology → notes → reproduce |
+| `app/page.tsx` | Page composition: summary → claim vs measured → experiment question → JD mapping → topology → notes → reproduce → open questions → catalog (shown once there are two demos) |
 | `app/_components/` | Section components; `Topology.tsx` + `ServiceNode.tsx` + `Inspector.tsx` are the client-side diagram |
 | `app/globals.css` | Theme tokens (light/dark), the canvas grid, React Flow skin |
 | `src/data/demos/` | Demo data — the only place content lives |

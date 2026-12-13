@@ -38,28 +38,27 @@ const iconByKind: Record<NodeKind, LucideIcon> = {
 
 const accentByEmphasis: Record<NodeEmphasis, string> = {
   neutral: "text-muted",
-  critical: "text-rose-500 dark:text-rose-400",
+  critical: "text-ink",
   bottleneck: "text-amber-500 dark:text-amber-400",
   faulted: "text-rose-500 dark:text-rose-400",
 };
 
 const ringByEmphasis: Record<NodeEmphasis, string> = {
   neutral: "border-line",
-  critical: "border-rose-500/55 dark:border-rose-400/50",
+  critical: "border-ink/45",
   bottleneck: "border-amber-500/60 dark:border-amber-400/50",
   faulted: "border-rose-500/45 border-dashed dark:border-rose-400/40",
 };
 
-export function ServiceNode({ data, selected }: NodeProps<JdddNode>) {
+export function ServiceNode({ data }: NodeProps<JdddNode>) {
   const Icon = iconByKind[data.kind] ?? Server;
   const emphasis = data.emphasis ?? "neutral";
 
   return (
     <div
       className={[
-        "node-card w-[204px] rounded-xl border bg-panel px-3 py-2.5 shadow-sm transition-shadow",
+        "node-card w-[204px] rounded-xl border bg-panel px-3 py-2.5",
         ringByEmphasis[emphasis],
-        selected ? "shadow-md" : "",
       ].join(" ")}
     >
       <Handle id="tl" type="target" position={Position.Left} isConnectable={false} />
@@ -75,9 +74,9 @@ export function ServiceNode({ data, selected }: NodeProps<JdddNode>) {
           <Icon className="h-3.5 w-3.5" aria-hidden />
         </span>
         <div className="min-w-0">
-          <p className="text-[12.5px] font-semibold leading-tight tracking-tight">{data.label}</p>
+          <p className="text-[14px] font-semibold leading-tight tracking-tight">{data.label}</p>
           {data.sublabel ? (
-            <p className="mono mt-1 break-words text-[10px] leading-[1.4] text-muted">{data.sublabel}</p>
+            <p className="mono mt-1 break-words text-[12px] leading-[1.4] text-muted">{data.sublabel}</p>
           ) : null}
         </div>
       </div>

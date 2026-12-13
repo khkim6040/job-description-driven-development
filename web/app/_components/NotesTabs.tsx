@@ -10,16 +10,16 @@ const toneDot: Record<"good" | "warn" | "bad", string> = {
   bad: "bg-rose-500",
 };
 
-function Block({ block }: { block: NoteBlock }) {
+export function Block({ block }: { block: NoteBlock }) {
   switch (block.kind) {
     case "p":
-      return <p className="text-[13px] leading-[1.85] text-ink/85">{block.text}</p>;
+      return <p className="text-[14px] leading-[1.85] text-ink/85">{block.text}</p>;
     case "bullets":
       return (
         <ul className="space-y-1.5">
           {block.items.map((item) => (
-            <li key={item} className="flex gap-2 text-[12.5px] leading-[1.75] text-ink/85">
-              <span className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden />
+            <li key={item} className="flex gap-2 text-[14px] leading-[1.75] text-ink/85">
+              <span className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-muted" aria-hidden />
               <span>{item}</span>
             </li>
           ))}
@@ -27,9 +27,9 @@ function Block({ block }: { block: NoteBlock }) {
       );
     case "quote":
       return (
-        <blockquote className="rounded-r-lg border-l-2 border-accent/50 bg-panel-2/70 py-2 pl-3 pr-3">
-          <p className="text-[12.5px] leading-[1.75] text-ink/85">{block.text}</p>
-          {block.cite ? <cite className="mono mt-1.5 block text-[10px] not-italic text-muted">— {block.cite}</cite> : null}
+        <blockquote className="rounded-lg border border-line bg-panel-2/70 px-3 py-2">
+          <p className="text-[14px] leading-[1.75] text-ink/85">{block.text}</p>
+          {block.cite ? <cite className="mono mt-1.5 block text-[12px] not-italic text-muted">— {block.cite}</cite> : null}
         </blockquote>
       );
     case "table":
@@ -42,7 +42,7 @@ function Block({ block }: { block: NoteBlock }) {
                   {block.headers.map((header) => (
                     <th
                       key={header}
-                      className="mono px-3 py-2 text-[9.5px] font-medium uppercase tracking-[0.1em] text-muted"
+                      className="px-3 py-2 text-[12px] font-medium text-muted"
                     >
                       {header}
                     </th>
@@ -56,7 +56,7 @@ function Block({ block }: { block: NoteBlock }) {
                       <td
                         key={`${cellIndex}-${cell}`}
                         className={[
-                          "px-3 py-2 text-[11.5px] leading-relaxed",
+                          "px-3 py-2 text-[12px] leading-relaxed",
                           cellIndex === 0 ? "text-ink/90" : "mono text-muted",
                         ].join(" ")}
                       >
@@ -68,7 +68,7 @@ function Block({ block }: { block: NoteBlock }) {
               </tbody>
             </table>
           </div>
-          {block.note ? <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted">{block.note}</p> : null}
+          {block.note ? <p className="mt-1.5 text-[12px] leading-relaxed text-muted">{block.note}</p> : null}
         </div>
       );
     case "items":
@@ -76,14 +76,11 @@ function Block({ block }: { block: NoteBlock }) {
         <div className="grid gap-2 md:grid-cols-2">
           {block.items.map((item) => (
             <div key={item.title} className="rounded-lg border border-line bg-panel-2/60 p-3">
-              <p className="flex items-center gap-1.5 text-[12px] font-semibold">
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${toneDot[item.tone ?? "good"]}`}
-                  aria-hidden
-                />
+              <p className="flex items-center gap-1.5 text-[13px] font-semibold">
+                {item.tone ? <span className={`h-1.5 w-1.5 rounded-full ${toneDot[item.tone]}`} aria-hidden /> : null}
                 {item.title}
               </p>
-              <p className="mt-1 text-[11.5px] leading-[1.7] text-ink/80">{item.body}</p>
+              <p className="mt-1 text-[12px] leading-[1.7] text-ink/80">{item.body}</p>
             </div>
           ))}
         </div>
@@ -108,19 +105,16 @@ export function NotesTabs({ demo }: { demo: Demo }) {
           className="flex w-full items-center gap-3 px-4 py-4 text-left transition-colors hover:bg-panel-2/60 sm:px-5"
         >
           <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-panel-2">
-            <FlaskConical className="h-4 w-4 text-emerald-500" aria-hidden />
+            <FlaskConical className="h-4 w-4 text-muted" aria-hidden />
           </span>
           <span className="min-w-0">
-            <span className="block text-[13.5px] font-semibold">실험 노트 · 트레이드오프 상세</span>
-            <span className="block text-[11.5px] text-muted">
-              30초 요약 아래에 두는 깊이 있는 층 — 질문·반증·결과·진단·결정 표·한계. 기본은 접힘.
+            <span className="block text-[14px] font-semibold">실험 노트 · 트레이드오프 상세</span>
+            <span className="block text-[12px] text-muted">
+              질문·반증·결과·진단·결정 표·한계
             </span>
           </span>
-          <span className="mono ml-auto hidden shrink-0 text-[10px] uppercase tracking-[0.12em] text-muted sm:block">
-            {demo.notes.length} tabs
-          </span>
           <ChevronDown
-            className={`h-4 w-4 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`}
+            className={`ml-auto h-4 w-4 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`}
             aria-hidden
           />
         </button>
@@ -142,7 +136,7 @@ export function NotesTabs({ demo }: { demo: Demo }) {
                     type="button"
                     onClick={() => setActive(note.id)}
                     className={[
-                      "shrink-0 rounded-lg px-2.5 py-1.5 text-[11.5px] font-medium transition-colors",
+                      "shrink-0 rounded-lg px-2.5 py-1.5 text-[12px] font-medium transition-colors",
                       isActive ? "bg-accent-soft text-accent" : "text-muted hover:text-ink",
                     ].join(" ")}
                   >

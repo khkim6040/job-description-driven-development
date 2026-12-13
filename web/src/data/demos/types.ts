@@ -9,11 +9,15 @@
 
 export type Verdict = "pass" | "fail" | "record";
 
-export type StatBadge = {
-  label: string;
-  value: string;
-  note?: string;
-  tone?: "default" | "good" | "warn" | "bad";
+export type ComparisonRow = {
+  /** What is being held to account; omitted on a second measurement of the same claim. */
+  claim?: string;
+  /** The posting's figure, or the threshold this repository set for itself. */
+  claimValue?: string;
+  measured: string;
+  /** The load, run and caveat the measurement was taken under. */
+  condition: string;
+  verdict: "pass" | "fail" | "not-reproduced" | "reduced";
 };
 
 export type NodeKind =
@@ -63,13 +67,14 @@ export type ScenarioResultRow = {
 export type Scenario = {
   id: string;
   label: string;
-  short: string;
   intent: string;
   nodes: TopologyNode[];
   edges: TopologyEdge[];
   /** What the emphasis means in this scenario, one line each. */
   highlights: string[];
   result: {
+    /** The repository document the rows were copied from, shown next to the title. */
+    source: string;
     title: string;
     context: string;
     rows: ScenarioResultRow[];
@@ -131,9 +136,11 @@ export type Demo = {
   postingUrl: string;
   archived: string;
   summary: string;
-  stack: { group: string; items: string[]; note?: string }[];
-  jdNumbers: StatBadge[];
-  measuredNumbers: StatBadge[];
+  stack: { group: string; items: string[] }[];
+  /** Posting claims next to measurements, in the posting's order, then this repository's own criteria. */
+  comparison: { posting: ComparisonRow[]; own: ComparisonRow[] };
+  /** Always-visible excerpt of the experiment: its question, the miss and the retro. */
+  lead: NoteBlock[];
   jdRows: JdRow[];
   components: ComponentDetail[];
   scenarios: Scenario[];
