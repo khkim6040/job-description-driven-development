@@ -122,8 +122,8 @@ export function NotesTabs({ demo }: { demo: Demo }) {
         {open ? (
           <div className="border-t border-line">
             <div
-              role="tablist"
-              aria-label="실험 노트 탭"
+              role="group"
+              aria-label="실험 노트 주제"
               className="scroll-slim flex gap-1 overflow-x-auto border-b border-line px-3 py-2"
             >
               {demo.notes.map((note) => {
@@ -131,8 +131,7 @@ export function NotesTabs({ demo }: { demo: Demo }) {
                 return (
                   <button
                     key={note.id}
-                    role="tab"
-                    aria-selected={isActive}
+                    aria-pressed={isActive}
                     type="button"
                     onClick={() => setActive(note.id)}
                     className={[

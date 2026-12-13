@@ -239,7 +239,7 @@ export function Topology({ demo }: { demo: Demo }) {
         </div>
 
         <div
-          role="tablist"
+          role="group"
           aria-label="시나리오 선택"
           className="inline-flex rounded-xl border border-line bg-panel p-1"
         >
@@ -248,8 +248,7 @@ export function Topology({ demo }: { demo: Demo }) {
             return (
               <button
                 key={item.id}
-                role="tab"
-                aria-selected={active}
+                aria-pressed={active}
                 type="button"
                 onClick={() => chooseScenario(item)}
                 className={[
@@ -271,7 +270,7 @@ export function Topology({ demo }: { demo: Demo }) {
           </div>
 
           {/* Below 720px the graph would shrink past legibility, so the canvas scrolls sideways instead. */}
-          <div className="scroll-slim overflow-x-auto">
+          <div className="scroll-slim overflow-x-auto" role="region" aria-label="아키텍처 토폴로지" tabIndex={0}>
           <div className="grid-bg h-[420px] w-full min-w-[720px] sm:h-[470px] xl:h-[500px]">
             <ReactFlow
               key={scenario.id}
