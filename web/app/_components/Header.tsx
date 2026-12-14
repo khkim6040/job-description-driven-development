@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Github } from "lucide-react";
+import { hrefFor, LANGS, ui, type Lang } from "@/lib/i18n";
 import { REPO_URL } from "@/lib/repo";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -22,11 +23,12 @@ function Glyph() {
   );
 }
 
-export function Header() {
+/** `slug` is the demo being shown, so the language links land on the same page. */
+export function Header({ lang, slug }: { lang: Lang; slug?: string }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas">
       <div className="mx-auto flex max-w-[1440px] items-center gap-4 px-4 py-3 sm:px-7">
-        <Link href="/" className="flex items-center gap-2.5">
+        <Link href={hrefFor(lang)} className="flex items-center gap-2.5">
           <Glyph />
           <span className="leading-tight">
             <span className="block text-[15px] font-semibold tracking-tight">JDDD Architecture</span>
@@ -47,7 +49,23 @@ export function Header() {
             <span className="hidden sm:inline">khkim6040/job-description-driven-development</span>
             <span className="sm:hidden">GitHub</span>
           </a>
-          <ThemeToggle />
+          <nav aria-label={ui[lang].language} className="inline-flex h-9 items-center rounded-lg border border-line bg-panel p-0.5">
+            {LANGS.map((item) => (
+              <Link
+                key={item.lang}
+                href={hrefFor(item.lang, slug)}
+                lang={item.lang}
+                aria-current={item.lang === lang ? "true" : undefined}
+                className={[
+                  "rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors",
+                  item.lang === lang ? "bg-accent-soft text-accent" : "text-muted hover:text-ink",
+                ].join(" ")}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <ThemeToggle label={ui[lang].theme} />
         </div>
       </div>
     </header>

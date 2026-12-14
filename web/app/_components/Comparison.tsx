@@ -1,47 +1,44 @@
 import { CheckCircle2, CircleDot, CircleSlash, XCircle } from "lucide-react";
+import { ui, type Lang } from "@/lib/i18n";
 import type { ComparisonRow, Demo } from "@/src/data/demos/types";
 
 const verdictMeta: Record<
   ComparisonRow["verdict"],
-  { label: string; chip: string; value: string; icon: typeof CheckCircle2 }
+  { chip: string; value: string; icon: typeof CheckCircle2 }
 > = {
   pass: {
-    label: "통과",
     chip: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
     value: "text-ink",
     icon: CheckCircle2,
   },
   fail: {
-    label: "미달",
     chip: "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300",
     value: "text-rose-700 dark:text-rose-400",
     icon: XCircle,
   },
   "not-reproduced": {
-    label: "미재현",
     chip: "border-line bg-panel-2 text-muted",
     value: "text-ink",
     icon: CircleSlash,
   },
   reduced: {
-    label: "축소",
     chip: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
     value: "text-ink",
     icon: CircleDot,
   },
 };
 
-const columns = "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.75fr)_88px_minmax(0,1.6fr)]";
+const columns = "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.75fr)_136px_minmax(0,1.6fr)]";
 
-function VerdictChip({ verdict }: { verdict: ComparisonRow["verdict"] }) {
+function VerdictChip({ verdict, lang }: { verdict: ComparisonRow["verdict"]; lang: Lang }) {
   const meta = verdictMeta[verdict];
   const Icon = meta.icon;
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[13px] font-medium ${meta.chip}`}
+      className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[13px] font-medium ${meta.chip}`}
     >
       <Icon className="h-3.5 w-3.5" aria-hidden />
-      {meta.label}
+      {ui[lang].comparison.verdict[verdict]}
     </span>
   );
 }
@@ -50,10 +47,12 @@ function Group({
   title,
   headers,
   rows,
+  lang,
 }: {
   title: string;
-  headers: [string, string, string, string];
+  headers: string[];
   rows: ComparisonRow[];
+  lang: Lang;
 }) {
   return (
     <div role="table" aria-label={title}>
@@ -78,7 +77,7 @@ function Group({
                   <span className="mono block text-[15px] font-medium">{row.claimValue}</span>
                 </>
               ) : (
-                <span className="text-[14px] text-muted lg:hidden">같은 기준, 다른 부하</span>
+                <span className="text-[14px] text-muted lg:hidden">{ui[lang].comparison.sameCriterion}</span>
               )}
             </div>
             <div role="cell" className={`mono text-[17px] font-semibold ${verdictMeta[row.verdict].value}`}>
@@ -86,7 +85,7 @@ function Group({
               {row.measured}
             </div>
             <div role="cell" className="self-end lg:self-auto">
-              <VerdictChip verdict={row.verdict} />
+              <VerdictChip verdict={row.verdict} lang={lang} />
             </div>
             <p role="cell" className="col-span-2 text-[14px] leading-relaxed text-muted lg:col-span-1">
               {row.condition}
@@ -98,26 +97,29 @@ function Group({
   );
 }
 
-export function Comparison({ demo }: { demo: Demo }) {
+export function Comparison({ demo, lang }: { demo: Demo; lang: Lang }) {
+  const s = ui[lang].comparison;
   return (
     <section id="comparison" className="scroll-mt-20 pt-10">
       <h2 className="text-[20px] font-semibold tracking-tight">
-          공고 주장과 측정
+          {s.title}
         </h2>
 
       <div className="mt-4 overflow-hidden rounded-xl border border-line bg-panel">
         <Group
-          title="공고 주장과 측정"
-          headers={["공고 주장 (jd.md)", "측정값", "판정", "조건"]}
+          title={s.title}
+          headers={s.postingHeaders}
           rows={demo.comparison.posting}
+          lang={lang}
         />
         <h3 className="border-y border-line bg-panel-2 px-4 py-2.5 text-[14px] font-semibold sm:px-5">
-          이 데모가 정한 기준
+          {s.ownTitle}
         </h3>
         <Group
-          title="이 데모가 정한 기준"
-          headers={["기준", "측정값", "판정", "조건"]}
+          title={s.ownTitle}
+          headers={s.ownHeaders}
           rows={demo.comparison.own}
+          lang={lang}
         />
       </div>
     </section>

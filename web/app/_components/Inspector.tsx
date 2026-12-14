@@ -1,4 +1,5 @@
 import { AlertTriangle, ArrowRight, MousePointerClick, Target } from "lucide-react";
+import { ui, type Lang } from "@/lib/i18n";
 import type { ComponentDetail, TopologyNode } from "@/src/data/demos/types";
 
 function SectionTitle({
@@ -20,17 +21,20 @@ export function Inspector({
   detail,
   onSelect,
   candidates,
+  lang,
 }: {
   detail?: ComponentDetail;
   onSelect: (nodeId: string) => void;
   candidates: TopologyNode[];
+  lang: Lang;
 }) {
+  const s = ui[lang];
   if (!detail) {
     return (
       <aside className="panel flex h-full flex-col rounded-2xl p-5">
         <div className="flex items-center gap-2 text-muted">
           <MousePointerClick className="h-4 w-4" aria-hidden />
-          <span className="text-[13px] font-medium">노드를 선택하세요</span>
+          <span className="text-[13px] font-medium">{s.topology.selectNode}</span>
         </div>
         <ul className="mt-4 space-y-1.5">
           {candidates.slice(0, 8).map((node) => (
@@ -65,7 +69,7 @@ export function Inspector({
       <div className="scroll-slim min-h-0 flex-1 space-y-5 px-4 py-4 xl:overflow-y-auto">
         <section>
           <SectionTitle icon={Target}>
-            해결하는 JD 요구사항
+            {s.inspector.jd}
           </SectionTitle>
           <ul className="space-y-1.5">
             {detail.jd.map((item) => (
@@ -81,7 +85,7 @@ export function Inspector({
           <div className="rounded-lg border border-amber-500/25 bg-amber-500/[0.06] p-2.5">
             <p className="mb-1 flex items-center gap-1.5 text-[12px] font-semibold text-amber-700 dark:text-amber-300">
               <AlertTriangle className="h-3 w-3" aria-hidden />
-              이 노드가 증명하지 못하는 것
+              {s.inspector.caveat}
             </p>
             <p className="text-[12px] leading-[1.6] text-ink/80">{detail.caveat}</p>
           </div>

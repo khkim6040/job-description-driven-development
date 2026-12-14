@@ -1,28 +1,26 @@
 import { CheckCircle2, CircleSlash, CircleDot } from "lucide-react";
+import { ui, type Lang } from "@/lib/i18n";
 import type { Demo, JdRow } from "@/src/data/demos/types";
 
 const statusMeta: Record<
   JdRow["status"],
-  { label: string; className: string; icon: typeof CheckCircle2 }
+  { className: string; icon: typeof CheckCircle2 }
 > = {
   verified: {
-    label: "재현 · 검증",
     className: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
     icon: CheckCircle2,
   },
   partial: {
-    label: "부분 재현",
     className: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
     icon: CircleDot,
   },
   out: {
-    label: "범위 제외",
     className: "border-line bg-panel-2 text-muted",
     icon: CircleSlash,
   },
 };
 
-function StatusChip({ status }: { status: JdRow["status"] }) {
+function StatusChip({ status, lang }: { status: JdRow["status"]; lang: Lang }) {
   const meta = statusMeta[status];
   const Icon = meta.icon;
   return (
@@ -30,17 +28,18 @@ function StatusChip({ status }: { status: JdRow["status"] }) {
       className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[12px] font-medium ${meta.className}`}
     >
       <Icon className="h-3 w-3" aria-hidden />
-      {meta.label}
+      {ui[lang].jd.status[status]}
     </span>
   );
 }
 
-export function JdMapping({ demo }: { demo: Demo }) {
+export function JdMapping({ demo, lang }: { demo: Demo; lang: Lang }) {
+  const s = ui[lang].jd;
   return (
     <section id="jd-mapping" className="scroll-mt-20 pt-14">
       <div className="mb-5">
           <h2 className="text-[20px] font-semibold tracking-tight">
-              JD 요구사항 ↔ 내 구현
+              {s.title}
             </h2>
       </div>
 
@@ -66,7 +65,7 @@ export function JdMapping({ demo }: { demo: Demo }) {
 
       <div className="overflow-hidden rounded-xl border border-line bg-panel">
         <div className="hidden grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-6 border-b border-line bg-panel-2 px-5 py-2.5 lg:grid">
-          {["공고가 요구한 것", "구현"].map((label) => (
+          {s.headers.map((label) => (
             <span key={label} className="text-[12px] text-muted">
               {label}
             </span>
@@ -83,7 +82,7 @@ export function JdMapping({ demo }: { demo: Demo }) {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="mono text-[12px] text-muted">{String(index + 1).padStart(2, "0")}</span>
                   <span className="text-[14px] font-medium leading-snug">{row.requirement}</span>
-                  <StatusChip status={row.status} />
+                  <StatusChip status={row.status} lang={lang} />
                 </div>
                 <blockquote className="mt-2 border-l-2 border-accent/40 pl-2.5 text-[12px] leading-relaxed text-muted">
                   “{row.quote}”
@@ -92,7 +91,7 @@ export function JdMapping({ demo }: { demo: Demo }) {
 
               <div>
                 <span className="mb-1 block text-[12px] text-muted lg:hidden">
-                  구현
+                  {s.headers[1]}
                 </span>
                 <p className="text-[14px] leading-[1.7] text-ink/90">{row.implementation}</p>
               </div>

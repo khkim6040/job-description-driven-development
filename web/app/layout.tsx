@@ -1,19 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
+import { ui } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "JDDD Architecture — Job-Description-Driven Development",
-  description:
-    "공고(JD)의 문제를 실제 아키텍처와 실험으로 증명하는 백엔드 포트폴리오. 공고별 데모의 토폴로지와 실측 결과.",
+  ...ui.en.meta,
   applicationName: "JDDD Architecture",
   authors: [{ name: "khkim6040", url: "https://github.com/khkim6040" }],
-  openGraph: {
-    title: "JDDD Architecture",
-    description:
-      "JD의 문제를 실제 아키텍처와 실험으로 증명하는 백엔드 포트폴리오",
-    type: "website",
-  },
+  openGraph: { title: "JDDD Architecture", description: ui.en.meta.description, type: "website" },
 };
 
 export const viewport: Viewport = {
@@ -38,7 +32,7 @@ const themeScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" className="dark" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

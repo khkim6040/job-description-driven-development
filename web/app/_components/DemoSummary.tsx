@@ -1,11 +1,13 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ui, type Lang } from "@/lib/i18n";
 import type { Demo } from "@/src/data/demos/types";
 
-export function DemoSummary({ demo }: { demo: Demo }) {
+export function DemoSummary({ demo, lang }: { demo: Demo; lang: Lang }) {
+  const s = ui[lang].summary;
   return (
     <section id="top" className="scroll-mt-20 pt-10">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-muted">
-        <span>공고 아카이브 {demo.archived}</span>
+        <span>{s.archived} {demo.archived}</span>
         <span aria-hidden>·</span>
         <a
           href={demo.postingUrl}
@@ -13,7 +15,7 @@ export function DemoSummary({ demo }: { demo: Demo }) {
           rel="noreferrer"
           className="inline-flex items-center gap-1 text-accent hover:underline"
         >
-          공고 원문
+          {s.posting}
           <ArrowUpRight className="h-3 w-3" aria-hidden />
         </a>
       </div>
@@ -48,7 +50,7 @@ export function DemoSummary({ demo }: { demo: Demo }) {
               </div>
             ))}
             <a href="#topology" className="inline-block pt-1 text-[12px] text-accent hover:underline">
-              토폴로지에서 보기 ↓
+              {s.toTopology}
             </a>
           </div>
       </div>

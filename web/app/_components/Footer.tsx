@@ -1,7 +1,8 @@
 import { Github } from "lucide-react";
+import { ui, type Lang } from "@/lib/i18n";
 import { REPO_URL } from "@/lib/repo";
 
-export function Footer({ archived }: { archived?: string }) {
+export function Footer({ archived, lang }: { archived?: string; lang: Lang }) {
   return (
     <footer className="mt-20 border-t border-line">
       <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-7">
@@ -21,7 +22,7 @@ export function Footer({ archived }: { archived?: string }) {
               <Github className="h-3.5 w-3.5" aria-hidden />
               khkim6040/job-description-driven-development
             </a>
-            {archived ? <span>공고 아카이브 · {archived}</span> : null}
+            {archived ? <span>{ui[lang].summary.archived} · {archived}</span> : null}
           </div>
         </div>
       </div>

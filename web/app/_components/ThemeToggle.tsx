@@ -7,7 +7,7 @@ import { Moon, Sun } from "lucide-react";
  * Both icons are always rendered and CSS decides which one is visible, so there is no
  * server/client mismatch and no state to hydrate.
  */
-export function ThemeToggle() {
+export function ThemeToggle({ label }: { label: string }) {
   function toggle() {
     const root = document.documentElement;
     const next = !root.classList.contains("dark");
@@ -23,8 +23,8 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="다크/라이트 모드 전환"
-      title="다크/라이트 모드 전환"
+      aria-label={label}
+      title={label}
       className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-panel text-muted transition-colors hover:text-ink"
     >
       <Moon className="hidden h-[17px] w-[17px] dark:block" aria-hidden />

@@ -10,6 +10,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { FlaskConical } from "lucide-react";
+import { ui, type Lang } from "@/lib/i18n";
 import type { Demo, EdgeEmphasis, Scenario, ScenarioResultRow } from "@/src/data/demos/types";
 import { Inspector } from "./Inspector";
 import { ServiceNode, type JdddNode, type JdddNodeData } from "./ServiceNode";
@@ -23,27 +24,15 @@ const edgeColor: Record<EdgeEmphasis, string> = {
   observe: "#94a3b8",
 };
 
-const edgeLabel: Record<EdgeEmphasis, string> = {
-  flow: "요청 · 이벤트",
-  hot: "지연 측정",
-  fault: "주입된 장애",
-  observe: "관측 · 진단",
-};
-
 const verdictStyle: Record<NonNullable<ScenarioResultRow["verdict"]>, string> = {
   pass: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
   fail: "border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-300",
   record: "border-line bg-panel-2 text-muted",
 };
 
-const verdictText: Record<NonNullable<ScenarioResultRow["verdict"]>, string> = {
-  pass: "통과",
-  fail: "실패",
-  record: "기록",
-};
-
-function ResultBanner({ scenario }: { scenario: Scenario }) {
+function ResultBanner({ scenario, lang }: { scenario: Scenario; lang: Lang }) {
   const { result } = scenario;
+  const s = ui[lang].topology;
   const emphasisUsed = useMemo(() => {
     const set = new Set<EdgeEmphasis>();
     scenario.edges.forEach((edge) => set.add(edge.emphasis ?? "flow"));
@@ -56,7 +45,7 @@ function ResultBanner({ scenario }: { scenario: Scenario }) {
         <FlaskConical className="h-3.5 w-3.5 text-muted" aria-hidden />
         <h3 className="text-[14px] font-semibold">{result.title}</h3>
         <span className="ml-auto text-[12px] text-muted">
-          실측
+          {s.measured}
         </span>
       </div>
 
@@ -76,7 +65,7 @@ function ResultBanner({ scenario }: { scenario: Scenario }) {
                 }}
                 aria-hidden
               />
-              {edgeLabel[emphasis]}
+              {s.edge[emphasis]}
             </span>
           ))}
         </div>
@@ -87,16 +76,16 @@ function ResultBanner({ scenario }: { scenario: Scenario }) {
           <thead>
             <tr className="border-y border-line bg-panel-2/60">
               <th className="px-4 py-1.5 text-[12px] font-medium text-muted">
-                지표
+                {s.columns.metric}
               </th>
               <th className="px-4 py-1.5 text-[12px] font-medium text-muted">
-                측정값
+                {s.columns.value}
               </th>
               <th className="hidden px-4 py-1.5 text-[12px] font-medium text-muted sm:table-cell">
-                기준
+                {s.columns.threshold}
               </th>
               <th className="px-4 py-1.5 text-[12px] font-medium text-muted">
-                판정
+                {s.columns.verdict}
               </th>
             </tr>
           </thead>
@@ -107,7 +96,7 @@ function ResultBanner({ scenario }: { scenario: Scenario }) {
                 <td className="mono px-4 py-2 text-[12px]">
                   {row.value}
                   {row.threshold ? (
-                    <span className="mt-0.5 block text-[12px] text-muted sm:hidden">기준 {row.threshold}</span>
+                    <span className="mt-0.5 block text-[12px] text-muted sm:hidden">{s.columns.threshold} {row.threshold}</span>
                   ) : null}
                 </td>
                 <td className="mono hidden px-4 py-2 text-[12px] text-muted sm:table-cell">
@@ -118,7 +107,7 @@ function ResultBanner({ scenario }: { scenario: Scenario }) {
                     <span
                       className={`inline-flex whitespace-nowrap rounded-full border px-1.5 py-0.5 text-[12px] ${verdictStyle[row.verdict]}`}
                     >
-                      {verdictText[row.verdict]}
+                      {s.verdict[row.verdict]}
                     </span>
                   ) : null}
                 </td>
@@ -131,7 +120,8 @@ function ResultBanner({ scenario }: { scenario: Scenario }) {
   );
 }
 
-export function Topology({ demo }: { demo: Demo }) {
+export function Topology({ demo, lang }: { demo: Demo; lang: Lang }) {
+  const s = ui[lang].topology;
   const [scenarioId, setScenarioId] = useState(demo.scenarios[0]?.id ?? "");
   const scenario = demo.scenarios.find((item) => item.id === scenarioId) ?? demo.scenarios[0];
 
@@ -223,13 +213,13 @@ export function Topology({ demo }: { demo: Demo }) {
       <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-[20px] font-semibold tracking-tight">
-              인터랙티브 아키텍처 토폴로지
+              {s.title}
             </h2>
         </div>
 
         <div
           role="group"
-          aria-label="시나리오 선택"
+          aria-label={s.chooseScenario}
           className="inline-flex rounded-xl border border-line bg-panel p-1"
         >
           {demo.scenarios.map((item) => {
@@ -255,7 +245,7 @@ export function Topology({ demo }: { demo: Demo }) {
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_390px] xl:items-start">
         <div className="overflow-hidden rounded-2xl border border-line bg-panel">
           {/* Below 720px the graph would shrink past legibility, so the canvas scrolls sideways instead. */}
-          <div className="scroll-slim overflow-x-auto" role="region" aria-label="아키텍처 토폴로지" tabIndex={0}>
+          <div className="scroll-slim overflow-x-auto" role="region" aria-label={s.canvas} tabIndex={0}>
           <div className="grid-bg h-[420px] w-full min-w-[720px] sm:h-[470px] xl:h-[500px]">
             <ReactFlow
               key={scenario.id}
@@ -286,7 +276,7 @@ export function Topology({ demo }: { demo: Demo }) {
 
           <div className="border-t border-line px-4 py-2.5">
             <p className="mb-1.5 text-[12px] text-muted">
-              노드 선택
+              {s.selectNode}
             </p>
             <div className="scroll-slim -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
               {scenario.nodes.map((node) => {
@@ -317,11 +307,12 @@ export function Topology({ demo }: { demo: Demo }) {
             detail={selectedComponent}
             onSelect={chooseNode}
             candidates={scenario.nodes}
+            lang={lang}
           />
         </div>
       </div>
 
-      <ResultBanner scenario={scenario} />
+      <ResultBanner scenario={scenario} lang={lang} />
     </section>
   );
 }
