@@ -70,8 +70,6 @@ export type Scenario = {
   nodes: TopologyNode[];
   edges: TopologyEdge[];
   result: {
-    /** The repository document the rows were copied from, shown next to the title. */
-    source: string;
     title: string;
     rows: ScenarioResultRow[];
   };

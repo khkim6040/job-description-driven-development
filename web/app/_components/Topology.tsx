@@ -56,7 +56,7 @@ function ResultBanner({ scenario }: { scenario: Scenario }) {
         <FlaskConical className="h-3.5 w-3.5 text-muted" aria-hidden />
         <h3 className="text-[14px] font-semibold">{result.title}</h3>
         <span className="ml-auto text-[12px] text-muted">
-          실측 · {result.source}
+          실측
         </span>
       </div>
 

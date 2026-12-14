@@ -1,7 +1,6 @@
 import type { Demo, TopologyEdge, TopologyNode } from "./types";
 
 const REPO = "reddit/messaging";
-const EXPERIMENT = `${REPO}/experiments/01-when-one-messaging-component-slows.md`;
 
 // Both scenarios draw the same request paths; only the Kafka node's emphasis and the extras differ.
 function pathNodes(prefix: string, kafkaEmphasis: TopologyNode["emphasis"]): TopologyNode[] {
@@ -204,7 +203,6 @@ export const redditMessaging: Demo = {
       sources: [
         { label: "deploy/kafka.yaml", path: `${REPO}/deploy/kafka.yaml` },
         { label: "deploy/kind.yaml", path: `${REPO}/deploy/kind.yaml` },
-        { label: "architecture.md §3", path: `${REPO}/architecture.md` },
       ],
       caveat:
         "브로커 3대에 RF 3이라 멈춘 브로커가 모든 파티션의 ISR에 들어 있다. 운영에서는 일부 파티션만 해당한다.",
@@ -343,10 +341,7 @@ export const redditMessaging: Demo = {
       role: "브로커, 컨트롤러, 서비스, k6가 모두 이 VM 하나를 나눠 쓴다.",
       stack: "Apple M4 Pro · 메모리 24GiB · Docker Desktop VM 12 vCPU / 11.67GiB · kind 노드 1개",
       jd: ["“across ~1k brokers” — 운영은 브로커마다 기계와 디스크가 따로 있다. 데모는 그 반대다."],
-      sources: [
-        { label: "experiments/01-when-one-messaging-component-slows.md", path: EXPERIMENT },
-        { label: "architecture.md §5", path: `${REPO}/architecture.md` },
-      ],
+      sources: [],
       caveat: "결함 없는 창 1–3에서부터 P1·P2를 넘었다.",
     },
   ],
@@ -366,7 +361,6 @@ export const redditMessaging: Demo = {
         { id: "b-kafka-sr", source: "b-kafka", target: "b-sr", label: "_schemas", emphasis: "observe", sourceHandle: "sb", targetHandle: "tt" },
       ],
       result: {
-        source: "experiments/01",
         title: "실험 01 실행 3 — 결함 없는 창 1 / 2 / 3",
         rows: [
           { metric: "P1 · post-service produce ack p95", value: "7.8 / 13.3 / 10.7 ms", threshold: "≤ 3 ms", verdict: "fail" },
@@ -396,7 +390,6 @@ export const redditMessaging: Demo = {
         { id: "f-canary-env", source: "f-canary", target: "f-env", label: "wake-up", emphasis: "observe", sourceHandle: "sl", targetHandle: "tr" },
       ],
       result: {
-        source: "experiments/01",
         title: "실험 01 실행 3 — 멈춤 창 4 / 7 / 10 (broker-0 · 1 · 2, 1,007–1,012ms)",
         rows: [
           { metric: "P2 · post-service produce ack p99", value: "430.2 / 439.1 / 423.0 ms", threshold: "≤ 5 ms", verdict: "fail" },

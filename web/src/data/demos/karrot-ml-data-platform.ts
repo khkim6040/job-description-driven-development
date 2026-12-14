@@ -82,8 +82,8 @@ export const karrotMlDataPlatform: Demo = {
       {
         claim: "피쳐 수",
         claimValue: "1,000+",
-        measured: "축소",
-        condition: "architecture.md §2",
+        measured: "사용자당 약 15개 필드",
+        condition: "카테고리 10 × 이벤트 유형 4",
         verdict: "reduced",
       },
       {
@@ -156,7 +156,7 @@ export const karrotMlDataPlatform: Demo = {
       quote:
         "Scalable한 백엔드 시스템 또는 Scalable한 데이터 파이프라인을 설계 및 구현 해본 경험이 있으신 분",
       implementation:
-        "바운디드 동시성(batch ≤500, Redis pool 128, 배치당 커넥션 1개), 사용자별 원자적 upsert, 쓰기 후 오프셋 커밋(at-least-once). 병목과 스케일 계산을 §10·§13에 수치로 남김.",
+        "바운디드 동시성(batch ≤500, Redis pool 128, 배치당 커넥션 1개), 사용자별 원자적 upsert, 쓰기 후 오프셋 커밋(at-least-once).",
       status: "verified",
     },
     {
@@ -171,7 +171,7 @@ export const karrotMlDataPlatform: Demo = {
       requirement: "성능·비용 지속 최적화",
       quote: "대규모 트래픽 환경에서도 안정적으로 동작할 수 있도록 성능과 비용을 지속적으로 최적화해요",
       implementation:
-        "30ms 예산을 구간별로 분해(§9)하고, 테일의 원인을 canary·cgroupstat·GC 로그로 추적. 데모의 누적 카운터와 운영의 rate() 알림 차이를 명시(§11).",
+        "30ms 예산을 구간별로 분해하고, 테일의 원인을 canary·cgroupstat·GC 로그로 추적. 데모의 누적 카운터와 운영의 rate() 알림 차이를 명시.",
       status: "verified",
     },
   ],
@@ -225,10 +225,9 @@ export const karrotMlDataPlatform: Demo = {
       sources: [
         { label: "docker-compose.yml (kafka)", path: `${REPO}/docker-compose.yml` },
         { label: "kafka/ConsumerLoop.kt", path: `${REPO}/src/pipeline/src/main/kotlin/demo/feature/kafka/ConsumerLoop.kt` },
-        { label: "architecture.md §10.2", path: `${REPO}/architecture.md` },
       ],
       caveat:
-        "브로커 재시작·리밸런스·멀티호스트 동작은 어떤 런에서도 다루지 않았다. README §6.1이 그 목록을 명시한다.",
+        "브로커 재시작·리밸런스·멀티호스트 동작은 어떤 런에서도 다루지 않았다.",
     },
     {
       id: "pipeline",
@@ -260,7 +259,6 @@ export const karrotMlDataPlatform: Demo = {
       sources: [
         { label: "kafka/EventSimulator.kt", path: `${REPO}/src/pipeline/src/main/kotlin/demo/feature/kafka/EventSimulator.kt` },
         { label: "http/StatusServer.kt", path: `${REPO}/src/pipeline/src/main/kotlin/demo/feature/http/StatusServer.kt` },
-        { label: "README.md §4 (API)", path: `${REPO}/README.md` },
       ],
       caveat: "합성 데이터 전용이다. 실제 사용자·회사 코드·수집된 내부 문서는 쓰지 않는다.",
     },
@@ -271,11 +269,10 @@ export const karrotMlDataPlatform: Demo = {
       stack: "grafana/k6:0.54.0 · k6/net/grpc · constant-arrival-rate",
       jd: [
         "“p99.9 기준 30ms 이하” — threshold를 p(99.9)<30으로 걸어, 서버가 DEGRADED를 판단하는 예산과 같은 숫자를 쓴다.",
-        "“화상 면접에서 … 시스템 설계 테스트” — 측정 방법과 테일 해석을 문서로 남겼다(README §5).",
+        "“화상 면접에서 … 시스템 설계 테스트” — 측정 방법과 테일 해석을 문서로 남겼다.",
       ],
       sources: [
         { label: "loadtest/k6-script.js", path: `${REPO}/loadtest/k6-script.js` },
-        { label: "README.md §5", path: `${REPO}/README.md` },
       ],
       caveat:
         "로드 제너레이터가 같은 Docker VM 안에 있다. 절대 수치는 모양(shape)으로 읽어야 하고, 이 데모가 100K rps를 재현했다는 뜻이 아니다.",
@@ -292,7 +289,6 @@ export const karrotMlDataPlatform: Demo = {
       sources: [
         { label: "internal/server/server.go", path: `${REPO}/src/serving/internal/server/server.go` },
         { label: "RuntimeState.kt", path: `${REPO}/src/pipeline/src/main/kotlin/demo/feature/RuntimeState.kt` },
-        { label: "architecture.md §5", path: `${REPO}/architecture.md` },
       ],
       caveat: "윈도우 집계·대시보드·이상 탐지·트레이싱은 범위 밖이다. 알림 라우팅은 Alertmanager 한 홉까지다.",
     },
@@ -307,7 +303,6 @@ export const karrotMlDataPlatform: Demo = {
       ],
       sources: [
         { label: "internal/ratelimit/ratelimit.go", path: `${REPO}/src/serving/internal/ratelimit/ratelimit.go` },
-        { label: "experiments/01-p999-when-a-dependency-slows.md", path: `${REPO}/experiments/01-p999-when-a-dependency-slows.md` },
       ],
       caveat:
         "10ms가 왜 10ms인지에 대한 정당화는 실험 파일의 열린 질문으로 남아 있다. 실패한 P2가 그 질문의 근거다.",
@@ -378,7 +373,7 @@ export const karrotMlDataPlatform: Demo = {
         { label: "experiments/01/cgroupstat/main.go", path: `${REPO}/experiments/01/cgroupstat/main.go` },
       ],
       caveat:
-        "관측 도구이지 제품 구성요소가 아니다. canary의 늦은 wake-up은 원인을 'VM이 돌리지 않았다'까지 좁혀 주지만 왜 그런지는 답하지 않고, 진단 자체의 비용은 결과와 분리하지 못했다(finding 10).",
+        "관측 도구이지 제품 구성요소가 아니다. canary의 늦은 wake-up은 원인을 'VM이 돌리지 않았다'까지 좁혀 주지만 왜 그런지는 답하지 않고, 진단 자체의 비용은 결과와 분리하지 못했다.",
     },
     {
       id: "env",
@@ -386,10 +381,7 @@ export const karrotMlDataPlatform: Demo = {
       role: "실험의 결론 절반이 이 노드에 있다. 테일은 코드가 아니라 이 환경이 만든 구간에서 나왔다.",
       stack: "Apple M4 Pro 12코어(8P+4E) · Docker Desktop 29.2.1 · VM 12 vCPU / 7.65 GiB",
       jd: ["“대규모 트래픽 환경” — 운영에서는 로드 제너레이터도 DB도 서빙 파드와 같은 박스에 두지 않는다. 데모는 그 반대다."],
-      sources: [
-        { label: "experiments/01-p999-when-a-dependency-slows.md", path: `${REPO}/experiments/01-p999-when-a-dependency-slows.md` },
-        { label: "README.md §6", path: `${REPO}/README.md` },
-      ],
+      sources: [],
       caveat:
         "이 환경의 수치는 파드 용량이 아니다. Run D의 무릎은 k6가 안에 있는 한 VM의 무릎이다.",
     },
@@ -518,7 +510,6 @@ export const karrotMlDataPlatform: Demo = {
         },
       ],
       result: {
-        source: "README §6",
         title: "Run C — Compose 스택 그대로, 2분",
         rows: [
           { metric: "GetFeatures p99.9 (k6 end-to-end)", value: "9.26 ms", threshold: "≤ 30 ms", verdict: "pass" },
@@ -679,7 +670,6 @@ export const karrotMlDataPlatform: Demo = {
         },
       ],
       result: {
-        source: "experiments/01",
         title: "실험 01 — 2,000 rps, 10개 1분 창 (100641Z)",
         rows: [
           { metric: "P1 · GetFeatures p99.9 (창별)", value: "4·5·6·7창 55.41 / 65.15 / 41.67 / 34.42 ms", threshold: "≤ 30 ms", verdict: "fail" },

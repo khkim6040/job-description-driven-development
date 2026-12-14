@@ -88,6 +88,7 @@ export function Inspector({
           </div>
         ) : null}
 
+        {detail.sources.length > 0 ? (
         <section>
           <SectionTitle icon={Code2}>
             관련 소스 코드
@@ -115,6 +116,7 @@ export function Inspector({
             ))}
           </ul>
         </section>
+        ) : null}
       </div>
     </aside>
   );
