@@ -242,7 +242,7 @@ export const redditMessaging: Demo = {
       name: "ml-features",
       role: "post-events를 읽는 Java 컨슈머 그룹. 이 구성의 유일한 JVM 컨슈머다",
       stack: "Java · kafka-clients 4.4.0 · 힙 192MiB",
-      jd: ["“our biggest users (ML/AI/Search)” — ML 자리의 플랫폼 사용자.", "“Golang, Python, C++, Java”"],
+      jd: ["“our biggest users (ML/AI/Search)” — ML 자리의 플랫폼 사용자", "“Golang, Python, C++, Java”"],
       caveat: "실제 피쳐 작업은 없다. lag는 목표 없이 기록만 했다",
     },
     {
