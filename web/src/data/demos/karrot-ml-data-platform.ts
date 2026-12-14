@@ -19,7 +19,6 @@ const missCause =
  */
 export const karrotMlDataPlatform: Demo = {
   slug: "karrot-ml-data-platform",
-  repoDir: REPO,
   order: 1,
   company: "당근 (Karrot)",
   logo: "/logos/karrot.svg",
@@ -714,31 +713,5 @@ export const karrotMlDataPlatform: Demo = {
         "운영화 과제: DynamoDB 원본 + Redis cache-aside · 스키마 레지스트리 · 재시도 예산 · 로드셰딩 · CI의 p99.9 신호.",
       ],
     },
-  ],
-
-  reproduce: [
-    {
-      label: "Compose 스택 (Kafka + Redis + Kotlin + Go)",
-      code: "cd karrot/ml-data-platform\ndocker compose up -d --build && docker compose ps\ncurl -s localhost:8080/metrics | jq '{status, pipeline, single: .serving.single}'",
-    },
-    {
-      label: "k6로 30ms 예산 확인",
-      code: "docker compose --profile loadtest run --rm feature-seed\ndocker compose --profile loadtest run --rm k6\n# 또는: k6 run -e SINGLE_RPS=2000 -e BATCH_RPS=40 -e DURATION=5m loadtest/k6-script.js",
-    },
-    {
-      label: "실험 01 (DynamoDB Local + 장애 주입 + 알림)",
-      code: "python3 experiments/01/run.py\npython3 experiments/01/run.py --no-faults --windows 1   # 하네스 스모크",
-    },
-  ],
-
-  layout: [
-    { path: "jd.md", what: "공고 원문·출처·아카이브 날짜(2026-12-06)와 스택 추출" },
-    { path: "README.md", what: "실행법, API, k6 사용법, 측정 런 A–E" },
-    { path: "architecture.md", what: "스펙↔로컬 매핑, 30ms 예산 분해, 병목·용량·결정 표" },
-    { path: "docker-compose.yml", what: "Kafka·Redis·pipeline·serving + optional seed/k6/DynamoDB Local" },
-    { path: "src/serving/", what: "Go: cmd/server, proto, store(Redis·DynamoDB), ratelimit, telemetry" },
-    { path: "src/pipeline/", what: "Kotlin: kafka, aggregate, pipeline, http + Lua 스크립트" },
-    { path: "loadtest/k6-script.js", what: "gRPC 시나리오 2개, p(99.9)<30 threshold" },
-    { path: "experiments/01-p999-when-a-dependency-slows.md", what: "실험 01 전체 기록: 예측 → 반증 → 결과 → 진단 → 회고" },
   ],
 };

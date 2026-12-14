@@ -109,8 +109,6 @@ export type JdRow = {
 
 export type Demo = {
   slug: string;
-  /** The demo's directory from the repository root, e.g. `karrot/ml-data-platform`. */
-  repoDir: string;
   order: number;
   company: string;
   /** Path under `public/`, shown on the index card. */
@@ -132,6 +130,4 @@ export type Demo = {
   scenarios: Scenario[];
   /** What the demo did not reproduce or answer; closes the page. */
   open: NoteBlock[];
-  reproduce: { label: string; code: string }[];
-  layout: { path: string; what: string }[];
 };

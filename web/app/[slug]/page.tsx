@@ -6,7 +6,6 @@ import { Footer } from "../_components/Footer";
 import { Header } from "../_components/Header";
 import { JdMapping } from "../_components/JdMapping";
 import { NoteSection } from "../_components/NoteSection";
-import { Reproduce } from "../_components/Reproduce";
 import { Topology } from "../_components/Topology";
 import { demos, getDemo } from "@/src/data/demos";
 
@@ -36,7 +35,6 @@ export default async function DemoPage({ params }: Props) {
         <JdMapping demo={demo} />
         <hr className="mt-20 border-line" />
         <Topology demo={demo} />
-        <Reproduce demo={demo} />
         <NoteSection id="open" title="아직 답하지 못한 것" blocks={demo.open} />
       </main>
       <Footer archived={demo.archived} />

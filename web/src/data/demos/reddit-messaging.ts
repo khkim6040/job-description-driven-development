@@ -45,13 +45,11 @@ function pathEdges(prefix: string): TopologyEdge[] {
  *
  * Every figure below is copied from a file in this repository:
  *   jd.md (posting claims), architecture.md (mapping, sizing),
- *   experiments/01-when-one-messaging-component-slows.md (scope, settings, run 3 results),
- *   experiments/01/run.py (reproduce commands).
+ *   experiments/01-when-one-messaging-component-slows.md (scope, settings, run 3 results).
  * The experiment's retro is not written yet, so the page quotes none.
  */
 export const redditMessaging: Demo = {
   slug: "reddit-messaging",
-  repoDir: REPO,
   order: 2,
   company: "Reddit",
   logo: "/logos/reddit.svg",
@@ -440,31 +438,5 @@ export const redditMessaging: Demo = {
         "실험 01의 회고는 아직 쓰지 않았다.",
       ],
     },
-  ],
-
-  reproduce: [
-    {
-      label: "클러스터 · Kafka · 서비스 (kind + Strimzi)",
-      code: "cd reddit/messaging\npython3 experiments/01/run.py up",
-    },
-    {
-      label: "실험 01 (약 16분)",
-      code: "python3 experiments/01/run.py run\npython3 experiments/01/run.py run --windows 1 --no-faults   # 하네스 스모크",
-    },
-    {
-      label: "정리",
-      code: "kind delete cluster --name reddit-messaging",
-    },
-  ],
-
-  layout: [
-    { path: "jd.md", what: "공고 원문·출처·아카이브 날짜(2026-12-06)" },
-    { path: "architecture.md", what: "공개 자료로 본 운영 시스템, 스펙↔로컬 매핑, 메모리 추정, 출처" },
-    { path: "proto/", what: "PostEvent·AnalyticsEvent 스키마와 feed-service ↔ event-collector gRPC 계약" },
-    { path: "src/go/", what: "Go 서비스 5개: post-service, feed-service, event-collector, search-indexer, analytics-sink" },
-    { path: "src/java/ml-features/", what: "post-events를 읽는 Java 컨슈머 그룹" },
-    { path: "deploy/", what: "kind, Strimzi Kafka, Schema Registry, 서비스, Prometheus" },
-    { path: "experiments/01/", what: "run.py, analyze.py, k6.js, canary, 실행별 결과(runs/)" },
-    { path: "experiments/01-when-one-messaging-component-slows.md", what: "실험 01 전체 기록: 가정 → 예측 → 반례 → 범위 → 결과" },
   ],
 };
