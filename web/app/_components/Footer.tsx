@@ -10,9 +10,6 @@ export function Footer({ archived }: { archived?: string }) {
             <p className="mono text-[12px] uppercase tracking-[0.18em] text-muted">
               JDDD Architecture · Job-Description-Driven Development
             </p>
-            <p className="mt-2 text-[12px] leading-relaxed text-muted">
-              독립적인 학습 작업이며, 공고를 참조한 회사와 제휴·보증 관계가 없습니다.
-            </p>
           </div>
           <div className="mono flex flex-col gap-2 text-[12px] text-muted">
             <a
