@@ -53,7 +53,7 @@ src/data/demos/
 
 1. Create `src/data/demos/<company>-<system>.ts` exporting a `Demo`.
 2. Add it to the `demos` array in `index.ts`.
-3. Nothing else changes: the catalog rail, scenario tabs, topology, inspector and notes all
+3. Nothing else changes: the catalog rail, scenario tabs, topology and inspector all
    render from that file. Order is controlled by `Demo.order`.
 
 Each demo file carries its own scenarios (`nodes`, `edges` with handle ids `sr`/`sl`/`sb` for
@@ -72,7 +72,7 @@ invented for presentation, including the parts where the demo misses the posting
 
 | Path | Contents |
 | --- | --- |
-| `app/page.tsx` | Page composition: summary → claim vs measured → experiment question → JD mapping → topology → notes → reproduce → open questions → catalog (shown once there are two demos) |
+| `app/page.tsx` | Page composition: summary with path strip → claim vs measured → experiment question → JD mapping → topology → reproduce → open questions → catalog (shown once there are two demos) |
 | `app/_components/` | Section components; `Topology.tsx` + `ServiceNode.tsx` + `Inspector.tsx` are the client-side diagram |
 | `app/globals.css` | Theme tokens (light/dark), the canvas grid, React Flow skin |
 | `src/data/demos/` | Demo data — the only place content lives |
