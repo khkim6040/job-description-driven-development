@@ -36,10 +36,6 @@ export function Header() {
           </span>
         </Link>
 
-        <p className="ml-6 hidden max-w-[520px] text-[14px] leading-snug text-muted xl:block">
-          JD의 문제를 실제 아키텍처와 실험으로 증명하는 백엔드 포트폴리오
-        </p>
-
         <div className="ml-auto flex items-center gap-2">
           <a
             href={REPO_URL}
