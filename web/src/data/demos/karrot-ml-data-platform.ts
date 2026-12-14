@@ -1,7 +1,5 @@
 import type { Demo, NoteBlock } from "./types";
 
-const REPO = "karrot/ml-data-platform";
-
 // Shared by the always-visible lead block and the places these sentences first appeared.
 const experimentQuestion: NoteBlock = { kind: "quote", text: "각 컴포넌트의 지연이 클 때 어떻게 처리하기에 p99.9를 30ms 이내로 유지할 수 있는가?" };
 const retroQuote: NoteBlock = { kind: "quote", text: "Redis만 느려지는 연출된 장애에서는 fail-closed로 p99.9가 보장되었다. 그러나 다른 인프라(현재 구성에서는 VM)에 예상치 못한 문제가 생기면 fail-closed여도 p99.9 SLO를 보장하지 못할 수 있다." };
@@ -186,12 +184,6 @@ export const karrotMlDataPlatform: Demo = {
         "“초당 100K+ 대용량 트래픽을 p99.9 기준 30ms 이하로” — 이 수치가 API 계약을 정한다: 요청당 최대 1회 조회, 서버 내 팬아웃 없음.",
         "“Go, gRPC, Redis …” — 서빙은 공고가 말한 Go+gRPC로, 상태는 Redis에만 둔다.",
       ],
-      sources: [
-        { label: "cmd/server/main.go", path: `${REPO}/src/serving/cmd/server/main.go` },
-        { label: "internal/server/server.go", path: `${REPO}/src/serving/internal/server/server.go` },
-        { label: "proto/feature_store.proto", path: `${REPO}/src/serving/proto/feature_store.proto` },
-        { label: "internal/telemetry/telemetry.go", path: `${REPO}/src/serving/internal/telemetry/telemetry.go` },
-      ],
       caveat:
         "100K rps는 이 데모가 재현하지 못한다. Run D의 무릎(~40K/s, ~3.5코어)에서 절반을 헤드룸으로 두면 5–10 파드가 필요하다는 것은 추정이다.",
     },
@@ -203,12 +195,6 @@ export const karrotMlDataPlatform: Demo = {
       jd: [
         "“Redis” — 공고 스택에 이름이 있고, 30ms 예산에서 유일한 원격 의존성이다.",
         "“1,000개가 넘는 피쳐” — 전부를 요청마다 읽지 않는다는 결정이 저장 모델을 정한다.",
-      ],
-      sources: [
-        { label: "internal/store/store.go", path: `${REPO}/src/serving/internal/store/store.go` },
-        { label: "lua/feature_upsert.lua", path: `${REPO}/src/pipeline/src/main/resources/lua/feature_upsert.lua` },
-        { label: "pipeline/RedisFeatureWriter.kt", path: `${REPO}/src/pipeline/src/main/kotlin/demo/feature/pipeline/RedisFeatureWriter.kt` },
-        { label: "docker-compose.yml (redis)", path: `${REPO}/docker-compose.yml` },
       ],
       caveat:
         "Redis가 유일한 사본이다. 실험 01은 Redis를 캐시가 아니라 rate limiter로 쓰고 피쳐 스토어는 DynamoDB Local로 옮겼으므로, 30ms 예산에서 Redis 정지의 영향을 잰 것은 rate limiter 쪽이다.",
@@ -222,10 +208,6 @@ export const karrotMlDataPlatform: Demo = {
         "“Kafka, GCP Pub/Sub에서 100+개의 이벤트 스트림” — 100+ 스트림의 로컬 대역은 토픽 1개, 6 파티션이다.",
         "“준 실시간 수집” — 배치가 아니라 이벤트가 도착하는 대로 피쳐에 반영한다.",
       ],
-      sources: [
-        { label: "docker-compose.yml (kafka)", path: `${REPO}/docker-compose.yml` },
-        { label: "kafka/ConsumerLoop.kt", path: `${REPO}/src/pipeline/src/main/kotlin/demo/feature/kafka/ConsumerLoop.kt` },
-      ],
       caveat:
         "브로커 재시작·리밸런스·멀티호스트 동작은 어떤 런에서도 다루지 않았다.",
     },
@@ -237,12 +219,6 @@ export const karrotMlDataPlatform: Demo = {
       jd: [
         "“Kotlin, Python, Apache Beam, GCP Dataflow” — 스트리밍 파이프라인의 Kotlin 쪽을 재현하고, Beam/Dataflow는 인프로세스 fold로 대체했다.",
         "“Data Quality 모니터링 시스템을 구축” — 분류 결과와 지연을 매 배치마다 계수한다.",
-      ],
-      sources: [
-        { label: "BatchProcessor.kt", path: `${REPO}/src/pipeline/src/main/kotlin/demo/feature/pipeline/BatchProcessor.kt` },
-        { label: "EventClassifier.kt", path: `${REPO}/src/pipeline/src/main/kotlin/demo/feature/aggregate/EventClassifier.kt` },
-        { label: "FeatureAggregator.kt", path: `${REPO}/src/pipeline/src/main/kotlin/demo/feature/aggregate/FeatureAggregator.kt` },
-        { label: "Main.kt", path: `${REPO}/src/pipeline/src/main/kotlin/demo/feature/Main.kt` },
       ],
       caveat:
         "500레코드 poll(사용자 ~380명, EVALSHA ~380회 ≈ 10–20ms)은 추정이다. 300 events/s에서는 poll이 ~30 사용자라 Compose 런에서 500레코드 poll이 나온 적이 없다.",
@@ -256,10 +232,6 @@ export const karrotMlDataPlatform: Demo = {
         "“여러 서비스의 데이터를 스트림으로 준 실시간 수집” — 업스트림이 없으므로 합성 트래픽이 그 자리를 대신한다.",
         "“100+ 이벤트 스트림” — 스트림 수 대신 이벤트 계약(eventId, userId, itemId, category, type, position, eventTime)을 고정했다.",
       ],
-      sources: [
-        { label: "kafka/EventSimulator.kt", path: `${REPO}/src/pipeline/src/main/kotlin/demo/feature/kafka/EventSimulator.kt` },
-        { label: "http/StatusServer.kt", path: `${REPO}/src/pipeline/src/main/kotlin/demo/feature/http/StatusServer.kt` },
-      ],
       caveat: "합성 데이터 전용이다. 실제 사용자·회사 코드·수집된 내부 문서는 쓰지 않는다.",
     },
     {
@@ -270,9 +242,6 @@ export const karrotMlDataPlatform: Demo = {
       jd: [
         "“p99.9 기준 30ms 이하” — threshold를 p(99.9)<30으로 걸어, 서버가 DEGRADED를 판단하는 예산과 같은 숫자를 쓴다.",
         "“화상 면접에서 … 시스템 설계 테스트” — 측정 방법과 테일 해석을 문서로 남겼다.",
-      ],
-      sources: [
-        { label: "loadtest/k6-script.js", path: `${REPO}/loadtest/k6-script.js` },
       ],
       caveat:
         "로드 제너레이터가 같은 Docker VM 안에 있다. 절대 수치는 모양(shape)으로 읽어야 하고, 이 데모가 100K rps를 재현했다는 뜻이 아니다.",
@@ -286,10 +255,6 @@ export const karrotMlDataPlatform: Demo = {
         "“추천 품질과 데이터 품질을 더 잘 관찰할 수 있도록 Data Quality 모니터링 시스템을 구축해요”",
         "“성능과 비용을 지속적으로 최적화” — 무엇이 느린지 답하려면 데이터가 도착하는지·유효한지·신선한지·서빙이 느린지를 한 화면에서 봐야 한다.",
       ],
-      sources: [
-        { label: "internal/server/server.go", path: `${REPO}/src/serving/internal/server/server.go` },
-        { label: "RuntimeState.kt", path: `${REPO}/src/pipeline/src/main/kotlin/demo/feature/RuntimeState.kt` },
-      ],
       caveat: "윈도우 집계·대시보드·이상 탐지·트레이싱은 범위 밖이다. 알림 라우팅은 Alertmanager 한 홉까지다.",
     },
     {
@@ -300,9 +265,6 @@ export const karrotMlDataPlatform: Demo = {
       jd: [
         "“대규모 트래픽 환경에서도 안정적으로 동작” — 느린 의존성 하나가 뒷단 전체 부하로 번지지 않게 하는 장치.",
         "“필요한 동료들과 협업” — 예산 키를 호출 서비스 단위로 두어, 한 서비스의 폭주가 다른 서비스의 몫을 먹지 않게 했다(x-caller-id).",
-      ],
-      sources: [
-        { label: "internal/ratelimit/ratelimit.go", path: `${REPO}/src/serving/internal/ratelimit/ratelimit.go` },
       ],
       caveat:
         "10ms가 왜 10ms인지에 대한 정당화는 실험 파일의 열린 질문으로 남아 있다. 실패한 P2가 그 질문의 근거다.",
@@ -316,11 +278,6 @@ export const karrotMlDataPlatform: Demo = {
         "“AWS DynamoDB” — 공고 스택의 durable store. 실험 01은 서빙 읽기 경로를 이쪽으로 옮겨 테일을 다시 쟀다.",
         "“성능과 비용을 지속적으로 최적화” — 저장소를 바꾸면 30ms 예산이 어떻게 달라지는지가 그 질문이다.",
       ],
-      sources: [
-        { label: "internal/store/dynamo.go", path: `${REPO}/src/serving/internal/store/dynamo.go` },
-        { label: "cmd/seed/main.go", path: `${REPO}/src/serving/cmd/seed/main.go` },
-        { label: "experiments/01/compose.yml", path: `${REPO}/experiments/01/compose.yml` },
-      ],
       caveat:
         "DynamoDB Local은 SQLite 위의 Java 앱이다. 지연이 DynamoDB를 '대표'하지 않고 '대신'할 뿐이며, 스로틀링·리전 왕복·온디맨드 용량 흡수는 재현되지 않는다.",
     },
@@ -332,10 +289,6 @@ export const karrotMlDataPlatform: Demo = {
       jd: [
         "“Data Quality 모니터링 시스템을 구축” — 데이터 품질(DEGRADED)과 가용성(거절)을 같은 파이프라인에서 관찰.",
       ],
-      sources: [
-        { label: "experiments/01/prometheus.yml", path: `${REPO}/experiments/01/prometheus.yml` },
-        { label: "experiments/01/alerts.yml", path: `${REPO}/experiments/01/alerts.yml` },
-      ],
       caveat: "대시보드·트레이싱·윈도우 집계는 없다. 알림 규칙은 한 개다.",
     },
     {
@@ -344,7 +297,6 @@ export const karrotMlDataPlatform: Demo = {
       role: "알림이 도착한 시각을 재기 위한 종착점. 수신자는 연결하지 않았다.",
       stack: "prom/alertmanager:v0.28.0 · group_wait 0s · receiver none",
       jd: ["“Data Quality 모니터링 시스템” — 감지에서 통보까지의 시간을 측정 대상으로 삼았다."],
-      sources: [{ label: "experiments/01/alertmanager.yml", path: `${REPO}/experiments/01/alertmanager.yml` }],
       caveat: "감지 지연의 하한은 스크레이프 1회 + 평가 1회(≤10s)다. 수신자·에스컬레이션은 없다.",
     },
     {
@@ -353,10 +305,6 @@ export const karrotMlDataPlatform: Demo = {
       role: "호스트에서 Redis에 90ms stall을, 한 창에서는 30초 pause를 건다. 실험의 독립 변수.",
       stack: "Python 3 · docker compose exec / pause · DEBUG SLEEP",
       jd: ["“각 컴포넌트의 지연이 클 때 p99.9를 어떻게 지키는가” — 실험 01의 질문을 실행 가능한 형태로 만든 부분."],
-      sources: [
-        { label: "experiments/01/run.py", path: `${REPO}/experiments/01/run.py` },
-        { label: "experiments/01/analyze.py", path: `${REPO}/experiments/01/analyze.py` },
-      ],
       caveat: "호스트에서 docker compose exec/pause로 주입하므로 시작 시각에 ~100ms의 불확실성이 있다.",
     },
     {
@@ -368,10 +316,6 @@ export const karrotMlDataPlatform: Demo = {
         "“탄탄한 Computer Science 기본기를 바탕으로 엔지니어링 문제를 잘 풀어내는 능력” — 테일의 원인을 코드 밖에서 찾는 일.",
         "“성능과 비용을 지속적으로 최적화” — 어느 컨테이너가 병목인지, 아니면 호스트가 병목인지 가르는 도구가 먼저다.",
       ],
-      sources: [
-        { label: "experiments/01/canary/main.go", path: `${REPO}/experiments/01/canary/main.go` },
-        { label: "experiments/01/cgroupstat/main.go", path: `${REPO}/experiments/01/cgroupstat/main.go` },
-      ],
       caveat:
         "관측 도구이지 제품 구성요소가 아니다. canary의 늦은 wake-up은 원인을 'VM이 돌리지 않았다'까지 좁혀 주지만 왜 그런지는 답하지 않고, 진단 자체의 비용은 결과와 분리하지 못했다.",
     },
@@ -381,7 +325,6 @@ export const karrotMlDataPlatform: Demo = {
       role: "실험의 결론 절반이 이 노드에 있다. 테일은 코드가 아니라 이 환경이 만든 구간에서 나왔다.",
       stack: "Apple M4 Pro 12코어(8P+4E) · Docker Desktop 29.2.1 · VM 12 vCPU / 7.65 GiB",
       jd: ["“대규모 트래픽 환경” — 운영에서는 로드 제너레이터도 DB도 서빙 파드와 같은 박스에 두지 않는다. 데모는 그 반대다."],
-      sources: [],
       caveat:
         "이 환경의 수치는 파드 용량이 아니다. Run D의 무릎은 k6가 안에 있는 한 VM의 무릎이다.",
     },

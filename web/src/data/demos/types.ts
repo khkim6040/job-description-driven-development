@@ -75,12 +75,6 @@ export type Scenario = {
   };
 };
 
-export type SourceLink = {
-  label: string;
-  /** Path from the repository root. Files link to /blob, directories to /tree. */
-  path: string;
-};
-
 export type ComponentDetail = {
   id: string;
   name: string;
@@ -88,7 +82,6 @@ export type ComponentDetail = {
   stack: string;
   /** The JD requirement this node answers, quoted or paraphrased from jd.md. */
   jd: string[];
-  sources: SourceLink[];
   /** What this node does not prove, or which experiment never touched it. */
   caveat?: string;
 };
