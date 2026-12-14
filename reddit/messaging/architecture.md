@@ -2,8 +2,8 @@
 
 This note maps the messaging layer described in [jd.md](jd.md) to the local system that the
 experiments in [`experiments/`](experiments/) run against. The topology was agreed in
-[experiment 01](experiments/01-when-one-messaging-component-slows.md) on 2026-12-07. Nothing is
-implemented yet.
+[experiment 01](experiments/01-when-one-messaging-component-slows.md) on 2026-12-07 and is
+implemented in [`src/`](src/), [`proto/`](proto/) and [`deploy/`](deploy/).
 
 Every production fact below is quoted from the posting or from Reddit's public engineering
 writing, with a source key from §6. Anything else is marked as an estimate or an inference.
@@ -129,7 +129,8 @@ experiment's Scope section.
 | kafka-producer-perf-test (JVM), k6 | ~0.6 GiB |
 | **Total** | **~10.5 GiB of 11.67 GiB** |
 
-These are estimates; the first no-fault run replaces them with measurements. The Docker VM was
+These are estimates; per-component usage has not been measured. In experiment 01 the pods'
+memory requests added up to 10,050 MiB of the node's 11.67 GiB. The Docker VM was
 raised from 7.65 GiB to 12 GiB (11.67 GiB usable) on 2026-12-07. The host has 24 GiB.
 
 ## 6. Sources
