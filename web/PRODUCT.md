@@ -48,10 +48,12 @@ posting claims — including where the demo misses.
 - **Binding (confirmed): every number on the page is copied from a file in this repository** —
   `jd.md`, the demo `README.md`, `experiments/`, `architecture.md` — and estimates are labelled
   as estimates. Nothing is invented for presentation.
-- Current page: summary with the serving and ingest path strip → claim versus measured (measured
+- Index (decided 2026-12-14): the root page is a card per demo showing the company logo and the
+  position; each card opens the demo at `/<slug>`.
+- Demo page: summary with the serving and ingest path strip → claim versus measured (measured
   rows first) → the experiment's question → JD mapping (requirement and implementation) → rule →
   topology with scenario tabs, component inspector and result table → reproduce commands and
-  folder layout → open questions. The demo catalog appears only when there is more than one demo.
+  folder layout → open questions.
 - Core only (decided 2026-12-14): the page carries no explanatory prose, measurement-condition
   sentences, evidence column, decision rationale or experiment notes. Those live in the
   repository — `README.md`, `architecture.md`, `experiments/` — which the inspector's source links
@@ -63,8 +65,7 @@ posting claims — including where the demo misses.
 - Current state, not confirmed as binding: Korean UI copy with posting quotes left in the
   original language; fully static build with no environment variables; failed experiments shown
   as failures; light and dark themes.
-- Only `karrot/ml-data-platform` is on the site. `reddit/` exists in the repository and is not
-  yet a demo page.
+- `karrot/ml-data-platform` and `reddit/messaging` are on the site.
 
 ## Brand Commitments
 

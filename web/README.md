@@ -5,7 +5,9 @@ the JD's own numbers, a mapping table from each requirement to the implementatio
 an interactive architecture topology built from `docker-compose.yml` and `architecture.md`, and
 the measured results from `experiments/`.
 
-Demo 01 is [`karrot/ml-data-platform`](../karrot/ml-data-platform/).
+Demo 01 is [`karrot/ml-data-platform`](../karrot/ml-data-platform/); demo 02 is
+[`reddit/messaging`](../reddit/messaging/). The root page lists them as cards (company logo and
+position); each demo lives at `/<slug>`.
 
 ## Stack
 
@@ -48,13 +50,15 @@ The page reads a catalog, not hard-coded content:
 src/data/demos/
 ├── types.ts                    # Demo, Scenario, ComponentDetail, NoteBlock, …
 ├── index.ts                    # the catalog: add your demo here
-└── karrot-ml-data-platform.ts  # demo 01
+├── karrot-ml-data-platform.ts  # demo 01
+└── reddit-messaging.ts         # demo 02
 ```
 
 1. Create `src/data/demos/<company>-<system>.ts` exporting a `Demo`.
 2. Add it to the `demos` array in `index.ts`.
-3. Nothing else changes: the catalog rail, scenario tabs, topology and inspector all
-   render from that file. Order is controlled by `Demo.order`.
+3. Put the company logo in `public/logos/` and point `Demo.logo` at it.
+4. Nothing else changes: the index card, the `/<slug>` route, scenario tabs, topology and
+   inspector all render from that file. Order is controlled by `Demo.order`.
 
 Each demo file carries its own scenarios (`nodes`, `edges` with handle ids `sr`/`sl`/`sb` for
 source and `tl`/`tr`/`tt` for target), the component inspector content, the note tabs and the
@@ -72,8 +76,10 @@ invented for presentation, including the parts where the demo misses the posting
 
 | Path | Contents |
 | --- | --- |
-| `app/page.tsx` | Page composition: summary with path strip → claim vs measured → experiment question → JD mapping → topology → reproduce → open questions → catalog (shown once there are two demos) |
+| `app/page.tsx` | Index: one card per demo with the company logo and position |
+| `app/[slug]/page.tsx` | Demo page composition: summary with path strip → claim vs measured → experiment question → JD mapping → topology → reproduce → open questions |
 | `app/_components/` | Section components; `Topology.tsx` + `ServiceNode.tsx` + `Inspector.tsx` are the client-side diagram |
 | `app/globals.css` | Theme tokens (light/dark), the canvas grid, React Flow skin |
 | `src/data/demos/` | Demo data — the only place content lives |
+| `public/logos/` | Company logos for the index cards |
 | `lib/repo.ts` | GitHub links for source-code shortcuts (`/blob` for files, `/tree` for directories) |
