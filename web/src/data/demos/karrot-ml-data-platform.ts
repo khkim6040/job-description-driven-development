@@ -23,7 +23,7 @@ export const karrotMlDataPlatform: Demo = {
   postingUrl: "https://about.daangn.com/jobs/6652141003/",
   archived: "2026-12-06",
   summary:
-    "공고의 수치를 사양으로 삼아 서빙(Go+gRPC)과 수집(Kotlin+Kafka) 경로를 다시 만들고, 30ms 예산이 어디서 깨지는지 측정했습니다.",
+    "공고의 수치를 사양으로 삼아 서빙(Go+gRPC)과 수집(Kotlin+Kafka) 경로를 다시 만들고, 30ms 한도가 어디서 깨지는지 측정했습니다.",
 
   stack: [
     {
@@ -169,7 +169,7 @@ export const karrotMlDataPlatform: Demo = {
       requirement: "성능·비용 지속 최적화",
       quote: "대규모 트래픽 환경에서도 안정적으로 동작할 수 있도록 성능과 비용을 지속적으로 최적화해요",
       implementation:
-        "30ms 예산을 구간별로 분해하고, 테일의 원인을 canary·cgroupstat·GC 로그로 추적",
+        "30ms 한도를 구간별로 분해하고, 테일의 원인을 canary·cgroupstat·GC 로그로 추적",
       status: "verified",
     },
   ],
@@ -193,11 +193,11 @@ export const karrotMlDataPlatform: Demo = {
       role: "사용자별 서빙 프로젝션. 쓰기는 Kotlin이 Lua로, 읽기는 Go가 HGETALL로",
       stack: "Redis 7.4 · maxmemory 512mb · allkeys-lru · 영속화 없음",
       jd: [
-        "“Redis” — 공고 스택에 이름이 있고, 30ms 예산에서 유일한 원격 의존성임",
+        "“Redis” — 공고 스택에 이름이 있고, 30ms 한도에서 유일한 원격 의존성임",
         "“1,000개가 넘는 피쳐” — 전부를 요청마다 읽지 않는다는 결정이 저장 모델을 정함",
       ],
       caveat:
-        "Redis가 유일한 사본임. 장애 실험에서는 Redis를 캐시가 아니라 rate limiter로 쓰고 피쳐 스토어는 DynamoDB Local로 옮겼으므로, 30ms 예산에서 Redis 정지의 영향을 잰 것은 rate limiter 쪽임",
+        "Redis가 유일한 사본임. 장애 실험에서는 Redis를 캐시가 아니라 rate limiter로 쓰고 피쳐 스토어는 DynamoDB Local로 옮겼으므로, 30ms 한도에서 Redis 정지의 영향을 잰 것은 rate limiter 쪽임",
     },
     {
       id: "kafka",
@@ -240,7 +240,7 @@ export const karrotMlDataPlatform: Demo = {
       role: "공고의 SLA를 측정 가능한 계약으로 옮긴 클라이언트. 시나리오 2개(피드 요청당 1회, 후보 페이지당 1회)",
       stack: "grafana/k6:0.54.0 · k6/net/grpc · constant-arrival-rate",
       jd: [
-        "“p99.9 기준 30ms 이하” — threshold를 p(99.9)<30으로 걸어, 서버가 DEGRADED를 판단하는 예산과 같은 숫자를 씀",
+        "“p99.9 기준 30ms 이하” — threshold를 p(99.9)<30으로 걸어, 서버가 DEGRADED를 판단하는 한도와 같은 숫자를 씀",
         "“화상 면접에서 … 시스템 설계 테스트” — 측정 방법과 테일 해석을 문서로 남겼음",
       ],
       caveat:
@@ -276,7 +276,7 @@ export const karrotMlDataPlatform: Demo = {
       stack: "amazon/dynamodb-local:2.6.1 · -inMemory -sharedDb · aws-sdk-go-v2 · 테이블 user_features",
       jd: [
         "“AWS DynamoDB” — 공고 스택의 durable store. 장애 실험은 서빙 읽기 경로를 이쪽으로 옮겨 테일을 다시 쟀음",
-        "“성능과 비용을 지속적으로 최적화” — 저장소를 바꾸면 30ms 예산이 어떻게 달라지는지가 그 질문임",
+        "“성능과 비용을 지속적으로 최적화” — 저장소를 바꾸면 30ms 한도가 어떻게 달라지는지가 그 질문임",
       ],
       caveat:
         "DynamoDB Local은 SQLite 위의 Java 앱임. 지연이 DynamoDB를 '대표'하지 않고 '대신'할 뿐이며, 스로틀링·리전 왕복·온디맨드 용량 흡수는 재현되지 않음",
