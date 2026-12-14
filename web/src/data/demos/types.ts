@@ -70,17 +70,9 @@ export type Scenario = {
   nodes: TopologyNode[];
   edges: TopologyEdge[];
   result: {
-    /** The repository document the rows were copied from, shown next to the title. */
-    source: string;
     title: string;
     rows: ScenarioResultRow[];
   };
-};
-
-export type SourceLink = {
-  label: string;
-  /** Path from the repository root. Files link to /blob, directories to /tree. */
-  path: string;
 };
 
 export type ComponentDetail = {
@@ -90,7 +82,6 @@ export type ComponentDetail = {
   stack: string;
   /** The JD requirement this node answers, quoted or paraphrased from jd.md. */
   jd: string[];
-  sources: SourceLink[];
   /** What this node does not prove, or which experiment never touched it. */
   caveat?: string;
 };
@@ -98,7 +89,7 @@ export type ComponentDetail = {
 export type NoteBlock =
   | { kind: "p"; text: string }
   | { kind: "bullets"; items: string[] }
-  | { kind: "quote"; text: string; cite?: string };
+  | { kind: "quote"; text: string };
 
 export type JdRow = {
   requirement: string;
@@ -111,6 +102,8 @@ export type Demo = {
   slug: string;
   order: number;
   company: string;
+  /** Path under `public/`, shown on the index card. */
+  logo: string;
   role: string;
   team: string;
   postingUrl: string;
@@ -128,6 +121,4 @@ export type Demo = {
   scenarios: Scenario[];
   /** What the demo did not reproduce or answer; closes the page. */
   open: NoteBlock[];
-  reproduce: { label: string; code: string }[];
-  layout: { path: string; what: string }[];
 };

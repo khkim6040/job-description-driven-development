@@ -27,8 +27,8 @@ a failed experiment they want the author to explain. (Confirmed, 2026-12-13.)
 
 Handoff (decided 2026-12-13): one page, two depths. The recruiter reads the top — summary with the
 two request paths, claim versus measured, the experiment's question, the mapping table — and
-forwards the same link; the technical interviewer continues below a rule into the topology, the
-reproduce steps and the open questions.
+forwards the same link; the technical interviewer continues below a rule into the topology and
+the open questions.
 
 ## Positioning
 
@@ -48,14 +48,18 @@ posting claims — including where the demo misses.
 - **Binding (confirmed): every number on the page is copied from a file in this repository** —
   `jd.md`, the demo `README.md`, `experiments/`, `architecture.md` — and estimates are labelled
   as estimates. Nothing is invented for presentation.
-- Current page: summary with the serving and ingest path strip → claim versus measured (measured
+- Index (decided 2026-12-14): the root page is a card per demo showing the company logo and the
+  position; each card opens the demo at `/<slug>`.
+- Demo page: summary with the serving and ingest path strip → claim versus measured (measured
   rows first) → the experiment's question → JD mapping (requirement and implementation) → rule →
-  topology with scenario tabs, component inspector and result table → reproduce commands and
-  folder layout → open questions. The demo catalog appears only when there is more than one demo.
+  topology with scenario tabs, component inspector and result table → open questions.
 - Core only (decided 2026-12-14): the page carries no explanatory prose, measurement-condition
-  sentences, evidence column, decision rationale or experiment notes. Those live in the
-  repository — `README.md`, `architecture.md`, `experiments/` — which the inspector's source links
-  and the folder layout point to. Measurement conditions survive as a few words in the comparison
+  sentences, evidence column, decision rationale, experiment notes, reproduce commands or folder
+  layout. Those live in the repository — `README.md`, `architecture.md`, `experiments/`.
+- Self-contained (decided 2026-12-14): a demo page does not link to or name the repository's
+  documents (`README §6`, `architecture.md §2`, experiment files). At most it restates the fact in
+  a few words. The inspector carries no source links either; the header and footer link to the
+  repository. Measurement conditions survive as a few words in the comparison
   table's condition column.
 - Content lives only in `src/data/demos/`; a posting is added as one data file plus a catalog entry.
 - Terminology: JD / posting, demo, scenario, experiment, mapping table, verdict (pass / fail /
@@ -63,15 +67,15 @@ posting claims — including where the demo misses.
 - Current state, not confirmed as binding: Korean UI copy with posting quotes left in the
   original language; fully static build with no environment variables; failed experiments shown
   as failures; light and dark themes.
-- Only `karrot/ml-data-platform` is on the site. `reddit/` exists in the repository and is not
-  yet a demo page.
+- `karrot/ml-data-platform` and `reddit/messaging` are on the site.
 
 ## Brand Commitments
 
 - Name: "JDDD Architecture", expansion "Job-Description-Driven Development".
-- Tagline in use: "JD의 문제를 실제 아키텍처와 실험으로 증명하는 백엔드 포트폴리오".
-- Footer disclaimer: independent learning work, no affiliation with or endorsement by the
-  companies referenced, no company code or internal documents, synthetic traffic and users only.
+- Tagline: "JD의 문제를 실제 아키텍처와 실험으로 증명하는 백엔드 포트폴리오". Used only in the
+  page metadata (search results, link previews); removed from the header on 2026-12-14.
+- No footer disclaimer (removed by the author's decision, 2026-12-14). The index shows company
+  logos without a no-affiliation statement.
 
 ## Evidence on Hand
 

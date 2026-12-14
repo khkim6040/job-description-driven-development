@@ -1,5 +1,4 @@
-import { AlertTriangle, ArrowRight, Code2, MousePointerClick, Target } from "lucide-react";
-import { repoUrl } from "@/lib/repo";
+import { AlertTriangle, ArrowRight, MousePointerClick, Target } from "lucide-react";
 import type { ComponentDetail, TopologyNode } from "@/src/data/demos/types";
 
 function SectionTitle({
@@ -88,33 +87,6 @@ export function Inspector({
           </div>
         ) : null}
 
-        <section>
-          <SectionTitle icon={Code2}>
-            관련 소스 코드
-          </SectionTitle>
-          <ul className="space-y-1">
-            {detail.sources.map((source) => (
-              <li key={source.path}>
-                <a
-                  href={repoUrl(source.path)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex min-w-0 items-start gap-2 rounded-md px-1.5 py-1 transition-colors hover:bg-panel-2"
-                >
-                  <ArrowRight className="mt-[3px] h-3 w-3 shrink-0 -rotate-45 text-muted" aria-hidden />
-                  <span className="min-w-0">
-                    <span className="mono block break-all text-[12px] leading-snug text-accent">
-                      {source.label}
-                    </span>
-                    <span className="mono block break-all text-[12px] leading-snug text-muted">
-                      {source.path}
-                    </span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
     </aside>
   );

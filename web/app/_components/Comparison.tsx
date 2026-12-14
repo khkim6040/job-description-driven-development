@@ -112,10 +112,10 @@ export function Comparison({ demo }: { demo: Demo }) {
           rows={demo.comparison.posting}
         />
         <h3 className="border-y border-line bg-panel-2 px-4 py-2.5 text-[14px] font-semibold sm:px-5">
-          이 레포가 정한 기준
+          이 데모가 정한 기준
         </h3>
         <Group
-          title="이 레포가 정한 기준"
+          title="이 데모가 정한 기준"
           headers={["기준", "측정값", "판정", "조건"]}
           rows={demo.comparison.own}
         />

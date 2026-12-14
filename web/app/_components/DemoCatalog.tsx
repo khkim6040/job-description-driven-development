@@ -1,55 +1,38 @@
+import Image from "next/image";
+import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { Demo } from "@/src/data/demos/types";
 
-export function DemoCatalog({ demos, activeSlug }: { demos: Demo[]; activeSlug: string }) {
+export function DemoCatalog({ demos }: { demos: Demo[] }) {
   return (
-    <section id="demos" className="scroll-mt-20 pt-10">
-      <div className="mb-3"><h2 className="text-[20px] font-semibold tracking-tight">데모 카탈로그</h2></div>
+    <section className="pt-10">
+      {/* No visible heading: the cards are the page. Screen readers still get one. */}
+      <h1 className="sr-only">데모</h1>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {demos.map((demo, index) => {
-          const active = demo.slug === activeSlug;
-          return (
-            <a
-              key={demo.slug}
-              href={active ? "#topology" : `#${demo.slug}`}
-              className={[
-                "group relative flex flex-col rounded-xl border p-4 transition-colors",
-                active
-                  ? "border-accent/60 bg-panel"
-                  : "border-line bg-panel hover:border-accent/40",
-              ].join(" ")}
+      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {demos.map((demo) => (
+          <li key={demo.slug}>
+            <Link
+              href={`/${demo.slug}`}
+              className="group flex h-full flex-col rounded-xl border border-line bg-panel p-5 transition-colors hover:border-accent/40"
             >
-              <div className="flex items-start justify-between gap-3">
-                <span className="text-[12px] text-muted">
-                  {String(index + 1).padStart(2, "0")} · {demo.company}
+              <div className="flex items-center gap-3">
+                {/* The logo is decorative here: the company name is the text right next to it. */}
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white p-2">
+                  <Image src={demo.logo} alt="" width={32} height={32} unoptimized className="h-8 w-8" />
                 </span>
-                <span
-                  className={[
-                    "rounded-full px-2 py-0.5 text-[12px] font-medium",
-                    active ? "bg-accent-soft text-accent" : "bg-panel-2 text-muted",
-                  ].join(" ")}
-                >
-                  {active ? "보고 있는 중" : "데모"}
-                </span>
+                <span className="text-[17px] font-semibold tracking-tight">{demo.company}</span>
               </div>
-              <p className="mt-2 text-[14px] font-medium leading-snug">{demo.role}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted">
-                <span>아카이브 {demo.archived}</span>
-                <span aria-hidden>·</span>
-                <span>{demo.scenarios.length} 시나리오</span>
-                <span aria-hidden>·</span>
-                <span>{demo.components.length} 컴포넌트</span>
-              </div>
-              <span className="mt-3 inline-flex items-center gap-1 text-[12px] text-muted transition-colors group-hover:text-accent">
-                {active ? "토폴로지로 이동" : "데모 열기"}
+              <p className="mt-4 text-[15px] font-medium leading-snug">{demo.role}</p>
+              <p className="mt-1 text-[12px] text-muted">{demo.team}</p>
+              <span className="mt-auto inline-flex items-center gap-1 pt-5 text-[12px] text-muted transition-colors group-hover:text-accent">
+                데모 열기
                 <ChevronRight className="h-3.5 w-3.5" aria-hidden />
               </span>
-            </a>
-          );
-        })}
-
-      </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

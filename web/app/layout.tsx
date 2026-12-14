@@ -5,13 +5,13 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "JDDD Architecture — Job-Description-Driven Development",
   description:
-    "공고(JD)의 문제를 실제 아키텍처와 실험으로 증명하는 백엔드 포트폴리오. 당근 ML Data Platform 데모의 토폴로지·트레이드오프·실측 결과.",
+    "공고(JD)의 문제를 실제 아키텍처와 실험으로 증명하는 백엔드 포트폴리오. 공고별 데모의 토폴로지와 실측 결과.",
   applicationName: "JDDD Architecture",
   authors: [{ name: "khkim6040", url: "https://github.com/khkim6040" }],
   openGraph: {
     title: "JDDD Architecture",
     description:
-      "JD의 문제를 실제 아키텍처와 실험으로 증명하는 백엔드 포트폴리오 — karrot/ml-data-platform",
+      "JD의 문제를 실제 아키텍처와 실험으로 증명하는 백엔드 포트폴리오",
     type: "website",
   },
 };

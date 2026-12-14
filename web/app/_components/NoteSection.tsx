@@ -19,7 +19,6 @@ function Block({ block }: { block: NoteBlock }) {
       return (
         <blockquote className="rounded-lg border border-line bg-panel-2/70 px-3 py-2">
           <p className="text-[14px] leading-[1.75] text-ink/85">{block.text}</p>
-          {block.cite ? <cite className="mt-1.5 block text-[12px] not-italic text-muted">— {block.cite}</cite> : null}
         </blockquote>
       );
     default:
