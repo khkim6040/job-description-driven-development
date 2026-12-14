@@ -25,7 +25,7 @@ const edgeColor: Record<EdgeEmphasis, string> = {
 
 const edgeLabel: Record<EdgeEmphasis, string> = {
   flow: "요청 · 이벤트",
-  hot: "예산이 걸린 경로",
+  hot: "지연 측정",
   fault: "주입된 장애",
   observe: "관측 · 진단",
 };
