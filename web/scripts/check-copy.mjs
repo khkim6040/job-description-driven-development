@@ -2,9 +2,10 @@
 // Checks the demo data files against the copy rules in web/AGENTS.md.
 // Usage: node scripts/check-copy.mjs [file...]   (default: every demo file in src/data/demos)
 //
-// ponytail: scans the .ts source line by line instead of importing the data, so it assumes one
-// `key:` per line (or a key ending the previous line). Import the data with a TS loader if the
-// files stop being written that way.
+// Both strings of a `t("한국어", "English")` pair are checked by the same rules.
+//
+// ponytail: scans the .ts source line by line instead of importing the data, so it reads the key
+// from the text around each string. Import the data with a TS loader if that stops being enough.
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const DIR = join(dirname(fileURLToPath(import.meta.url)), "../src/data/demos");
 const files = process.argv.length > 2
   ? process.argv.slice(2)
-  : readdirSync(DIR).filter((f) => f.endsWith(".ts") && !["index.ts", "types.ts"].includes(f)).map((f) => join(DIR, f));
+  : readdirSync(DIR).filter((f) => f.endsWith(".ts") && !["index.ts", "types.ts", "localize.ts"].includes(f)).map((f) => join(DIR, f));
 
 // Rules that apply to every string.
 const FORBIDDEN = [
@@ -30,16 +31,17 @@ const STRING = /"((?:[^"\\]|\\.)*)"/g;
 let failures = 0;
 
 for (const file of files) {
+  // The key a string belongs to: the last `key:` before it on its line (strings blanked out so a
+  // colon inside one does not count), else the last key seen on an earlier line. That covers
+  // `key: t("ko", "en")`, `key:\n  t(\n "ko",\n "en")` and strings inside `key: [` arrays.
   let carriedKey = null;
   readFileSync(file, "utf8").split("\n").forEach((line, index) => {
     const trimmed = line.trim();
     if (trimmed.startsWith("//") || trimmed.startsWith("*") || trimmed.startsWith("/*") || trimmed.startsWith("import ")) return;
-    const lineKey = /^(\w+):/.exec(trimmed)?.[1];
+    const lastKey = (code) => [...code.replace(STRING, '""').matchAll(/(\w+):/g)].pop()?.[1];
     for (const match of line.matchAll(STRING)) {
       const text = match[1];
-      // The key right before this string on the same line, else the line's key, else the carried one.
-      const before = line.slice(0, match.index);
-      const key = /(\w+):\s*$/.exec(before)?.[1] ?? lineKey ?? carriedKey;
+      const key = lastKey(line.slice(0, match.index)) ?? carriedKey;
       if (SKIP_KEYS.has(key)) continue;
       const problems = FORBIDDEN.filter(([pattern]) => pattern.test(text)).map(([, name]) => name);
       if (!SENTENCE_KEYS.has(key)) {
@@ -51,7 +53,7 @@ for (const file of files) {
         console.error(`${file}:${index + 1}: ${problems.join(", ")}\n    ${text}`);
       }
     }
-    carriedKey = /(\w+):$/.exec(trimmed)?.[1] ?? (trimmed.endsWith(",") || trimmed.endsWith("{") || trimmed.endsWith("[") ? null : carriedKey);
+    carriedKey = lastKey(line) ?? carriedKey;
   });
 }
 
