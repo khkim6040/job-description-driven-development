@@ -137,7 +137,9 @@ export type Demo = {
   archived: string;
   summary: string;
   stack: { group: string; items: string[] }[];
-  /** Posting claims next to measurements, in the posting's order, then this repository's own criteria. */
+  /** The request paths as component names from docker-compose.yml; `hot` marks the one under the latency budget. */
+  paths: { label: string; steps: string[]; hot?: boolean }[];
+  /** Posting claims next to measurements, measured rows first, then this repository's own criteria. */
   comparison: { posting: ComparisonRow[]; own: ComparisonRow[] };
   /** Always-visible excerpt of the experiment: its question, the miss and the retro. */
   lead: NoteBlock[];

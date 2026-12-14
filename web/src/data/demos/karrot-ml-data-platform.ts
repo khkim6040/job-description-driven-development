@@ -47,6 +47,11 @@ export const karrotMlDataPlatform: Demo = {
     },
   ],
 
+  paths: [
+    { label: "서빙 · 30ms 예산", steps: ["k6", "Go gRPC serving", "Redis 7"], hot: true },
+    { label: "수집", steps: ["Kotlin EventSimulator", "Kafka (KRaft)", "feature-pipeline", "Redis 7"] },
+  ],
+
   comparison: {
     posting: [
       {
