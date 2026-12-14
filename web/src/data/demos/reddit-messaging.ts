@@ -145,10 +145,6 @@ export const redditMessaging: Demo = {
       text: "프로듀서는 영향을 받지 않아야 한다. 영향이 있다면 produce 지연이나 API 응답 시간 증가로 나타날 것이다.",
       cite: "예측 (2026-12-09)",
     },
-    {
-      kind: "p",
-      text: "실행 3의 창 4(첫 멈춤, broker-0 1,007ms)에서 post-service produce ack가 p99 430.2ms, max 1,019.7ms였다. 결함 없는 창 1–3은 p99 24.9–56.6ms, max 84.7–360.7ms. 실패는 0건.",
-    },
   ],
 
   jdRows: [

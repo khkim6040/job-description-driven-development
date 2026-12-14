@@ -5,8 +5,6 @@ const REPO = "karrot/ml-data-platform";
 // Shared by the always-visible lead block and the places these sentences first appeared.
 const experimentQuestion: NoteBlock = { kind: "quote", text: "각 컴포넌트의 지연이 클 때 어떻게 처리하기에 p99.9 를 30ms 이내로 유지할 수 있지?", cite: "실험 01 제목" };
 const retroQuote: NoteBlock = { kind: "quote", text: "그렇게 보장되었지만 이는 레디스만 문제가 생겼을 때인 이상적인 staged 된 장애 상황이었을 때였다. 다른 인프라(현 세팅에서는 vm 문제)에 예상치 못한 문제가 생긴다면 fail closed 라도 p99.9 SLO 를 보장할 수 없을 수 있다", cite: "회고 — 예상과 달랐던 것", };
-const missCause =
-  "30ms 한도(P1)와 거절률 기준(P2)을 깬 것은 주입한 Redis 장애가 아니었다. 장애 구간 밖에서 30ms를 넘긴 호출의 96%는, 아무 일도 하지 않는 감시 컨테이너(canary)조차 10ms 이상 늦게 깨어난 1초 안에 몰려 있었다(런의 7%). 코드가 아니라 VM 스케줄링이다.";
 
 /**
  * Demo 1 — the Karrot (당근) ML data platform posting.
@@ -121,7 +119,7 @@ export const karrotMlDataPlatform: Demo = {
     ],
   },
 
-  lead: [experimentQuestion, { kind: "p", text: missCause }, retroQuote],
+  lead: [experimentQuestion, retroQuote],
 
   jdRows: [
     {
