@@ -49,12 +49,14 @@ The page reads a catalog, not hard-coded content:
 ```
 src/data/demos/
 ├── types.ts                    # Demo, Scenario, ComponentDetail, NoteBlock, …
+├── localize.ts                 # t(ko, en) and localized(): one structure, two languages
 ├── index.ts                    # the catalog: add your demo here
 ├── karrot-ml-data-platform.ts  # demo 01
 └── reddit-messaging.ts         # demo 02
 ```
 
-1. Create `src/data/demos/<company>-<system>.ts` exporting a `Demo`.
+1. Create `src/data/demos/<company>-<system>.ts` exporting `localized((t) => ({ … }))`, with
+   every reader-facing string written as `t("한국어", "English")`.
 2. Add it to the `demos` array in `index.ts`.
 3. Put the company logo in `public/logos/` and point `Demo.logo` at it.
 4. Write the copy by the rules in [`AGENTS.md`](AGENTS.md); `npm run check:copy` (also run by
@@ -77,10 +79,11 @@ invented for presentation, including the parts where the demo misses the posting
 
 | Path | Contents |
 | --- | --- |
-| `app/page.tsx` | Index: one card per demo with the company logo and position |
-| `app/[slug]/page.tsx` | Demo page composition: summary with path strip → claim vs measured → experiment question → JD mapping → topology → open questions |
+| `app/page.tsx`, `app/ko/page.tsx` | Index in English and Korean: one card per demo with the company logo and position |
+| `app/[slug]/page.tsx`, `app/ko/[slug]/page.tsx` | Demo page in English and Korean; both render `app/_components/pages.tsx`: summary with path strip → claim vs measured → experiment question → JD mapping → topology → open questions |
 | `app/_components/` | Section components; `Topology.tsx` + `ServiceNode.tsx` + `Inspector.tsx` are the client-side diagram |
 | `app/globals.css` | Theme tokens (light/dark), the canvas grid, React Flow skin |
 | `src/data/demos/` | Demo data — the only place content lives |
 | `public/logos/` | Company logos for the index cards |
+| `lib/i18n.ts` | Languages, addresses per language and the interface strings |
 | `lib/repo.ts` | The repository URL used by the header and footer |

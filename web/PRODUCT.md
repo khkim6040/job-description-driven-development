@@ -64,8 +64,10 @@ posting claims — including where the demo misses.
 - Content lives only in `src/data/demos/`; a posting is added as one data file plus a catalog entry.
 - Terminology: JD / posting, demo, scenario, experiment, mapping table, verdict (pass / fail /
   record), requirement status (verified / partial / out).
-- Current state, not confirmed as binding: Korean UI copy with posting quotes left in the
-  original language; fully static build with no environment variables; failed experiments shown
+- Two languages (decided 2026-12-14): English is the default at `/`, Korean is under `/ko`, and a
+  switch in the header links between them. The language is part of the address, so a résumé link
+  opens in the language it was written for. Posting quotes stay in the posting's language.
+- Current state, not confirmed as binding: fully static build with no environment variables; failed experiments shown
   as failures; light and dark themes.
 - `karrot/ml-data-platform` and `reddit/messaging` are on the site.
 

@@ -11,7 +11,8 @@ the copy is written. The root [`AGENTS.md`](../AGENTS.md) workflow does not appl
   description.
 - A demo page is, in order: summary with the request paths → 공고 대 측정 → 실험이 던진 질문 →
   JD mapping → topology with inspector and result table → 남은 것들. Do not add a section.
-- A new demo is one data file, one entry in `index.ts` and one logo in `public/logos/`. If a demo
+- A new demo is one data file (both languages), one entry in `index.ts` and one logo in
+  `public/logos/`. If a demo
   seems to need a new field or component, ask first.
 
 ## A demo page stands on its own
@@ -25,7 +26,24 @@ the copy is written. The root [`AGENTS.md`](../AGENTS.md) workflow does not appl
 - No explanatory paragraphs, measurement-condition sentences, reproduce commands or folder
   layout.
 
+## Two languages
+
+- English is the default at `/` and `/<slug>`; Korean is at `/ko` and `/ko/<slug>`. The header
+  switch links to the same page in the other language.
+- A demo file exports `localized((t) => ({ … }))`. Every string a reader sees goes through
+  `t("한국어", "English")`, so the two versions cannot drift apart in structure. Strings with no
+  Korean in them (`post-service`, `≤ 5 ms`, `Go · gRPC`) are written once, without `t`.
+- Posting quotes stay verbatim in the posting's language on both versions, including a quote
+  inside a longer string: translate what follows the quote, not the quote.
+- Interface strings (section titles, table headers, verdict labels) live in `lib/i18n.ts`, not in
+  components.
+- Write the English as its own copy, not word for word: the same facts and numbers, in fragments
+  a native reader would write.
+
 ## Sentences
+
+- The rules below hold in both languages. In English: the summary is one full sentence with a
+  period; everything else is a fragment or short sentence with no final period.
 
 - The summary at the top is one sentence ending in `~습니다.`
 - Everything else ends in 음슴체 with no final period: `재현하지 않았음`, `DB가 없음`,
