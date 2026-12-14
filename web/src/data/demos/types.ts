@@ -98,7 +98,7 @@ export type ComponentDetail = {
 export type NoteBlock =
   | { kind: "p"; text: string }
   | { kind: "bullets"; items: string[] }
-  | { kind: "quote"; text: string; cite?: string };
+  | { kind: "quote"; text: string };
 
 export type JdRow = {
   requirement: string;

@@ -139,12 +139,8 @@ export const redditMessaging: Demo = {
   },
 
   lead: [
-    { kind: "quote", text: "브로커 한 대가 느려져도 프로듀서는 영향을 받지 않는가?", cite: "실험 01 제목" },
-    {
-      kind: "quote",
-      text: "프로듀서는 영향을 받지 않아야 한다. 영향이 있다면 produce 지연이나 API 응답 시간 증가로 나타날 것이다.",
-      cite: "예측 (2026-12-09)",
-    },
+    { kind: "quote", text: "브로커 한 대가 느려져도 프로듀서는 영향을 받지 않는가?" },
+    { kind: "quote", text: "프로듀서는 영향을 받지 않아야 한다. 영향이 있다면 produce 지연이나 API 응답 시간 증가로 나타날 것이다." },
   ],
 
   jdRows: [
