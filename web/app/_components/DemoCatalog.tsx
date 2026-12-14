@@ -6,12 +6,10 @@ import type { Demo } from "@/src/data/demos/types";
 export function DemoCatalog({ demos }: { demos: Demo[] }) {
   return (
     <section className="pt-10">
-      <h1 className="text-[30px] font-semibold leading-[1.1] tracking-tight sm:text-[38px]">데모</h1>
-      <p className="mt-3 max-w-[62ch] break-keep text-[15px] leading-[1.75] text-muted">
-        공고 하나가 데모 하나입니다. 공고의 스택으로 다시 만든 시스템과 측정 결과를 봅니다.
-      </p>
+      {/* No visible heading: the cards are the page. Screen readers still get one. */}
+      <h1 className="sr-only">데모</h1>
 
-      <ul className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {demos.map((demo) => (
           <li key={demo.slug}>
             <Link
