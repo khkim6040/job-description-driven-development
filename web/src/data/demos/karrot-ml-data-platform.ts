@@ -2,7 +2,7 @@ import type { Demo, NoteBlock } from "./types";
 
 // Shared by the always-visible lead block and the places these sentences first appeared.
 const experimentQuestion: NoteBlock = { kind: "quote", text: "각 컴포넌트의 지연이 클 때 어떻게 처리하기에 p99.9를 30ms 이내로 유지할 수 있는가?" };
-const retroQuote: NoteBlock = { kind: "quote", text: "Redis만 느려지는 연출된 장애에서는 fail-closed로 p99.9가 보장되었다. 그러나 다른 인프라(현재 구성에서는 VM)에 예상치 못한 문제가 생기면 fail-closed여도 p99.9 SLO를 보장하지 못할 수 있다." };
+const retroQuote: NoteBlock = { kind: "quote", text: "Redis만 느려지는 연출된 장애에서는 fail-closed로 p99.9가 보장되었음. 그러나 다른 인프라(현재 구성에서는 VM)에 예상치 못한 문제가 생기면 fail-closed여도 p99.9 SLO를 보장하지 못할 수 있음." };
 
 /**
  * Demo 1 — the Karrot (당근) ML data platform posting.
@@ -178,14 +178,14 @@ export const karrotMlDataPlatform: Demo = {
     {
       id: "serving",
       name: "Go gRPC feature-serving",
-      role: "읽기 경로. 피드 요청 하나가 사용자 하나의 피쳐를 한 번에 받아간다",
+      role: "읽기 경로. 피드 요청 하나가 사용자 하나의 피쳐를 한 번에 받아감",
       stack: "Go · grpc-go · redis/go-redis · aws-sdk-go-v2",
       jd: [
         "“초당 100K+ 대용량 트래픽을 p99.9 기준 30ms 이하로” — 이 수치가 API 계약을 정한다: 요청당 최대 1회 조회, 서버 내 팬아웃 없음",
-        "“Go, gRPC, Redis …” — 서빙은 공고가 말한 Go+gRPC로, 상태는 Redis에만 둔다",
+        "“Go, gRPC, Redis …” — 서빙은 공고가 말한 Go+gRPC로, 상태는 Redis에만 둠",
       ],
       caveat:
-        "100K rps는 이 데모가 재현하지 못한다. 이 호스트의 한계점(~40K/s, ~3.5코어)에서 절반을 헤드룸으로 두면 5–10 파드가 필요하다는 것은 추정이다",
+        "100K rps는 이 데모가 재현하지 못함. 이 호스트의 한계점(~40K/s, ~3.5코어)에서 절반을 헤드룸으로 두면 5–10 파드가 필요하다는 것은 추정임",
     },
     {
       id: "redis-store",
@@ -193,46 +193,46 @@ export const karrotMlDataPlatform: Demo = {
       role: "사용자별 서빙 프로젝션. 쓰기는 Kotlin이 Lua로, 읽기는 Go가 HGETALL로",
       stack: "Redis 7.4 · maxmemory 512mb · allkeys-lru · 영속화 없음",
       jd: [
-        "“Redis” — 공고 스택에 이름이 있고, 30ms 예산에서 유일한 원격 의존성이다",
-        "“1,000개가 넘는 피쳐” — 전부를 요청마다 읽지 않는다는 결정이 저장 모델을 정한다",
+        "“Redis” — 공고 스택에 이름이 있고, 30ms 예산에서 유일한 원격 의존성임",
+        "“1,000개가 넘는 피쳐” — 전부를 요청마다 읽지 않는다는 결정이 저장 모델을 정함",
       ],
       caveat:
-        "Redis가 유일한 사본이다. 장애 실험에서는 Redis를 캐시가 아니라 rate limiter로 쓰고 피쳐 스토어는 DynamoDB Local로 옮겼으므로, 30ms 예산에서 Redis 정지의 영향을 잰 것은 rate limiter 쪽이다",
+        "Redis가 유일한 사본임. 장애 실험에서는 Redis를 캐시가 아니라 rate limiter로 쓰고 피쳐 스토어는 DynamoDB Local로 옮겼으므로, 30ms 예산에서 Redis 정지의 영향을 잰 것은 rate limiter 쪽임",
     },
     {
       id: "kafka",
       name: "Apache Kafka (KRaft)",
-      role: "업스트림 이벤트의 버퍼이자 순서 보장. 컨슈머가 느려지면 피쳐가 늙을 뿐 요청은 실패하지 않는다",
+      role: "업스트림 이벤트의 버퍼이자 순서 보장. 컨슈머가 느려지면 피쳐가 늙을 뿐 요청은 실패하지 않음",
       stack: "apache/kafka:3.7.1 · 단일 KRaft 노드 · feed.events 6 파티션",
       jd: [
-        "“Kafka, GCP Pub/Sub에서 100+개의 이벤트 스트림” — 100+ 스트림의 로컬 대역은 토픽 1개, 6 파티션이다",
-        "“준 실시간 수집” — 배치가 아니라 이벤트가 도착하는 대로 피쳐에 반영한다",
+        "“Kafka, GCP Pub/Sub에서 100+개의 이벤트 스트림” — 100+ 스트림의 로컬 대역은 토픽 1개, 6 파티션임",
+        "“준 실시간 수집” — 배치가 아니라 이벤트가 도착하는 대로 피쳐에 반영함",
       ],
       caveat:
-        "브로커 재시작·리밸런스·멀티호스트 동작은 어떤 실행에서도 다루지 않았다",
+        "브로커 재시작·리밸런스·멀티호스트 동작은 어떤 실행에서도 다루지 않았음",
     },
     {
       id: "pipeline",
       name: "Kotlin feature-pipeline",
-      role: "poll → 4분류 → 사용자별 fold → 원자적 upsert → 오프셋 커밋. 여기서 피쳐가 만들어지고 품질이 계수된다",
+      role: "poll → 4분류 → 사용자별 fold → 원자적 upsert → 오프셋 커밋. 여기서 피쳐가 만들어지고 품질이 계수됨",
       stack: "Kotlin 2.0 · kafka-clients · lettuce-core · JDK HttpServer",
       jd: [
-        "“Kotlin, Python, Apache Beam, GCP Dataflow” — 스트리밍 파이프라인의 Kotlin 쪽을 재현하고, Beam/Dataflow는 인프로세스 fold로 대체했다",
-        "“Data Quality 모니터링 시스템을 구축” — 분류 결과와 지연을 매 배치마다 계수한다",
+        "“Kotlin, Python, Apache Beam, GCP Dataflow” — 스트리밍 파이프라인의 Kotlin 쪽을 재현하고, Beam/Dataflow는 인프로세스 fold로 대체했음",
+        "“Data Quality 모니터링 시스템을 구축” — 분류 결과와 지연을 매 배치마다 계수함",
       ],
       caveat:
-        "500레코드 poll(사용자 ~380명, EVALSHA ~380회 ≈ 10–20ms)은 추정이다. 300 events/s에서는 poll이 ~30 사용자라 Compose 실행에서 500레코드 poll이 나온 적이 없다",
+        "500레코드 poll(사용자 ~380명, EVALSHA ~380회 ≈ 10–20ms)은 추정임. 300 events/s에서는 poll이 ~30 사용자라 Compose 실행에서 500레코드 poll이 나온 적이 없음",
     },
     {
       id: "simulator",
       name: "Kotlin EventSimulator · POST /simulate",
-      role: "공고의 100+ 업스트림 서비스 자리. 합성 이벤트를 userId 키로 발행하고, 같은 경로를 HTTP로 한 번에 밀어넣을 수 있다",
+      role: "공고의 100+ 업스트림 서비스 자리. 합성 이벤트를 userId 키로 발행하고, 같은 경로를 HTTP로 한 번에 밀어넣을 수 있음",
       stack: "Kotlin 스레드 1개 · 100ms tick · acks=1 · linger 5ms · lz4",
       jd: [
-        "“여러 서비스의 데이터를 스트림으로 준 실시간 수집” — 업스트림이 없으므로 합성 트래픽이 그 자리를 대신한다",
-        "“100+ 이벤트 스트림” — 스트림 수 대신 이벤트 계약(eventId, userId, itemId, category, type, position, eventTime)을 고정했다",
+        "“여러 서비스의 데이터를 스트림으로 준 실시간 수집” — 업스트림이 없으므로 합성 트래픽이 그 자리를 대신함",
+        "“100+ 이벤트 스트림” — 스트림 수 대신 이벤트 계약(eventId, userId, itemId, category, type, position, eventTime)을 고정했음",
       ],
-      caveat: "합성 데이터 전용이다. 실제 사용자·회사 코드·수집된 내부 문서는 쓰지 않는다",
+      caveat: "합성 데이터 전용임. 실제 사용자·회사 코드·수집된 내부 문서는 쓰지 않음",
     },
     {
       id: "k6",
@@ -240,93 +240,93 @@ export const karrotMlDataPlatform: Demo = {
       role: "공고의 SLA를 측정 가능한 계약으로 옮긴 클라이언트. 시나리오 2개(피드 요청당 1회, 후보 페이지당 1회)",
       stack: "grafana/k6:0.54.0 · k6/net/grpc · constant-arrival-rate",
       jd: [
-        "“p99.9 기준 30ms 이하” — threshold를 p(99.9)<30으로 걸어, 서버가 DEGRADED를 판단하는 예산과 같은 숫자를 쓴다",
-        "“화상 면접에서 … 시스템 설계 테스트” — 측정 방법과 테일 해석을 문서로 남겼다",
+        "“p99.9 기준 30ms 이하” — threshold를 p(99.9)<30으로 걸어, 서버가 DEGRADED를 판단하는 예산과 같은 숫자를 씀",
+        "“화상 면접에서 … 시스템 설계 테스트” — 측정 방법과 테일 해석을 문서로 남겼음",
       ],
       caveat:
-        "로드 제너레이터가 같은 Docker VM 안에 있다. 절대 수치는 모양(shape)으로 읽어야 하고, 이 데모가 100K rps를 재현했다는 뜻이 아니다",
+        "로드 제너레이터가 같은 Docker VM 안에 있음. 절대 수치는 모양(shape)으로 읽어야 하고, 이 데모가 100K rps를 재현했다는 뜻이 아님",
     },
     {
       id: "dq",
       name: "Data Quality 판정",
-      role: "파이프라인이 남긴 카운터(events, invalid, stale, clock-skew, lag)와 서빙의 지연 창을 한 응답으로 합쳐 OK/DEGRADED를 판정한다. 운영면은 /metrics와 /status다",
+      role: "파이프라인이 남긴 카운터(events, invalid, stale, clock-skew, lag)와 서빙의 지연 창을 한 응답으로 합쳐 OK/DEGRADED를 판정함. 운영면은 /metrics와 /status임",
       stack: "Redis hash fs:dq:counters · GetQualityMetrics RPC · GET /metrics · /metrics/prometheus",
       jd: [
         "“추천 품질과 데이터 품질을 더 잘 관찰할 수 있도록 Data Quality 모니터링 시스템을 구축해요”",
-        "“성능과 비용을 지속적으로 최적화” — 무엇이 느린지 답하려면 데이터가 도착하는지·유효한지·신선한지·서빙이 느린지를 한 화면에서 봐야 한다",
+        "“성능과 비용을 지속적으로 최적화” — 무엇이 느린지 답하려면 데이터가 도착하는지·유효한지·신선한지·서빙이 느린지를 한 화면에서 봐야 함",
       ],
-      caveat: "윈도우 집계·대시보드·이상 탐지·트레이싱은 범위 밖이다. 알림 라우팅은 Alertmanager 한 홉까지다",
+      caveat: "윈도우 집계·대시보드·이상 탐지·트레이싱은 범위 밖임. 알림 라우팅은 Alertmanager 한 홉까지임",
     },
     {
       id: "ratelimit",
       name: "Redis rate limiter (fail-closed)",
-      role: "호출 서비스별 초당 예산을 Redis에서 세고, 10ms 안에 결정하지 못하면 요청을 거절한다",
+      role: "호출 서비스별 초당 예산을 Redis에서 세고, 10ms 안에 결정하지 못하면 요청을 거절함",
       stack: "Go · redis/go-redis · 고정 1초 창 · rl:<caller>:<unix sec> · INCR+EXPIRE 파이프라인",
       jd: [
         "“대규모 트래픽 환경에서도 안정적으로 동작” — 느린 의존성 하나가 뒷단 전체 부하로 번지지 않게 하는 장치",
-        "“필요한 동료들과 협업” — 예산 키를 호출 서비스 단위로 두어, 한 서비스의 폭주가 다른 서비스의 몫을 먹지 않게 했다(x-caller-id)",
+        "“필요한 동료들과 협업” — 예산 키를 호출 서비스 단위로 두어, 한 서비스의 폭주가 다른 서비스의 몫을 먹지 않게 했음(x-caller-id)",
       ],
       caveat:
-        "10ms가 왜 10ms인지에 대한 정당화는 열린 질문으로 남아 있다. 실패한 P2가 그 질문의 근거다",
+        "10ms가 왜 10ms인지에 대한 정당화는 열린 질문으로 남아 있음. 실패한 P2가 그 질문의 근거임",
     },
     {
       id: "dynamodb",
       name: "DynamoDB Local 피쳐 스토어",
-      role: "장애 실험에서 Redis 대신 읽기 경로의 저장소로 세운 것. 공고의 DynamoDB 자리를 로컬에서 대신한다",
+      role: "장애 실험에서 Redis 대신 읽기 경로의 저장소로 세운 것. 공고의 DynamoDB 자리를 로컬에서 대신함",
       stack: "amazon/dynamodb-local:2.6.1 · -inMemory -sharedDb · aws-sdk-go-v2 · 테이블 user_features",
       jd: [
-        "“AWS DynamoDB” — 공고 스택의 durable store. 장애 실험은 서빙 읽기 경로를 이쪽으로 옮겨 테일을 다시 쟀다",
-        "“성능과 비용을 지속적으로 최적화” — 저장소를 바꾸면 30ms 예산이 어떻게 달라지는지가 그 질문이다",
+        "“AWS DynamoDB” — 공고 스택의 durable store. 장애 실험은 서빙 읽기 경로를 이쪽으로 옮겨 테일을 다시 쟀음",
+        "“성능과 비용을 지속적으로 최적화” — 저장소를 바꾸면 30ms 예산이 어떻게 달라지는지가 그 질문임",
       ],
       caveat:
-        "DynamoDB Local은 SQLite 위의 Java 앱이다. 지연이 DynamoDB를 '대표'하지 않고 '대신'할 뿐이며, 스로틀링·리전 왕복·온디맨드 용량 흡수는 재현되지 않는다",
+        "DynamoDB Local은 SQLite 위의 Java 앱임. 지연이 DynamoDB를 '대표'하지 않고 '대신'할 뿐이며, 스로틀링·리전 왕복·온디맨드 용량 흡수는 재현되지 않음",
     },
     {
       id: "prometheus",
       name: "Prometheus",
-      role: "서빙의 /metrics/prometheus를 5초마다 긁고, 거절 비율이 1%를 넘으면 알림을 만든다",
+      role: "서빙의 /metrics/prometheus를 5초마다 긁고, 거절 비율이 1%를 넘으면 알림을 만듦",
       stack: "prom/prometheus:v3.1.0 · scrape 5s · evaluation 5s",
       jd: [
         "“Data Quality 모니터링 시스템을 구축” — 데이터 품질(DEGRADED)과 가용성(거절)을 같은 파이프라인에서 관찰",
       ],
-      caveat: "대시보드·트레이싱·윈도우 집계는 없다. 알림 규칙은 한 개다",
+      caveat: "대시보드·트레이싱·윈도우 집계는 없음. 알림 규칙은 한 개임",
     },
     {
       id: "alertmanager",
       name: "Alertmanager",
-      role: "알림이 도착한 시각을 재기 위한 종착점. 수신자는 연결하지 않았다",
+      role: "알림이 도착한 시각을 재기 위한 종착점. 수신자는 연결하지 않았음",
       stack: "prom/alertmanager:v0.28.0 · group_wait 0s · receiver none",
-      jd: ["“Data Quality 모니터링 시스템” — 감지에서 통보까지의 시간을 측정 대상으로 삼았다"],
-      caveat: "감지 지연의 하한은 스크레이프 1회 + 평가 1회(≤10s)다. 수신자·에스컬레이션은 없다",
+      jd: ["“Data Quality 모니터링 시스템” — 감지에서 통보까지의 시간을 측정 대상으로 삼았음"],
+      caveat: "감지 지연의 하한은 스크레이프 1회 + 평가 1회(≤10s)임. 수신자·에스컬레이션은 없음",
     },
     {
       id: "fault",
       name: "장애 주입기 (run.py)",
-      role: "호스트에서 Redis에 90ms stall을, 한 창에서는 30초 pause를 건다. 실험의 독립 변수",
+      role: "호스트에서 Redis에 90ms stall을, 한 창에서는 30초 pause를 적용함. 실험의 독립 변수",
       stack: "Python 3 · docker compose exec / pause · DEBUG SLEEP",
       jd: ["“각 컴포넌트의 지연이 클 때 p99.9를 어떻게 지키는가” — 실험의 질문을 실행 가능한 형태로 만든 부분"],
-      caveat: "호스트에서 docker compose exec/pause로 주입하므로 시작 시각에 ~100ms의 불확실성이 있다",
+      caveat: "호스트에서 docker compose exec/pause로 주입하므로 시작 시각에 ~100ms의 불확실성이 있음",
     },
     {
       id: "probes",
       name: "진단 프로브 · canary + cgroupstat",
-      role: "아무 일도 하지 않는 canary가 1ms sleep에서 얼마나 늦게 깨어나는지, 컨테이너별 CPU와 PSI stall 지분이 어떻게 움직이는지를 100ms마다 기록한다",
+      role: "아무 일도 하지 않는 canary가 1ms sleep에서 얼마나 늦게 깨어나는지, 컨테이너별 CPU와 PSI stall 지분이 어떻게 움직이는지를 100ms마다 기록함",
       stack: "Go 1.24 · GOMAXPROCS=1 · cgroup: host · /sys/fs/cgroup 읽기 전용",
       jd: [
         "“탄탄한 Computer Science 기본기를 바탕으로 엔지니어링 문제를 잘 풀어내는 능력” — 테일의 원인을 코드 밖에서 찾는 일",
-        "“성능과 비용을 지속적으로 최적화” — 어느 컨테이너가 병목인지, 아니면 호스트가 병목인지 가르는 도구가 먼저다",
+        "“성능과 비용을 지속적으로 최적화” — 어느 컨테이너가 병목인지, 아니면 호스트가 병목인지 가르는 도구가 먼저임",
       ],
       caveat:
-        "관측 도구이지 제품 구성요소가 아니다. canary의 늦은 wake-up은 원인을 'VM이 돌리지 않았다'까지 좁혀 주지만 왜 그런지는 답하지 않고, 진단 자체의 비용은 결과와 분리하지 못했다",
+        "관측 도구이지 제품 구성요소가 아님. canary의 늦은 wake-up은 원인을 'VM이 돌리지 않았다'까지 좁혀 주지만 왜 그런지는 답하지 않고, 진단 자체의 비용은 결과와 분리하지 못했음",
     },
     {
       id: "env",
       name: "측정 환경 (Apple M4 Pro → Docker VM)",
-      role: "실험의 결론 절반이 이 노드에 있다. 테일은 코드가 아니라 이 환경이 만든 구간에서 나왔다",
+      role: "실험의 결론 절반이 이 노드에 있음. 테일은 코드가 아니라 이 환경이 만든 구간에서 나왔음",
       stack: "Apple M4 Pro 12코어(8P+4E) · Docker Desktop 29.2.1 · VM 12 vCPU / 7.65 GiB",
-      jd: ["“대규모 트래픽 환경” — 운영에서는 로드 제너레이터도 DB도 서빙 파드와 같은 박스에 두지 않는다. 데모는 그 반대다"],
+      jd: ["“대규모 트래픽 환경” — 운영에서는 로드 제너레이터도 DB도 서빙 파드와 같은 박스에 두지 않음. 데모는 그 반대임"],
       caveat:
-        "이 환경의 수치는 파드 용량이 아니다. 40K rps라는 한계점은 k6가 안에 있는 VM 하나의 한계점이다",
+        "이 환경의 수치는 파드 용량이 아님. 40K rps라는 한계점은 k6가 안에 있는 VM 하나의 한계점임",
     },
   ],
 
@@ -630,11 +630,11 @@ export const karrotMlDataPlatform: Demo = {
     {
       kind: "bullets",
       items: [
-        "공고 수치(2,100만 사용자 · 100K rps · 100+ 스트림 · 1,000+ 피쳐)는 재현하지 않았다",
+        "공고 수치(2,100만 사용자 · 100K rps · 100+ 스트림 · 1,000+ 피쳐)는 재현하지 않았음",
         "관리형 DynamoDB · Pub/Sub · BigQuery · Beam/Dataflow · Vertex AI · 멀티 AZ는 범위 밖",
-        "다른 머신의 부하 생성기 · 멀티호스트 · 브로커 재시작 · Redis evict는 측정하지 않았다",
-        "서빙 파드 2개 이상 · 실제 DynamoDB · 거절 작업의 DLQ는 실험하지 않았다",
-        "exactly-once · 중복 제거 · 워터마크 · 인증 · 트레이싱은 없다",
+        "다른 머신의 부하 생성기 · 멀티호스트 · 브로커 재시작 · Redis evict는 측정하지 않았음",
+        "서빙 파드 2개 이상 · 실제 DynamoDB · 거절 작업의 DLQ는 실험하지 않았음",
+        "exactly-once · 중복 제거 · 워터마크 · 인증 · 트레이싱은 없음",
       ],
     },
     {
