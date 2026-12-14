@@ -29,19 +29,19 @@ export function Reproduce({ demo }: { demo: Demo }) {
               데모 폴더 구조
             </h2>
             <a
-              href={repoUrl("karrot/ml-data-platform")}
+              href={repoUrl(demo.repoDir)}
               target="_blank"
               rel="noreferrer"
               className="mono ml-auto text-[12px] text-accent hover:underline"
             >
-              karrot/ml-data-platform ↗
+              {demo.repoDir} ↗
             </a>
           </div>
           <ul className="divide-y divide-line">
             {demo.layout.map((row) => (
               <li key={row.path} className="flex flex-col gap-0.5 px-4 py-2.5 sm:flex-row sm:items-baseline sm:gap-3">
                 <a
-                  href={repoUrl(`karrot/ml-data-platform/${row.path}`)}
+                  href={repoUrl(`${demo.repoDir}/${row.path}`)}
                   target="_blank"
                   rel="noreferrer"
                   className="mono shrink-0 text-[12px] text-accent hover:underline sm:w-[42%]"

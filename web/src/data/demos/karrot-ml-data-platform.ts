@@ -19,6 +19,7 @@ const missCause =
  */
 export const karrotMlDataPlatform: Demo = {
   slug: "karrot-ml-data-platform",
+  repoDir: REPO,
   order: 1,
   company: "당근 (Karrot)",
   logo: "/logos/karrot.svg",
