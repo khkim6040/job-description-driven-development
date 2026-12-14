@@ -146,21 +146,21 @@ export const redditMessaging: Demo = {
       quote:
         "Our messaging layer receives 50+ millions of messages/second serving 100GB/s of network traffic. We do this while efficiently storing over a petabyte of live topic data across ~1k brokers.",
       implementation:
-        "브로커 3 + KRaft 컨트롤러 3의 클러스터 하나. 토픽 3개, 각 6 파티션, RF 3.",
+        "브로커 3 + KRaft 컨트롤러 3의 클러스터 하나. 토픽 3개, 각 6 파티션, RF 3",
       status: "partial",
     },
     {
       requirement: "Kafka · Kubernetes · Strimzi",
       quote: "Experience working closely with technologies like Kafka, and Kubernetes. Strimzi is a huge plus!",
       implementation:
-        "kind 위 Strimzi 1.3.1, Kafka 4.3.2 KRaft. 노드 풀·토픽·브로커 지표를 Strimzi 리소스로 선언.",
+        "kind 위 Strimzi 1.3.1, Kafka 4.3.2 KRaft. 노드 풀·토픽·브로커 지표를 Strimzi 리소스로 선언",
       status: "verified",
     },
     {
       requirement: "높은 가용성·신뢰성",
       quote: "maintaining an extremely high availability and reliability bar",
       implementation:
-        "RF 3, min.insync.replicas 2, acks=all. 브로커 한 대를 1초 멈추고 프로듀서 쪽 produce ack와 실패 수를 측정.",
+        "RF 3, min.insync.replicas 2, acks=all. 브로커 한 대를 1초 멈추고 프로듀서 쪽 produce ack와 실패 수를 측정",
       status: "partial",
     },
     {
@@ -168,7 +168,7 @@ export const redditMessaging: Demo = {
       quote:
         "Own the infrastructure (managed and self-hosted) that supports produce and consume requests along with the necessary tooling and automation to efficiently operate the infrastructure.",
       implementation:
-        "produce 경로 둘(직접 전송, 콜렉터 배치)과 컨슈머 그룹 셋. 클러스터 준비·부하·결함 주입·결과 수집을 스크립트 하나로 자동화. managed 부분은 재현하지 않음.",
+        "produce 경로 둘(직접 전송, 콜렉터 배치)과 컨슈머 그룹 셋. 클러스터 준비·부하·결함 주입·결과 수집을 스크립트 하나로 자동화. managed 부분은 재현하지 않음",
       status: "partial",
     },
     {
@@ -176,14 +176,14 @@ export const redditMessaging: Demo = {
       quote:
         "Refine and maintain our messaging infrastructure to support the asynchronous communication of services supporting hundreds of millions of users.",
       implementation:
-        "post-events를 search-indexer(Go)와 ml-features(Java)가 각자 컨슈머 그룹으로 읽고, analytics-events를 analytics-sink(Go)가 읽음.",
+        "post-events를 search-indexer(Go)와 ml-features(Java)가 각자 컨슈머 그룹으로 읽고, analytics-events를 analytics-sink(Go)가 읽음",
       status: "partial",
     },
     {
       requirement: "Golang · Python · C++ · Java",
       quote: "Software development experience in one or more general purpose programming languages; Golang, Python, C++, Java",
       implementation:
-        "Go 서비스 5개와 Java 컨슈머 1개. Python은 실험 하네스에만 사용, C++는 없음.",
+        "Go 서비스 5개와 Java 컨슈머 1개. Python은 실험 하네스에만 사용, C++는 없음",
       status: "verified",
     },
   ],
@@ -196,7 +196,7 @@ export const redditMessaging: Demo = {
       stack: "Strimzi 1.3.1 · Kafka 4.3.2 · 컨트롤러 3 + 브로커 3 · RF 3 · min.insync.replicas 2 · 토픽당 6 파티션",
       jd: [
         "“Experience working closely with technologies like Kafka, and Kubernetes. Strimzi is a huge plus!”",
-        "“efficiently storing over a petabyte of live topic data across ~1k brokers” — 로컬에서는 브로커 3대다.",
+        "“efficiently storing over a petabyte of live topic data across ~1k brokers” — 로컬에서는 브로커 3대다",
       ],
       caveat:
         "브로커 3대에 RF 3이라 멈춘 브로커가 모든 파티션의 ISR에 들어 있다. 운영에서는 일부 파티션만 해당한다.",
@@ -207,7 +207,7 @@ export const redditMessaging: Demo = {
       role: "HTTP 요청마다 post-events에 쓰고, acks=all 응답을 받은 뒤 응답한다. produce ack를 레코드마다 CSV로 남긴다.",
       stack: "Go · franz-go v1.22.4 · ProduceSync · 키 = 게시물 ID · snappy · 메시지 약 1KB",
       jd: [
-        "“the infrastructure … that supports produce and consume requests” — 요청 경로 안에 produce 왕복이 들어가는 플랫폼 사용자.",
+        "“the infrastructure … that supports produce and consume requests” — 요청 경로 안에 produce 왕복이 들어가는 플랫폼 사용자",
         "“Golang, Python, C++, Java”",
       ],
       caveat: "DB가 없다. DB 쓰기와 이벤트 발행 사이의 일관성은 다루지 않는다.",
@@ -217,24 +217,24 @@ export const redditMessaging: Demo = {
       name: "feed-service",
       role: "HTTP 요청마다 분석 이벤트 2개를 메모리에 모아 gRPC 배치로 보낸다. 응답은 Kafka를 기다리지 않는다.",
       stack: "Go · gRPC · 100ms나 100개마다 배치 · 버퍼 10,000개 · 차면 버리고 셈",
-      jd: ["“asynchronous communication of services” — 분석 이벤트 경로의 보내는 쪽."],
+      jd: ["“asynchronous communication of services” — 분석 이벤트 경로의 보내는 쪽"],
       caveat: "메모리에 묶어 두는 구간에서는 이벤트가 유실될 수 있다. 버리거나 실패한 이벤트는 0건, 큐 길이는 최대 14였다.",
     },
     {
       id: "event-collector",
       name: "event-collector",
-      role: "gRPC 배치를 받아 analytics-events에 쓰고, Kafka ack를 받은 뒤 응답한다.",
+      role: "gRPC 배치를 받아 analytics-events에 쓰고, Kafka ack를 받은 뒤 응답한다",
       stack: "Go · gRPC · franz-go · ProduceSync · 파드 2개",
-      jd: ["“supports produce and consume requests” — 여러 서비스의 이벤트를 소수의 프로듀서로 모으는 계층."],
+      jd: ["“supports produce and consume requests” — 여러 서비스의 이벤트를 소수의 프로듀서로 모으는 계층"],
       caveat:
         "배치 하나의 ProduceSync 시간을 배치 안 모든 레코드의 값으로 쓴다. 레코드마다 실제로 ack를 받은 시점보다 길게 잡힐 수 있다.",
     },
     {
       id: "search-indexer",
       name: "search-indexer",
-      role: "post-events를 자기 컨슈머 그룹으로 읽고 디코드만 한다.",
+      role: "post-events를 자기 컨슈머 그룹으로 읽고 디코드만 한다",
       stack: "Go · franz-go · 컨슈머 그룹",
-      jd: ["“our biggest users (ML/AI/Search)” — Search 자리의 플랫폼 사용자."],
+      jd: ["“our biggest users (ML/AI/Search)” — Search 자리의 플랫폼 사용자"],
       caveat: "실제 색인 작업은 없다. lag는 목표 없이 기록만 했다.",
     },
     {
@@ -248,32 +248,32 @@ export const redditMessaging: Demo = {
     {
       id: "analytics-sink",
       name: "analytics-sink",
-      role: "analytics-events를 자기 컨슈머 그룹으로 읽고 디코드만 한다.",
+      role: "analytics-events를 자기 컨슈머 그룹으로 읽고 디코드만 한다",
       stack: "Go · franz-go · 컨슈머 그룹",
-      jd: ["“asynchronous communication of services” — 분석 이벤트 경로의 받는 쪽."],
-      caveat: "웨어하우스 적재는 없다.",
+      jd: ["“asynchronous communication of services” — 분석 이벤트 경로의 받는 쪽"],
+      caveat: "웨어하우스 적재는 없다",
     },
     {
       id: "schema-registry",
       name: "Schema Registry",
       role: "post-events와 analytics-events의 Protobuf 스키마 ID를 내준다. 스키마는 배포 때 저장소의 .proto 파일로 등록한다.",
       stack: "Confluent Schema Registry 8.4.1 · Protobuf · _schemas 토픽",
-      jd: ["“necessary tooling and automation to efficiently operate the infrastructure” — 레지스트리도 같은 클러스터를 쓰는 플랫폼 사용자다."],
-      caveat: "호환성 규칙과 스키마 변경은 다루지 않는다.",
+      jd: ["“necessary tooling and automation to efficiently operate the infrastructure” — 레지스트리도 같은 클러스터를 쓰는 플랫폼 사용자다"],
+      caveat: "호환성 규칙과 스키마 변경은 다루지 않는다",
     },
     {
       id: "background",
       name: "배경 부하",
       role: "나머지 서비스 몫의 바닥 부하. 지연 목표에서는 뺀다.",
       stack: "kafka-producer-perf-test · 1KB × 초당 5,000개 · acks=all",
-      jd: ["“50+ millions of messages/second” — 실제 브로커당 부하는 노트북에서 만들 수 없어 바닥 부하만 둔다."],
+      jd: ["“50+ millions of messages/second” — 실제 브로커당 부하는 노트북에서 만들 수 없어 바닥 부하만 둔다"],
     },
     {
       id: "k6",
       name: "k6 로드 제너레이터",
       role: "post-service와 feed-service에 도착률 고정 부하를 건다. 클러스터 안에서 실행한다.",
       stack: "grafana/k6 1.8.3 · constant-arrival-rate · VU 1,700개 미리 할당",
-      jd: ["“services supporting hundreds of millions of users” — 사용자 트래픽 자리."],
+      jd: ["“services supporting hundreds of millions of users” — 사용자 트래픽 자리"],
       caveat: "같은 Docker VM 안에서 돈다. 요청 1,260,002건 중 빠진 요청은 0건이었다.",
     },
     {
@@ -281,32 +281,32 @@ export const redditMessaging: Demo = {
       name: "결함 주입기 (run.py)",
       role: "창 4·7·10의 +30초에 브로커 하나의 java 프로세스에 SIGSTOP을 보내고 1초 뒤 SIGCONT를 보낸다. 브로커를 하나씩 돌아가며 멈춘다.",
       stack: "Python 3 · kubectl exec · SIGSTOP / SIGCONT",
-      jd: ["“maintaining an extremely high availability and reliability bar” — 실험의 독립 변수."],
+      jd: ["“maintaining an extremely high availability and reliability bar” — 실험의 독립 변수"],
       caveat: "멈춤 시작 시각은 kubectl exec 때문에 약 100ms 오차가 있다. STOP·CONT 시각은 컨테이너 안에서 기록했다.",
     },
     {
       id: "prometheus",
       name: "Prometheus · Kafka Exporter",
-      role: "Strimzi 브로커 지표, 컨슈머 lag, 서비스 지표를 5초마다 모은다.",
+      role: "Strimzi 브로커 지표, 컨슈머 lag, 서비스 지표를 5초마다 모은다",
       stack: "Prometheus v3.16.0 · Kafka Exporter · 수집 간격 5초",
       jd: ["“necessary tooling and automation to efficiently operate the infrastructure”"],
-      caveat: "멈춘 브로커는 수집하지 못해 그동안의 브로커 지표가 비어 있다.",
+      caveat: "멈춘 브로커는 수집하지 못해 그동안의 브로커 지표가 비어 있다",
     },
     {
       id: "canary",
       name: "VM 멈춤 canary",
       role: "아무 일도 하지 않는 프로세스가 얼마나 늦게 깨어나는지 기록한다. 결함과 VM의 흔들림을 구분하는 데 쓴다.",
       stack: "Go · 당근 실험의 canary를 가져옴",
-      jd: ["“extremely high availability and reliability bar” — 측정값이 시스템의 것인지 환경의 것인지 가르는 도구."],
-      caveat: "모든 창에서 5ms 이상 늦게 깨어난 적이 있다(창마다 6–19번, 최대 40.8ms).",
+      jd: ["“extremely high availability and reliability bar” — 측정값이 시스템의 것인지 환경의 것인지 가르는 도구"],
+      caveat: "모든 창에서 5ms 이상 늦게 깨어난 적이 있다(창마다 6–19번, 최대 40.8ms)",
     },
     {
       id: "env",
       name: "측정 환경 (Apple M4 Pro → Docker VM)",
-      role: "브로커, 컨트롤러, 서비스, k6가 모두 이 VM 하나를 나눠 쓴다.",
+      role: "브로커, 컨트롤러, 서비스, k6가 모두 이 VM 하나를 나눠 쓴다",
       stack: "Apple M4 Pro · 메모리 24GiB · Docker Desktop VM 12 vCPU / 11.67GiB · kind 노드 1개",
       jd: ["“across ~1k brokers” — 운영은 브로커마다 기계와 디스크가 따로 있다. 데모는 그 반대다."],
-      caveat: "결함 없는 창 1–3에서부터 P1·P2를 넘었다.",
+      caveat: "결함 없는 창 1–3에서부터 P1·P2를 넘었다",
     },
   ],
 
@@ -373,18 +373,18 @@ export const redditMessaging: Demo = {
     {
       kind: "bullets",
       items: [
-        "공고 수치(50M+ msg/s · 100GB/s · 1PB+ · ~1k 브로커)는 재현하지 않았다.",
-        "브로커 3대에 RF 3이라 멈춘 브로커가 모든 파티션의 ISR에 들어 있다. 운영에서는 일부 파티션만 해당한다.",
-        "결함 없는 창에서도 P1·P2를 넘었다. 모든 컴포넌트와 k6가 Docker VM 하나(12 vCPU, 11.67GiB)를 나눠 쓴다.",
-        "CDC(Debezium) · Kafka 기반 큐(Kafqueue) · 클러스터 간 복제 · 여러 리전 · managed 부분은 재현하지 않았다.",
+        "공고 수치(50M+ msg/s · 100GB/s · 1PB+ · ~1k 브로커)는 재현하지 않았다",
+        "브로커 3대에 RF 3이라 멈춘 브로커가 모든 파티션의 ISR에 들어 있다. 운영에서는 일부 파티션만 해당한다",
+        "결함 없는 창에서도 P1·P2를 넘었다. 모든 컴포넌트와 k6가 Docker VM 하나(12 vCPU, 11.67GiB)를 나눠 쓴다",
+        "CDC(Debezium) · Kafka 기반 큐(Kafqueue) · 클러스터 간 복제 · 여러 리전 · managed 부분은 재현하지 않았다",
       ],
     },
     {
       kind: "bullets",
       items: [
-        "브로커 아래의 디스크·네트워크·컨트롤러가 나빠질 때와, 플랫폼 사용자 하나가 이상하게 동작할 때는 아직 실험하지 않았다.",
-        "멈춤 길이 10초·30초와 CPU 부족 결함은 후보로 남아 있다.",
-        "회고는 아직 쓰지 않았다.",
+        "브로커 아래의 디스크·네트워크·컨트롤러가 나빠질 때와, 플랫폼 사용자 하나가 이상하게 동작할 때는 아직 실험하지 않았다",
+        "멈춤 길이 10초·30초와 CPU 부족 결함은 후보로 남아 있다",
+        "회고는 아직 쓰지 않았다",
       ],
     },
   ],
