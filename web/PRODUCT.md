@@ -55,8 +55,10 @@ posting claims — including where the demo misses.
   topology with scenario tabs, component inspector and result table → open questions.
 - Core only (decided 2026-12-14): the page carries no explanatory prose, measurement-condition
   sentences, evidence column, decision rationale, experiment notes, reproduce commands or folder
-  layout. Those live in the repository — `README.md`, `architecture.md`, `experiments/` — which the
-  inspector's source links point to. Measurement conditions survive as a few words in the comparison
+  layout. Those live in the repository — `README.md`, `architecture.md`, `experiments/`.
+- Self-contained (decided 2026-12-14): a demo page does not link to or name the repository's
+  documents (`README §6`, `architecture.md §2`, experiment files). At most it restates the fact in
+  a few words. The inspector's links to source code files remain. Measurement conditions survive as a few words in the comparison
   table's condition column.
 - Content lives only in `src/data/demos/`; a posting is added as one data file plus a catalog entry.
 - Terminology: JD / posting, demo, scenario, experiment, mapping table, verdict (pass / fail /
