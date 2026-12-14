@@ -27,8 +27,8 @@ a failed experiment they want the author to explain. (Confirmed, 2026-12-13.)
 
 Handoff (decided 2026-12-13): one page, two depths. The recruiter reads the top — summary with the
 two request paths, claim versus measured, the experiment's question, the mapping table — and
-forwards the same link; the technical interviewer continues below a rule into the topology, the
-reproduce steps and the open questions.
+forwards the same link; the technical interviewer continues below a rule into the topology and
+the open questions.
 
 ## Positioning
 
@@ -52,12 +52,11 @@ posting claims — including where the demo misses.
   position; each card opens the demo at `/<slug>`.
 - Demo page: summary with the serving and ingest path strip → claim versus measured (measured
   rows first) → the experiment's question → JD mapping (requirement and implementation) → rule →
-  topology with scenario tabs, component inspector and result table → reproduce commands and
-  folder layout → open questions.
+  topology with scenario tabs, component inspector and result table → open questions.
 - Core only (decided 2026-12-14): the page carries no explanatory prose, measurement-condition
-  sentences, evidence column, decision rationale or experiment notes. Those live in the
-  repository — `README.md`, `architecture.md`, `experiments/` — which the inspector's source links
-  and the folder layout point to. Measurement conditions survive as a few words in the comparison
+  sentences, evidence column, decision rationale, experiment notes, reproduce commands or folder
+  layout. Those live in the repository — `README.md`, `architecture.md`, `experiments/` — which the
+  inspector's source links point to. Measurement conditions survive as a few words in the comparison
   table's condition column.
 - Content lives only in `src/data/demos/`; a posting is added as one data file plus a catalog entry.
 - Terminology: JD / posting, demo, scenario, experiment, mapping table, verdict (pass / fail /

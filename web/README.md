@@ -61,8 +61,7 @@ src/data/demos/
    inspector all render from that file. Order is controlled by `Demo.order`.
 
 Each demo file carries its own scenarios (`nodes`, `edges` with handle ids `sr`/`sl`/`sb` for
-source and `tl`/`tr`/`tt` for target), the component inspector content, the note tabs and the
-reproduce commands.
+source and `tl`/`tr`/`tt` for target), the component inspector content and the note blocks.
 
 ## The rule this site follows
 
@@ -77,7 +76,7 @@ invented for presentation, including the parts where the demo misses the posting
 | Path | Contents |
 | --- | --- |
 | `app/page.tsx` | Index: one card per demo with the company logo and position |
-| `app/[slug]/page.tsx` | Demo page composition: summary with path strip → claim vs measured → experiment question → JD mapping → topology → reproduce → open questions |
+| `app/[slug]/page.tsx` | Demo page composition: summary with path strip → claim vs measured → experiment question → JD mapping → topology → open questions |
 | `app/_components/` | Section components; `Topology.tsx` + `ServiceNode.tsx` + `Inspector.tsx` are the client-side diagram |
 | `app/globals.css` | Theme tokens (light/dark), the canvas grid, React Flow skin |
 | `src/data/demos/` | Demo data — the only place content lives |
