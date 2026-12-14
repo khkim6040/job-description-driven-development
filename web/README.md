@@ -81,4 +81,4 @@ invented for presentation, including the parts where the demo misses the posting
 | `app/globals.css` | Theme tokens (light/dark), the canvas grid, React Flow skin |
 | `src/data/demos/` | Demo data — the only place content lives |
 | `public/logos/` | Company logos for the index cards |
-| `lib/repo.ts` | GitHub links for source-code shortcuts (`/blob` for files, `/tree` for directories) |
+| `lib/repo.ts` | The repository URL used by the header and footer |
