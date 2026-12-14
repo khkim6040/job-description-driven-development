@@ -5,9 +5,10 @@
   "description": "Interactive architecture topology portfolio for the job-description-driven-development demos",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run check:copy && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "check:copy": "node scripts/check-copy.mjs"
   },
   "dependencies": {
     "@xyflow/react": "^12.12.1",
