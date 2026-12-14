@@ -21,6 +21,7 @@ export const karrotMlDataPlatform: Demo = {
   slug: "karrot-ml-data-platform",
   order: 1,
   company: "당근 (Karrot)",
+  logo: "/logos/karrot.svg",
   role: "Software Engineer, Backend — 피드 (ML Data Platform)",
   team: "피드실 ML 데이터 플랫폼팀 · 정규직",
   postingUrl: "https://about.daangn.com/jobs/6652141003/",

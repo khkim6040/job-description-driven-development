@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Github } from "lucide-react";
 import { REPO_URL } from "@/lib/repo";
 import { ThemeToggle } from "./ThemeToggle";
@@ -25,7 +26,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas">
       <div className="mx-auto flex max-w-[1440px] items-center gap-4 px-4 py-3 sm:px-7">
-        <a href="#top" className="flex items-center gap-2.5">
+        <Link href="/" className="flex items-center gap-2.5">
           <Glyph />
           <span className="leading-tight">
             <span className="block text-[15px] font-semibold tracking-tight">JDDD Architecture</span>
@@ -33,7 +34,7 @@ export function Header() {
               Job-Description-Driven Development
             </span>
           </span>
-        </a>
+        </Link>
 
         <p className="ml-6 hidden max-w-[520px] text-[14px] leading-snug text-muted xl:block">
           JD의 문제를 실제 아키텍처와 실험으로 증명하는 백엔드 포트폴리오

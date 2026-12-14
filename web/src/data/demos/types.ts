@@ -111,6 +111,8 @@ export type Demo = {
   slug: string;
   order: number;
   company: string;
+  /** Path under `public/`, shown on the index card. */
+  logo: string;
   role: string;
   team: string;
   postingUrl: string;
