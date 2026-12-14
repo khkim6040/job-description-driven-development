@@ -18,16 +18,17 @@ the author rereading their own experiments.
 
 ## Product Purpose
 
-The site presents the demos in this repository, one posting per page: the posting's own numbers,
-a table mapping each requirement to the implementation behind it, an interactive architecture
-topology, and the measured results from `experiments/`.
+The site presents the demos in this repository, one posting per page: the two request paths that
+were rebuilt, the posting's own numbers next to what was measured, a table mapping each
+requirement to the implementation behind it, and an interactive architecture topology.
 
 Success: the reader leaves with concrete interview questions — a design decision, a trade-off or
 a failed experiment they want the author to explain. (Confirmed, 2026-12-13.)
 
-Handoff (decided 2026-12-13): one page, two depths. The recruiter reads the top — summary, claim
-versus measured, the experiment's question, the mapping table — and forwards the same link; the
-technical interviewer continues below a marked line into the topology, notes and reproduce steps.
+Handoff (decided 2026-12-13): one page, two depths. The recruiter reads the top — summary with the
+two request paths, claim versus measured, the experiment's question, the mapping table — and
+forwards the same link; the technical interviewer continues below a rule into the topology, the
+reproduce steps and the open questions.
 
 ## Positioning
 
@@ -47,8 +48,15 @@ posting claims — including where the demo misses.
 - **Binding (confirmed): every number on the page is copied from a file in this repository** —
   `jd.md`, the demo `README.md`, `experiments/`, `architecture.md` — and estimates are labelled
   as estimates. Nothing is invented for presentation.
-- Current page: demo catalog → summary → JD mapping → topology with scenario tabs and component
-  inspector → notes → reproduce commands.
+- Current page: summary with the serving and ingest path strip → claim versus measured (measured
+  rows first) → the experiment's question → JD mapping (requirement and implementation) → rule →
+  topology with scenario tabs, component inspector and result table → reproduce commands and
+  folder layout → open questions. The demo catalog appears only when there is more than one demo.
+- Core only (decided 2026-12-14): the page carries no explanatory prose, measurement-condition
+  sentences, evidence column, decision rationale or experiment notes. Those live in the
+  repository — `README.md`, `architecture.md`, `experiments/` — which the inspector's source links
+  and the folder layout point to. Measurement conditions survive as a few words in the comparison
+  table's condition column.
 - Content lives only in `src/data/demos/`; a posting is added as one data file plus a catalog entry.
 - Terminology: JD / posting, demo, scenario, experiment, mapping table, verdict (pass / fail /
   record), requirement status (verified / partial / out).
