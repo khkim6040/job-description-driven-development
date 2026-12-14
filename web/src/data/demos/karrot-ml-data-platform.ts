@@ -55,7 +55,7 @@ export const karrotMlDataPlatform: Demo = {
         claim: "응답 시간 한도 (1,000건 중 999건)",
         claimValue: "p99.9 ≤ 30ms",
         measured: "9.26 ms",
-        condition: "400 rps · Run C",
+        condition: "400 rps · 2분",
         verdict: "pass",
       },
       {
@@ -67,14 +67,14 @@ export const karrotMlDataPlatform: Demo = {
         claim: "처리량 (초당 요청 수)",
         claimValue: "100K+ rps",
         measured: "40K rps",
-        condition: "장비 한 대의 한계 · Run D",
+        condition: "장비 한 대의 한계",
         verdict: "not-reproduced",
       },
       {
         claim: "이벤트 스트림",
         claimValue: "100+",
         measured: "300 events/s",
-        condition: "처리 지연 7ms · Run C",
+        condition: "처리 지연 7ms",
         verdict: "reduced",
       },
       {
@@ -185,7 +185,7 @@ export const karrotMlDataPlatform: Demo = {
         "“Go, gRPC, Redis …” — 서빙은 공고가 말한 Go+gRPC로, 상태는 Redis에만 둔다.",
       ],
       caveat:
-        "100K rps는 이 데모가 재현하지 못한다. Run D의 무릎(~40K/s, ~3.5코어)에서 절반을 헤드룸으로 두면 5–10 파드가 필요하다는 것은 추정이다.",
+        "100K rps는 이 데모가 재현하지 못한다. 이 호스트의 한계점(~40K/s, ~3.5코어)에서 절반을 헤드룸으로 두면 5–10 파드가 필요하다는 것은 추정이다.",
     },
     {
       id: "redis-store",
@@ -209,7 +209,7 @@ export const karrotMlDataPlatform: Demo = {
         "“준 실시간 수집” — 배치가 아니라 이벤트가 도착하는 대로 피쳐에 반영한다.",
       ],
       caveat:
-        "브로커 재시작·리밸런스·멀티호스트 동작은 어떤 런에서도 다루지 않았다.",
+        "브로커 재시작·리밸런스·멀티호스트 동작은 어떤 실행에서도 다루지 않았다.",
     },
     {
       id: "pipeline",
@@ -221,7 +221,7 @@ export const karrotMlDataPlatform: Demo = {
         "“Data Quality 모니터링 시스템을 구축” — 분류 결과와 지연을 매 배치마다 계수한다.",
       ],
       caveat:
-        "500레코드 poll(사용자 ~380명, EVALSHA ~380회 ≈ 10–20ms)은 추정이다. 300 events/s에서는 poll이 ~30 사용자라 Compose 런에서 500레코드 poll이 나온 적이 없다.",
+        "500레코드 poll(사용자 ~380명, EVALSHA ~380회 ≈ 10–20ms)은 추정이다. 300 events/s에서는 poll이 ~30 사용자라 Compose 실행에서 500레코드 poll이 나온 적이 없다.",
     },
     {
       id: "simulator",
@@ -326,7 +326,7 @@ export const karrotMlDataPlatform: Demo = {
       stack: "Apple M4 Pro 12코어(8P+4E) · Docker Desktop 29.2.1 · VM 12 vCPU / 7.65 GiB",
       jd: ["“대규모 트래픽 환경” — 운영에서는 로드 제너레이터도 DB도 서빙 파드와 같은 박스에 두지 않는다. 데모는 그 반대다."],
       caveat:
-        "이 환경의 수치는 파드 용량이 아니다. Run D의 무릎은 k6가 안에 있는 한 VM의 무릎이다.",
+        "이 환경의 수치는 파드 용량이 아니다. 40K rps라는 한계점은 k6가 안에 있는 VM 하나의 한계점이다.",
     },
   ],
 
@@ -453,14 +453,14 @@ export const karrotMlDataPlatform: Demo = {
         },
       ],
       result: {
-        title: "Run C — Compose 스택 그대로, 2분",
+        title: "정상 부하 — Compose 스택 그대로, 2분",
         rows: [
           { metric: "GetFeatures p99.9 (k6 end-to-end)", value: "9.26 ms", threshold: "≤ 30 ms", verdict: "pass" },
           { metric: "GetFeatures p99.9 (서버 자체 창)", value: "6.01 ms", threshold: "—", verdict: "record" },
           { metric: "BatchGetFeatures p99.9 (20명)", value: "8.79 ms", threshold: "≤ 30 ms", verdict: "pass" },
           { metric: "checks", value: "100,804 통과 · 0 실패", verdict: "pass" },
           { metric: "파이프라인", value: "poll당 ~30 사용자 · 쓰기 <1ms · lag 7ms", verdict: "record" },
-          { metric: "Run D — 이 호스트의 무릎", value: "40,000 rps: 중앙값 0.89–1.01ms, p99 16.6–18.2ms", verdict: "record" },
+          { metric: "이 호스트의 한계점 (요청률을 올려 가며 측정)", value: "40,000 rps: 중앙값 0.89–1.01ms, p99 16.6–18.2ms", verdict: "record" },
         ],
       },
     },
