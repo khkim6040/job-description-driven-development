@@ -72,9 +72,10 @@ posting claims — including where the demo misses.
 ## Brand Commitments
 
 - Name: "JDDD Architecture", expansion "Job-Description-Driven Development".
-- Tagline in use: "JD의 문제를 실제 아키텍처와 실험으로 증명하는 백엔드 포트폴리오".
-- Footer disclaimer: independent learning work, no affiliation with or endorsement by the
-  companies referenced, no company code or internal documents, synthetic traffic and users only.
+- Tagline: "JD의 문제를 실제 아키텍처와 실험으로 증명하는 백엔드 포트폴리오". Used only in the
+  page metadata (search results, link previews); removed from the header on 2026-12-14.
+- No footer disclaimer (removed by the author's decision, 2026-12-14). The index shows company
+  logos without a no-affiliation statement.
 
 ## Evidence on Hand
 
