@@ -2,7 +2,7 @@ import type { Demo, NoteBlock } from "./types";
 
 // Shared by the always-visible lead block and the places these sentences first appeared.
 const experimentQuestion: NoteBlock = { kind: "quote", text: "각 컴포넌트의 지연이 클 때 어떻게 처리하기에 p99.9를 30ms 이내로 유지할 수 있는가?" };
-const retroQuote: NoteBlock = { kind: "quote", text: "Redis만 느려지는 연출된 장애에서는 fail-closed로 p99.9가 보장되었음. 그러나 다른 인프라(현재 구성에서는 VM)에 예상치 못한 문제가 생기면 fail-closed여도 p99.9 SLO를 보장하지 못할 수 있음." };
+const retroQuote: NoteBlock = { kind: "quote", text: "Redis만 느려지는 연출된 장애에서는 fail-closed로 p99.9가 보장되었음. 그러나 다른 인프라(현재 구성에서는 VM)에 예상치 못한 문제가 생기면 fail-closed여도 p99.9 SLO를 보장하지 못할 수 있음" };
 
 /**
  * Demo 1 — the Karrot (당근) ML data platform posting.
