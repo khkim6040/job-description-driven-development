@@ -57,7 +57,9 @@ src/data/demos/
 1. Create `src/data/demos/<company>-<system>.ts` exporting a `Demo`.
 2. Add it to the `demos` array in `index.ts`.
 3. Put the company logo in `public/logos/` and point `Demo.logo` at it.
-4. Nothing else changes: the index card, the `/<slug>` route, scenario tabs, topology and
+4. Write the copy by the rules in [`AGENTS.md`](AGENTS.md); `npm run check:copy` (also run by
+   `npm run build`) fails on the ones a script can catch.
+5. Nothing else changes: the index card, the `/<slug>` route, scenario tabs, topology and
    inspector all render from that file. Order is controlled by `Demo.order`.
 
 Each demo file carries its own scenarios (`nodes`, `edges` with handle ids `sr`/`sl`/`sb` for
