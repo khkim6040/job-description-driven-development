@@ -56,7 +56,7 @@ export const redditMessaging: Demo = {
   company: "Reddit",
   logo: "/logos/reddit.svg",
   role: "Senior Software Engineer - Messaging",
-  team: "Messaging Infra · Remote - United States",
+  team: "Messaging Infra",
   postingUrl: "https://job-boards.greenhouse.io/reddit/jobs/8106246",
   archived: "2026-12-06",
   summary:
