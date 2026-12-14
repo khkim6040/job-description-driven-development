@@ -35,7 +35,7 @@ export default async function DemoPage({ params }: Props) {
         <JdMapping demo={demo} />
         <hr className="mt-20 border-line" />
         <Topology demo={demo} />
-        <NoteSection id="open" title="아직 답하지 못한 것" blocks={demo.open} />
+        <NoteSection id="open" title="남은 것들" blocks={demo.open} />
       </main>
       <Footer archived={demo.archived} />
     </div>
