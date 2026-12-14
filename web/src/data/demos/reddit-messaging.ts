@@ -60,7 +60,7 @@ export const redditMessaging: Demo = {
   postingUrl: "https://job-boards.greenhouse.io/reddit/jobs/8106246",
   archived: "2026-12-06",
   summary:
-    "공고의 스택(Kafka · Kubernetes · Strimzi)으로 메시징 계층을 노트북에 다시 만들고, 브로커 한 대가 1초 멈출 때 프로듀서가 받는 영향을 측정했습니다.",
+    "공고의 스택(Kafka · Kubernetes · Strimzi)에서 브로커 한 대가 1초 멈출 때 프로듀서가 받는 영향을 측정했습니다.",
 
   stack: [
     { group: "플랫폼 · 재현", items: ["Kafka 4.3.2 (KRaft)", "Kubernetes (kind)", "Strimzi 1.3.1"] },
