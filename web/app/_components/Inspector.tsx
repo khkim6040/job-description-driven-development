@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowRight, Code2, FlaskConical, MousePointerClick, Scale, Target } from "lucide-react";
+import { AlertTriangle, ArrowRight, Code2, MousePointerClick, Target } from "lucide-react";
 import { repoUrl } from "@/lib/repo";
 import type { ComponentDetail, TopologyNode } from "@/src/data/demos/types";
 
@@ -31,12 +31,8 @@ export function Inspector({
       <aside className="panel flex h-full flex-col rounded-2xl p-5">
         <div className="flex items-center gap-2 text-muted">
           <MousePointerClick className="h-4 w-4" aria-hidden />
-          <span className="text-[13px] font-medium">노드를 클릭하면 여기에 근거가 열립니다</span>
+          <span className="text-[13px] font-medium">노드를 선택하세요</span>
         </div>
-        <p className="mt-2 text-[14px] leading-relaxed text-muted">
-          각 노드는 네 가지를 답합니다: 어떤 JD 요구사항을 해결하는지, 왜 이 선택인지(대안 대비
-          트레이드오프), 실험이 무엇을 측정했는지, 코드가 어디 있는지.
-        </p>
         <ul className="mt-4 space-y-1.5">
           {candidates.slice(0, 8).map((node) => (
             <li key={node.id}>
@@ -76,35 +72,6 @@ export function Inspector({
             {detail.jd.map((item) => (
               <li key={item} className="flex gap-2 text-[13px] leading-[1.65] text-ink/90">
                 <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-muted" aria-hidden />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section>
-          <SectionTitle icon={Scale}>
-            선택 이유 · 대안 대비 트레이드오프
-          </SectionTitle>
-          <div className="divide-y divide-line">
-            {detail.decisions.map((decision) => (
-              <div key={decision.choice} className="py-2.5 first:pt-0 last:pb-0">
-                <p className="text-[13px] font-semibold leading-snug">{decision.choice}</p>
-                <p className="mt-1 text-[12px] text-muted">대안 · {decision.alternative}</p>
-                <p className="mt-1.5 text-[12px] leading-[1.6] text-ink/80">{decision.reason}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section>
-          <SectionTitle icon={FlaskConical}>
-            실험 검증 결과
-          </SectionTitle>
-          <ul className="space-y-1.5">
-            {detail.evidence.map((item) => (
-              <li key={item} className="flex gap-2 text-[12px] leading-[1.65] text-ink/85">
-                <span className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-muted" aria-hidden />
                 <span>{item}</span>
               </li>
             ))}

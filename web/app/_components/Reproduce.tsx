@@ -18,7 +18,6 @@ export function Reproduce({ demo }: { demo: Demo }) {
                 <pre className="mono mt-2 overflow-x-auto rounded-lg bg-panel-2 px-3 py-2.5 text-[12px] leading-[1.7] text-ink/85">
                   <code>{item.code}</code>
                 </pre>
-                {item.note ? <p className="mt-1.5 text-[12px] leading-relaxed text-muted">{item.note}</p> : null}
               </div>
             ))}
           </div>

@@ -42,10 +42,6 @@ export function JdMapping({ demo }: { demo: Demo }) {
           <h2 className="text-[20px] font-semibold tracking-tight">
               JD 요구사항 ↔ 내 구현
             </h2>
-          <p className="mt-2 max-w-[70ch] text-[14px] leading-relaxed text-muted">
-            공고 문장을 그대로 인용하고, 그 문장에 대응하는 구현과 근거를 같은 줄에 둡니다. 근거가
-            없는 줄은 만들지 않았습니다.
-          </p>
       </div>
 
       <div className="mb-8 space-y-2.5">
@@ -68,13 +64,9 @@ export function JdMapping({ demo }: { demo: Demo }) {
         ))}
       </div>
 
-      <p className="mb-2 text-[12px] leading-relaxed text-muted">
-        검증 = 측정으로 확인 · 부분 재현 = 형태는 같고 규모는 축소 · 범위 제외 = 손실을 §2에 명시
-      </p>
-
       <div className="overflow-hidden rounded-xl border border-line bg-panel">
-        <div className="hidden grid-cols-[minmax(0,1.05fr)_minmax(0,1.1fr)_minmax(0,1.1fr)] gap-6 border-b border-line bg-panel-2 px-5 py-2.5 lg:grid">
-          {["공고가 요구한 것", "구현", "근거 (측정 · 문서)"].map((label) => (
+        <div className="hidden grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-6 border-b border-line bg-panel-2 px-5 py-2.5 lg:grid">
+          {["공고가 요구한 것", "구현"].map((label) => (
             <span key={label} className="text-[12px] text-muted">
               {label}
             </span>
@@ -85,7 +77,7 @@ export function JdMapping({ demo }: { demo: Demo }) {
           {demo.jdRows.map((row, index) => (
             <div
               key={row.requirement}
-              className="grid gap-x-6 gap-y-3 px-4 py-4 transition-colors hover:bg-panel-2/60 sm:px-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.1fr)_minmax(0,1.1fr)]"
+              className="grid gap-x-6 gap-y-3 px-4 py-4 transition-colors hover:bg-panel-2/60 sm:px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]"
             >
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -103,13 +95,6 @@ export function JdMapping({ demo }: { demo: Demo }) {
                   구현
                 </span>
                 <p className="text-[14px] leading-[1.7] text-ink/90">{row.implementation}</p>
-              </div>
-
-              <div>
-                <span className="mb-1 block text-[12px] text-muted lg:hidden">
-                  근거
-                </span>
-                <p className="text-[14px] leading-[1.7] text-muted">{row.evidence}</p>
               </div>
             </div>
           ))}

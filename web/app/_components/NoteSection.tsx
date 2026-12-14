@@ -1,7 +1,33 @@
 import type { NoteBlock } from "@/src/data/demos/types";
-import { Block } from "./NotesTabs";
 
-/** A titled run of note blocks that is always open, unlike the tabbed notes. */
+function Block({ block }: { block: NoteBlock }) {
+  switch (block.kind) {
+    case "p":
+      return <p className="text-[14px] leading-[1.85] text-ink/85">{block.text}</p>;
+    case "bullets":
+      return (
+        <ul className="space-y-1.5">
+          {block.items.map((item) => (
+            <li key={item} className="flex gap-2 text-[14px] leading-[1.75] text-ink/85">
+              <span className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-muted" aria-hidden />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      );
+    case "quote":
+      return (
+        <blockquote className="rounded-lg border border-line bg-panel-2/70 px-3 py-2">
+          <p className="text-[14px] leading-[1.75] text-ink/85">{block.text}</p>
+          {block.cite ? <cite className="mt-1.5 block text-[12px] not-italic text-muted">— {block.cite}</cite> : null}
+        </blockquote>
+      );
+    default:
+      return null;
+  }
+}
+
+/** A titled run of note blocks. */
 export function NoteSection({
   id,
   title,

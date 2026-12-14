@@ -15,7 +15,7 @@ export type ComparisonRow = {
   /** The posting's figure, or the threshold this repository set for itself. */
   claimValue?: string;
   measured: string;
-  /** The load, run and caveat the measurement was taken under. */
+  /** The load and run the measurement was taken under, a few words. */
   condition: string;
   verdict: "pass" | "fail" | "not-reproduced" | "reduced";
 };
@@ -67,25 +67,14 @@ export type ScenarioResultRow = {
 export type Scenario = {
   id: string;
   label: string;
-  intent: string;
   nodes: TopologyNode[];
   edges: TopologyEdge[];
-  /** What the emphasis means in this scenario, one line each. */
-  highlights: string[];
   result: {
     /** The repository document the rows were copied from, shown next to the title. */
     source: string;
     title: string;
-    context: string;
     rows: ScenarioResultRow[];
-    footnote?: string;
   };
-};
-
-export type Decision = {
-  choice: string;
-  alternative: string;
-  reason: string;
 };
 
 export type SourceLink = {
@@ -101,9 +90,6 @@ export type ComponentDetail = {
   stack: string;
   /** The JD requirement this node answers, quoted or paraphrased from jd.md. */
   jd: string[];
-  decisions: Decision[];
-  /** Measured results only, each with its run or document as the origin. */
-  evidence: string[];
   sources: SourceLink[];
   /** What this node does not prove, or which experiment never touched it. */
   caveat?: string;
@@ -112,18 +98,12 @@ export type ComponentDetail = {
 export type NoteBlock =
   | { kind: "p"; text: string }
   | { kind: "bullets"; items: string[] }
-  | { kind: "quote"; text: string; cite?: string }
-  | { kind: "table"; headers: string[]; rows: string[][]; note?: string }
-  | {
-      kind: "items";
-      items: { title: string; body: string; tone?: "good" | "warn" | "bad" }[];
-    };
+  | { kind: "quote"; text: string; cite?: string };
 
 export type JdRow = {
   requirement: string;
   quote: string;
   implementation: string;
-  evidence: string;
   status: "verified" | "partial" | "out";
 };
 
@@ -146,7 +126,8 @@ export type Demo = {
   jdRows: JdRow[];
   components: ComponentDetail[];
   scenarios: Scenario[];
-  notes: { id: string; label: string; blocks: NoteBlock[] }[];
-  reproduce: { label: string; code: string; note?: string }[];
+  /** What the demo did not reproduce or answer; closes the page. */
+  open: NoteBlock[];
+  reproduce: { label: string; code: string }[];
   layout: { path: string; what: string }[];
 };

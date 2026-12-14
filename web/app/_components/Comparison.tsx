@@ -1,4 +1,4 @@
-import { CheckCircle2, CircleDot, CircleSlash, Quote, XCircle } from "lucide-react";
+import { CheckCircle2, CircleDot, CircleSlash, XCircle } from "lucide-react";
 import type { ComparisonRow, Demo } from "@/src/data/demos/types";
 
 const verdictMeta: Record<
@@ -120,15 +120,6 @@ export function Comparison({ demo }: { demo: Demo }) {
           rows={demo.comparison.own}
         />
       </div>
-
-      <p className="mt-3 flex max-w-[80ch] gap-2 text-[13px] leading-relaxed text-muted">
-        <Quote className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
-        <span>
-          공고 수치는 사양으로만 쓰였습니다. 재현한 것과 못 한 것을 나눠 적는 규칙은 레포 README의
-          “Numbers are labelled”입니다. Run C·D는 README §6의 측정 런, 실험 01은 experiments/의 장애
-          주입 실험입니다.
-        </span>
-      </p>
     </section>
   );
 }

@@ -9,7 +9,7 @@ import {
   type NodeMouseHandler,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import { FlaskConical, Info, MousePointerClick } from "lucide-react";
+import { FlaskConical } from "lucide-react";
 import type { Demo, EdgeEmphasis, Scenario, ScenarioResultRow } from "@/src/data/demos/types";
 import { Inspector } from "./Inspector";
 import { ServiceNode, type JdddNode, type JdddNodeData } from "./ServiceNode";
@@ -61,8 +61,7 @@ function ResultBanner({ scenario }: { scenario: Scenario }) {
       </div>
 
       <div className="px-4 pt-3">
-        <p className="text-[12px] leading-relaxed text-muted">{result.context}</p>
-        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           {emphasisUsed.map((emphasis) => (
             <span key={emphasis} className="inline-flex items-center gap-1.5 text-[12px] text-muted">
               <span
@@ -128,12 +127,6 @@ function ResultBanner({ scenario }: { scenario: Scenario }) {
           </tbody>
         </table>
       </div>
-
-      {result.footnote ? (
-        <p className="border-t border-line px-4 py-2.5 text-[12px] leading-relaxed text-muted">
-          {result.footnote}
-        </p>
-      ) : null}
     </div>
   );
 }
@@ -232,10 +225,6 @@ export function Topology({ demo }: { demo: Demo }) {
           <h2 className="text-[20px] font-semibold tracking-tight">
               인터랙티브 아키텍처 토폴로지
             </h2>
-          <p className="mt-2 max-w-[74ch] text-[14px] leading-relaxed text-muted">
-            docker-compose.yml과 architecture.md에 있는 컴포넌트만 배치했습니다. 시나리오를 바꾸면
-            강조되는 경로와 하단의 실측 결과가 함께 바뀝니다.
-          </p>
         </div>
 
         <div
@@ -265,10 +254,6 @@ export function Topology({ demo }: { demo: Demo }) {
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_390px] xl:items-start">
         <div className="overflow-hidden rounded-2xl border border-line bg-panel">
-          <div className="flex flex-wrap items-start gap-x-4 gap-y-2 border-b border-line px-4 py-3">
-            <p className="max-w-[70ch] text-[13px] leading-relaxed text-ink/85">{scenario.intent}</p>
-          </div>
-
           {/* Below 720px the graph would shrink past legibility, so the canvas scrolls sideways instead. */}
           <div className="scroll-slim overflow-x-auto" role="region" aria-label="아키텍처 토폴로지" tabIndex={0}>
           <div className="grid-bg h-[420px] w-full min-w-[720px] sm:h-[470px] xl:h-[500px]">
@@ -325,21 +310,6 @@ export function Topology({ demo }: { demo: Demo }) {
               })}
             </div>
           </div>
-
-          <div className="border-t border-line px-4 py-2.5">
-            <ul className="space-y-1">
-              {scenario.highlights.map((line) => (
-                <li key={line} className="flex gap-2 text-[12px] leading-relaxed text-muted">
-                  <span className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-muted" aria-hidden />
-                  <span>{line}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2 flex items-center gap-1.5 text-[12px] text-muted">
-              <MousePointerClick className="h-3 w-3 shrink-0" aria-hidden />
-              노드를 클릭하거나 위 목록에서 고르면 인스펙터에 근거가 열립니다 · 확대는 +/− 버튼
-            </p>
-          </div>
         </div>
 
         <div className="xl:sticky xl:top-[76px]">
@@ -352,14 +322,6 @@ export function Topology({ demo }: { demo: Demo }) {
       </div>
 
       <ResultBanner scenario={scenario} />
-
-      <p className="mt-3 flex items-start gap-2 text-[12px] leading-relaxed text-muted">
-        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-        <span>
-          모든 수치는 jd.md(공고 주장) · README.md §6(측정 런 A–E) · experiments/01(실험 기록) ·
-          architecture.md(추정)에서 왔습니다. 추정과 측정을 섞지 않으려고 표에 “추정”을 남겼습니다.
-        </span>
-      </p>
     </section>
   );
 }
