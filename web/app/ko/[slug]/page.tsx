@@ -1,4 +1,4 @@
-import { DemoPage, demoMetadata, demoParams } from "@/app/_components/pages";
+import { DemoPage, demoMetadata, demoParams } from "@/app/_components/DemoPage";
 
 type Props = { params: Promise<{ slug: string }> };
 

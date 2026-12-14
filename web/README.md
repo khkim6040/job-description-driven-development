@@ -80,7 +80,7 @@ invented for presentation, including the parts where the demo misses the posting
 | Path | Contents |
 | --- | --- |
 | `app/page.tsx`, `app/ko/page.tsx` | Index in English and Korean: one card per demo with the company logo and position |
-| `app/[slug]/page.tsx`, `app/ko/[slug]/page.tsx` | Demo page in English and Korean; both render `app/_components/pages.tsx`: summary with path strip → claim vs measured → experiment question → JD mapping → topology → open questions |
+| `app/[slug]/page.tsx`, `app/ko/[slug]/page.tsx` | Demo page in English and Korean; both render `app/_components/DemoPage.tsx`: summary with path strip → claim vs measured → experiment question → JD mapping → topology → open questions |
 | `app/_components/` | Section components; `Topology.tsx` + `ServiceNode.tsx` + `Inspector.tsx` are the client-side diagram |
 | `app/globals.css` | Theme tokens (light/dark), the canvas grid, React Flow skin |
 | `src/data/demos/` | Demo data — the only place content lives |

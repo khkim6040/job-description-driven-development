@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { hrefFor, ui, type Lang } from "@/lib/i18n";
 import { getDemo, getDemos } from "@/src/data/demos";
 import { Comparison } from "./Comparison";
-import { DemoCatalog } from "./DemoCatalog";
 import { DemoSummary } from "./DemoSummary";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
@@ -11,26 +10,8 @@ import { JdMapping } from "./JdMapping";
 import { NoteSection } from "./NoteSection";
 import { Topology } from "./Topology";
 
-// The two pages of the site, shared by the English routes (`/`, `/<slug>`) and the Korean ones
-// (`/ko`, `/ko/<slug>`). The root layout declares English, so each page sets its own `lang`.
-
-const languages = (slug?: string) => ({ en: hrefFor("en", slug), ko: hrefFor("ko", slug) });
-
-export function indexMetadata(lang: Lang): Metadata {
-  return { ...ui[lang].meta, alternates: { languages: languages() } };
-}
-
-export function IndexPage({ lang }: { lang: Lang }) {
-  return (
-    <div className="min-h-screen" lang={lang}>
-      <Header lang={lang} />
-      <main className="mx-auto max-w-[1440px] px-4 pb-8 sm:px-7">
-        <DemoCatalog demos={getDemos(lang)} lang={lang} />
-      </main>
-      <Footer lang={lang} />
-    </div>
-  );
-}
+// The demo page, shared by the English route (`/<slug>`) and the Korean one (`/ko/<slug>`).
+// The root layout declares English, so the page sets its own `lang`.
 
 export function demoParams() {
   return getDemos("en").map((demo) => ({ slug: demo.slug }));
@@ -42,7 +23,7 @@ export function demoMetadata(lang: Lang, slug: string): Metadata {
   return {
     title: `${demo.company} · ${demo.role} — JDDD Architecture`,
     description: demo.summary,
-    alternates: { languages: languages(slug) },
+    alternates: { languages: { en: hrefFor("en", slug), ko: hrefFor("ko", slug) } },
   };
 }
 

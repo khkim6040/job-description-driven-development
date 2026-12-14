@@ -1,4 +1,4 @@
-import { IndexPage, indexMetadata } from "@/app/_components/pages";
+import { IndexPage, indexMetadata } from "@/app/_components/IndexPage";
 
 export const metadata = indexMetadata("ko");
 
