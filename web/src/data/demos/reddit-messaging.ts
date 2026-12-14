@@ -146,21 +146,21 @@ export const redditMessaging: Demo = {
       quote:
         "Our messaging layer receives 50+ millions of messages/second serving 100GB/s of network traffic. We do this while efficiently storing over a petabyte of live topic data across ~1k brokers.",
       implementation:
-        "클러스터 하나에 브로커 3 + KRaft 컨트롤러 3. 토픽 3개, 각 6 파티션, RF 3. 부하는 post 1,000 rps, 분석 이벤트 초당 약 1,000개, 배경 5MB/s로 축소.",
+        "브로커 3 + KRaft 컨트롤러 3의 클러스터 하나. 토픽 3개, 각 6 파티션, RF 3.",
       status: "partial",
     },
     {
       requirement: "Kafka · Kubernetes · Strimzi",
       quote: "Experience working closely with technologies like Kafka, and Kubernetes. Strimzi is a huge plus!",
       implementation:
-        "kind 노드 1개 위 Strimzi 1.3.1, Kafka 4.3.2 KRaft. 노드 풀·토픽·브로커 지표를 deploy/kafka.yaml의 Strimzi 리소스로 선언.",
+        "kind 위 Strimzi 1.3.1, Kafka 4.3.2 KRaft. 노드 풀·토픽·브로커 지표를 Strimzi 리소스로 선언.",
       status: "verified",
     },
     {
       requirement: "높은 가용성·신뢰성",
       quote: "maintaining an extremely high availability and reliability bar",
       implementation:
-        "RF 3, min.insync.replicas 2, acks=all. 실험 01은 브로커 하나의 java 프로세스를 SIGSTOP으로 1초씩 3번 멈추고, 프로듀서 쪽 produce ack와 실패 수를 1분 창으로 측정.",
+        "RF 3, min.insync.replicas 2, acks=all. 브로커 한 대를 1초 멈추고 프로듀서 쪽 produce ack와 실패 수를 측정.",
       status: "partial",
     },
     {
@@ -168,7 +168,7 @@ export const redditMessaging: Demo = {
       quote:
         "Own the infrastructure (managed and self-hosted) that supports produce and consume requests along with the necessary tooling and automation to efficiently operate the infrastructure.",
       implementation:
-        "produce 경로 둘(post-service 직접 전송, feed-service → event-collector 배치)과 컨슈머 그룹 셋. run.py가 클러스터 준비·예열·결함 일정·결과 수집을 실행. managed 부분은 재현하지 않음.",
+        "produce 경로 둘(직접 전송, 콜렉터 배치)과 컨슈머 그룹 셋. 클러스터 준비·부하·결함 주입·결과 수집을 스크립트 하나로 자동화. managed 부분은 재현하지 않음.",
       status: "partial",
     },
     {
@@ -176,14 +176,14 @@ export const redditMessaging: Demo = {
       quote:
         "Refine and maintain our messaging infrastructure to support the asynchronous communication of services supporting hundreds of millions of users.",
       implementation:
-        "post-events를 search-indexer(Go)와 ml-features(Java)가 각자 컨슈머 그룹으로 읽고, analytics-events를 analytics-sink(Go)가 읽음. 컨슈머는 디코드만 함.",
+        "post-events를 search-indexer(Go)와 ml-features(Java)가 각자 컨슈머 그룹으로 읽고, analytics-events를 analytics-sink(Go)가 읽음.",
       status: "partial",
     },
     {
       requirement: "Golang · Python · C++ · Java",
       quote: "Software development experience in one or more general purpose programming languages; Golang, Python, C++, Java",
       implementation:
-        "Go 서비스 5개(franz-go v1.22.4)와 Java 컨슈머 1개(kafka-clients 4.4.0). Python은 하네스(run.py, analyze.py)에만 썼고 C++는 없음.",
+        "Go 서비스 5개와 Java 컨슈머 1개. Python은 실험 하네스에만 사용, C++는 없음.",
       status: "verified",
     },
   ],

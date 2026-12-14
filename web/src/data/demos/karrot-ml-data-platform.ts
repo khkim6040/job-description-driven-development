@@ -124,7 +124,7 @@ export const karrotMlDataPlatform: Demo = {
       requirement: "30ms p99.9에 100K+ rps",
       quote: "초당 100K+ 대용량 트래픽을 p99.9 기준 30ms 이하로 처리하고 있어요",
       implementation:
-        "요청당 Redis 1회(HGETALL)만 두고, k6 threshold를 공고와 같은 p(99.9)<30으로 건다. 실험 01은 30ms 예산이 의존성 timeout·fail-closed 정책·측정 창에 어떻게 걸리는지 10개 1분 창으로 측정.",
+        "요청당 Redis 조회 1회(HGETALL). k6 threshold를 공고와 같은 p(99.9)<30으로 설정.",
       status: "partial",
     },
     {
@@ -132,21 +132,21 @@ export const karrotMlDataPlatform: Demo = {
       quote:
         "Kafka, GCP Pub/Sub에서 100+개의 이벤트 스트림을 처리해 1,000개가 넘는 피쳐를 피쳐 스토어를 통해 제공하고 있어요",
       implementation:
-        "Kafka 단일 KRaft 노드 + feed.events 6 파티션, userId를 키로 사용자별 순서를 보장. Kotlin 컨슈머가 poll 500 → 4분류 → 사용자별 fold → 사용자당 EVALSHA 1회.",
+        "Kafka 단일 KRaft 노드, feed.events 6 파티션, userId 키로 사용자별 순서 보장. Kotlin 컨슈머가 사용자별로 집계해 Redis에 기록.",
       status: "partial",
     },
     {
       requirement: "Go · gRPC · Redis · DynamoDB · Kafka",
       quote: "Go, gRPC, Redis, AWS DynamoDB, Kafka, GCP Pub/Sub, GCP BigQuery",
       implementation:
-        "Go+gRPC 서빙(src/serving), Redis 쓰기/읽기 계약은 Lua 스크립트 하나, 실험 01에서 DynamoDB Local을 피쳐 스토어로 세워 읽기 경로를 바꿔 측정.",
+        "Go+gRPC 서빙, Redis 쓰기·읽기 계약은 Lua 스크립트 하나, DynamoDB Local을 피쳐 스토어로 사용.",
       status: "verified",
     },
     {
       requirement: "Kotlin · Python · Beam/Dataflow · Vertex AI",
       quote: "Kotlin, Python, Apache Beam, GCP Dataflow, GCP Vertex AI",
       implementation:
-        "Kotlin 파이프라인만 재현. Beam/Dataflow는 인프로세스 마이크로배치 fold로 대체, Python·Vertex AI·BigQuery는 범위 제외.",
+        "Kotlin 파이프라인만 재현. Beam/Dataflow는 인프로세스 마이크로배치로 대체, Python·Vertex AI·BigQuery는 범위 제외.",
       status: "out",
     },
     {
@@ -154,7 +154,7 @@ export const karrotMlDataPlatform: Demo = {
       quote:
         "Scalable한 백엔드 시스템 또는 Scalable한 데이터 파이프라인을 설계 및 구현 해본 경험이 있으신 분",
       implementation:
-        "바운디드 동시성(batch ≤500, Redis pool 128, 배치당 커넥션 1개), 사용자별 원자적 upsert, 쓰기 후 오프셋 커밋(at-least-once).",
+        "바운디드 동시성(batch ≤500, Redis pool 128), 사용자별 원자적 upsert, 쓰기 후 오프셋 커밋(at-least-once).",
       status: "verified",
     },
     {
@@ -162,14 +162,14 @@ export const karrotMlDataPlatform: Demo = {
       quote:
         "추천 품질과 데이터 품질을 더 잘 관찰할 수 있도록 Data Quality 모니터링 시스템을 구축해요",
       implementation:
-        "invalid/stale/clock-skew/lag 카운터를 Redis에 두고 GetQualityMetrics·/metrics로 노출. Prometheus는 거절/요청 비율 15s > 1%로 알림.",
+        "invalid/stale/clock-skew/lag 카운터를 Redis에 두고 gRPC와 /metrics로 노출. Prometheus가 거절 비율 1% 초과 시 알림.",
       status: "verified",
     },
     {
       requirement: "성능·비용 지속 최적화",
       quote: "대규모 트래픽 환경에서도 안정적으로 동작할 수 있도록 성능과 비용을 지속적으로 최적화해요",
       implementation:
-        "30ms 예산을 구간별로 분해하고, 테일의 원인을 canary·cgroupstat·GC 로그로 추적. 데모의 누적 카운터와 운영의 rate() 알림 차이를 명시.",
+        "30ms 예산을 구간별로 분해하고, 테일의 원인을 canary·cgroupstat·GC 로그로 추적.",
       status: "verified",
     },
   ],
