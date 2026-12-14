@@ -60,7 +60,7 @@ export const redditMessaging: Demo = {
   stack: [
     { group: "플랫폼 · 재현", items: ["Kafka 4.3.2 (KRaft)", "Kubernetes (kind)", "Strimzi 1.3.1"] },
     { group: "서비스 · 재현", items: ["Go (franz-go)", "Java (kafka-clients)", "gRPC", "Protobuf", "Schema Registry"] },
-    { group: "실험 01이 추가", items: ["Prometheus", "Kafka Exporter", "k6"] },
+    { group: "실험에 추가", items: ["Prometheus", "Kafka Exporter", "k6"] },
     { group: "공고에 있으나 미재현", items: ["Python", "C++", "managed 인프라"] },
   ],
 
@@ -129,7 +129,7 @@ export const redditMessaging: Demo = {
         claim: "창별 produce 실패 수",
         claimValue: "0건",
         measured: "0건",
-        condition: "12개 창 · 두 프로듀서 · 실행 3",
+        condition: "12개 창 · 두 프로듀서",
         verdict: "pass",
       },
     ],
@@ -192,7 +192,7 @@ export const redditMessaging: Demo = {
     {
       id: "kafka",
       name: "Kafka 클러스터 (Strimzi, KRaft)",
-      role: "공고의 팀이 맡는 핵심. 실험 01이 한 대씩 멈추는 대상이다.",
+      role: "공고의 팀이 맡는 핵심. 실험에서 한 대씩 멈추는 대상이다.",
       stack: "Strimzi 1.3.1 · Kafka 4.3.2 · 컨트롤러 3 + 브로커 3 · RF 3 · min.insync.replicas 2 · 토픽당 6 파티션",
       jd: [
         "“Experience working closely with technologies like Kafka, and Kubernetes. Strimzi is a huge plus!”",
@@ -218,7 +218,7 @@ export const redditMessaging: Demo = {
       role: "HTTP 요청마다 분석 이벤트 2개를 메모리에 모아 gRPC 배치로 보낸다. 응답은 Kafka를 기다리지 않는다.",
       stack: "Go · gRPC · 100ms나 100개마다 배치 · 버퍼 10,000개 · 차면 버리고 셈",
       jd: ["“asynchronous communication of services” — 분석 이벤트 경로의 보내는 쪽."],
-      caveat: "메모리에 묶어 두는 구간에서는 이벤트가 유실될 수 있다. 실행 3에서 버리거나 실패한 이벤트는 0건, 큐 길이는 최대 14였다.",
+      caveat: "메모리에 묶어 두는 구간에서는 이벤트가 유실될 수 있다. 버리거나 실패한 이벤트는 0건, 큐 길이는 최대 14였다.",
     },
     {
       id: "event-collector",
@@ -274,14 +274,14 @@ export const redditMessaging: Demo = {
       role: "post-service와 feed-service에 도착률 고정 부하를 건다. 클러스터 안에서 실행한다.",
       stack: "grafana/k6 1.8.3 · constant-arrival-rate · VU 1,700개 미리 할당",
       jd: ["“services supporting hundreds of millions of users” — 사용자 트래픽 자리."],
-      caveat: "같은 Docker VM 안에서 돈다. 실행 3은 요청 1,260,002건, 빠진 요청 0건이었다.",
+      caveat: "같은 Docker VM 안에서 돈다. 요청 1,260,002건 중 빠진 요청은 0건이었다.",
     },
     {
       id: "fault",
       name: "결함 주입기 (run.py)",
       role: "창 4·7·10의 +30초에 브로커 하나의 java 프로세스에 SIGSTOP을 보내고 1초 뒤 SIGCONT를 보낸다. 브로커를 하나씩 돌아가며 멈춘다.",
       stack: "Python 3 · kubectl exec · SIGSTOP / SIGCONT",
-      jd: ["“maintaining an extremely high availability and reliability bar” — 실험 01의 독립 변수."],
+      jd: ["“maintaining an extremely high availability and reliability bar” — 실험의 독립 변수."],
       caveat: "멈춤 시작 시각은 kubectl exec 때문에 약 100ms 오차가 있다. STOP·CONT 시각은 컨테이너 안에서 기록했다.",
     },
     {
@@ -298,7 +298,7 @@ export const redditMessaging: Demo = {
       role: "아무 일도 하지 않는 프로세스가 얼마나 늦게 깨어나는지 기록한다. 결함과 VM의 흔들림을 구분하는 데 쓴다.",
       stack: "Go · 당근 실험의 canary를 가져옴",
       jd: ["“extremely high availability and reliability bar” — 측정값이 시스템의 것인지 환경의 것인지 가르는 도구."],
-      caveat: "실행 3의 모든 창에서 5ms 이상 늦게 깨어난 적이 있다(창마다 6–19번, 최대 40.8ms).",
+      caveat: "모든 창에서 5ms 이상 늦게 깨어난 적이 있다(창마다 6–19번, 최대 40.8ms).",
     },
     {
       id: "env",
@@ -325,7 +325,7 @@ export const redditMessaging: Demo = {
         { id: "b-kafka-sr", source: "b-kafka", target: "b-sr", label: "_schemas", emphasis: "observe", sourceHandle: "sb", targetHandle: "tt" },
       ],
       result: {
-        title: "실험 01 실행 3 — 결함 없는 창 1 / 2 / 3",
+        title: "결함 없는 창 1 / 2 / 3",
         rows: [
           { metric: "P1 · post-service produce ack p95", value: "7.8 / 13.3 / 10.7 ms", threshold: "≤ 3 ms", verdict: "fail" },
           { metric: "P2 · post-service produce ack p99", value: "24.9 / 56.6 / 34.7 ms", threshold: "≤ 5 ms", verdict: "fail" },
@@ -354,7 +354,7 @@ export const redditMessaging: Demo = {
         { id: "f-canary-env", source: "f-canary", target: "f-env", label: "wake-up", emphasis: "observe", sourceHandle: "sl", targetHandle: "tr" },
       ],
       result: {
-        title: "실험 01 실행 3 — 멈춤 창 4 / 7 / 10 (broker-0 · 1 · 2, 1,007–1,012ms)",
+        title: "멈춤 창 4 / 7 / 10 (broker-0 · 1 · 2, 1,007–1,012ms)",
         rows: [
           { metric: "P2 · post-service produce ack p99", value: "430.2 / 439.1 / 423.0 ms", threshold: "≤ 5 ms", verdict: "fail" },
           { metric: "P1 · post-service produce ack p95", value: "13.8 / 13.7 / 13.9 ms", threshold: "≤ 3 ms", verdict: "fail" },
@@ -382,9 +382,9 @@ export const redditMessaging: Demo = {
     {
       kind: "bullets",
       items: [
-        "실험 B(브로커 아래의 디스크·네트워크·컨트롤러가 나빠질 때)와 실험 C(플랫폼 사용자 하나가 이상하게 동작할 때)는 아직 시작하지 않았다.",
+        "브로커 아래의 디스크·네트워크·컨트롤러가 나빠질 때와, 플랫폼 사용자 하나가 이상하게 동작할 때는 아직 실험하지 않았다.",
         "멈춤 길이 10초·30초와 CPU 부족 결함은 후보로 남아 있다.",
-        "실험 01의 회고는 아직 쓰지 않았다.",
+        "회고는 아직 쓰지 않았다.",
       ],
     },
   ],

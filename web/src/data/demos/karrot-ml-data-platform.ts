@@ -35,7 +35,7 @@ export const karrotMlDataPlatform: Demo = {
       items: ["Kotlin", "Kafka", "Redis (Lua)"],
     },
     {
-      group: "실험 01이 추가",
+      group: "실험에 추가",
       items: ["DynamoDB Local", "Prometheus", "Alertmanager"],
     },
     {
@@ -60,7 +60,7 @@ export const karrotMlDataPlatform: Demo = {
       },
       {
         measured: "34.4–65.2 ms",
-        condition: "2,000 rps · 장애 주입 · 실험 01",
+        condition: "2,000 rps · 장애 주입",
         verdict: "fail",
       },
       {
@@ -97,21 +97,21 @@ export const karrotMlDataPlatform: Demo = {
         claim: "Redis 30초 정지 → 알림 도착",
         claimValue: "15초 이내",
         measured: "9.5 s",
-        condition: "2,000 rps · 실험 01",
+        condition: "2,000 rps",
         verdict: "pass",
       },
       {
         claim: "Redis 복구 → 거절이 멈추기까지",
         claimValue: "5초 이내",
         measured: "0.40 s",
-        condition: "2,000 rps · 실험 01",
+        condition: "2,000 rps",
         verdict: "pass",
       },
       {
         claim: "장애가 없을 때도 거절된 요청",
         claimValue: "0.01% 이하",
         measured: "0.152 %",
-        condition: "2,000 rps · 실험 01",
+        condition: "2,000 rps",
         verdict: "fail",
       },
     ],
@@ -179,7 +179,7 @@ export const karrotMlDataPlatform: Demo = {
       id: "serving",
       name: "Go gRPC feature-serving",
       role: "읽기 경로. 피드 요청 하나가 사용자 하나의 피쳐를 한 번에 받아간다.",
-      stack: "Go · grpc-go · redis/go-redis · aws-sdk-go-v2 (실험 01)",
+      stack: "Go · grpc-go · redis/go-redis · aws-sdk-go-v2",
       jd: [
         "“초당 100K+ 대용량 트래픽을 p99.9 기준 30ms 이하로” — 이 수치가 API 계약을 정한다: 요청당 최대 1회 조회, 서버 내 팬아웃 없음.",
         "“Go, gRPC, Redis …” — 서빙은 공고가 말한 Go+gRPC로, 상태는 Redis에만 둔다.",
@@ -197,7 +197,7 @@ export const karrotMlDataPlatform: Demo = {
         "“1,000개가 넘는 피쳐” — 전부를 요청마다 읽지 않는다는 결정이 저장 모델을 정한다.",
       ],
       caveat:
-        "Redis가 유일한 사본이다. 실험 01은 Redis를 캐시가 아니라 rate limiter로 쓰고 피쳐 스토어는 DynamoDB Local로 옮겼으므로, 30ms 예산에서 Redis 정지의 영향을 잰 것은 rate limiter 쪽이다.",
+        "Redis가 유일한 사본이다. 장애 실험에서는 Redis를 캐시가 아니라 rate limiter로 쓰고 피쳐 스토어는 DynamoDB Local로 옮겼으므로, 30ms 예산에서 Redis 정지의 영향을 잰 것은 rate limiter 쪽이다.",
     },
     {
       id: "kafka",
@@ -267,15 +267,15 @@ export const karrotMlDataPlatform: Demo = {
         "“필요한 동료들과 협업” — 예산 키를 호출 서비스 단위로 두어, 한 서비스의 폭주가 다른 서비스의 몫을 먹지 않게 했다(x-caller-id).",
       ],
       caveat:
-        "10ms가 왜 10ms인지에 대한 정당화는 실험 파일의 열린 질문으로 남아 있다. 실패한 P2가 그 질문의 근거다.",
+        "10ms가 왜 10ms인지에 대한 정당화는 열린 질문으로 남아 있다. 실패한 P2가 그 질문의 근거다.",
     },
     {
       id: "dynamodb",
       name: "DynamoDB Local 피쳐 스토어",
-      role: "실험 01에서 Redis 대신 읽기 경로의 저장소로 세운 것. 공고의 DynamoDB 자리를 로컬에서 대신한다.",
+      role: "장애 실험에서 Redis 대신 읽기 경로의 저장소로 세운 것. 공고의 DynamoDB 자리를 로컬에서 대신한다.",
       stack: "amazon/dynamodb-local:2.6.1 · -inMemory -sharedDb · aws-sdk-go-v2 · 테이블 user_features",
       jd: [
-        "“AWS DynamoDB” — 공고 스택의 durable store. 실험 01은 서빙 읽기 경로를 이쪽으로 옮겨 테일을 다시 쟀다.",
+        "“AWS DynamoDB” — 공고 스택의 durable store. 장애 실험은 서빙 읽기 경로를 이쪽으로 옮겨 테일을 다시 쟀다.",
         "“성능과 비용을 지속적으로 최적화” — 저장소를 바꾸면 30ms 예산이 어떻게 달라지는지가 그 질문이다.",
       ],
       caveat:
@@ -304,7 +304,7 @@ export const karrotMlDataPlatform: Demo = {
       name: "장애 주입기 (run.py)",
       role: "호스트에서 Redis에 90ms stall을, 한 창에서는 30초 pause를 건다. 실험의 독립 변수.",
       stack: "Python 3 · docker compose exec / pause · DEBUG SLEEP",
-      jd: ["“각 컴포넌트의 지연이 클 때 p99.9를 어떻게 지키는가” — 실험 01의 질문을 실행 가능한 형태로 만든 부분."],
+      jd: ["“각 컴포넌트의 지연이 클 때 p99.9를 어떻게 지키는가” — 실험의 질문을 실행 가능한 형태로 만든 부분."],
       caveat: "호스트에서 docker compose exec/pause로 주입하므로 시작 시각에 ~100ms의 불확실성이 있다.",
     },
     {
@@ -613,7 +613,7 @@ export const karrotMlDataPlatform: Demo = {
         },
       ],
       result: {
-        title: "실험 01 — 2,000 rps, 10개 1분 창 (100641Z)",
+        title: "장애 주입 — 2,000 rps, 10개 1분 창",
         rows: [
           { metric: "P1 · GetFeatures p99.9 (창별)", value: "4·5·6·7창 55.41 / 65.15 / 41.67 / 34.42 ms", threshold: "≤ 30 ms", verdict: "fail" },
           { metric: "P2 · 무고장 거절률", value: "1,542 / 1,014,900 = 0.152%", threshold: "≤ 0.01%", verdict: "fail" },
