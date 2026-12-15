@@ -27,27 +27,30 @@ function Glyph() {
 export function Header({ lang, slug }: { lang: Lang; slug?: string }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas">
-      <div className="mx-auto flex max-w-[1440px] items-center gap-4 px-4 py-3 sm:px-7">
-        <Link href={hrefFor(lang)} className="flex items-center gap-2.5">
+      <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-3 sm:gap-4 sm:px-7">
+        {/* min-w-0 lets the title shrink and truncate instead of pushing the controls off screen. */}
+        <Link href={hrefFor(lang)} className="flex min-w-0 items-center gap-2.5">
           <Glyph />
-          <span className="leading-tight">
-            <span className="block text-[15px] font-semibold tracking-tight">JDDD Architecture</span>
-            <span className="mono block text-[12px] uppercase tracking-[0.14em] text-muted">
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate text-[15px] font-semibold tracking-tight">
+              JDDD<span className="hidden sm:inline"> Architecture</span>
+            </span>
+            <span className="mono hidden truncate text-[12px] uppercase tracking-[0.14em] text-muted md:block">
               Job-Description-Driven Development
             </span>
           </span>
         </Link>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <a
             href={REPO_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-panel px-3 text-[14px] font-medium text-muted transition-colors hover:text-ink"
+            className="inline-flex h-9 w-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-line bg-panel text-[14px] font-medium text-muted transition-colors hover:text-ink sm:w-auto sm:px-3"
           >
             <Github className="h-[15px] w-[15px]" aria-hidden />
-            <span className="hidden sm:inline">khkim6040/job-description-driven-development</span>
-            <span className="sm:hidden">GitHub</span>
+            <span className="hidden lg:inline">khkim6040/job-description-driven-development</span>
+            <span className="sr-only sm:not-sr-only lg:hidden">GitHub</span>
           </a>
           <nav aria-label={ui[lang].language} className="inline-flex h-9 items-center rounded-lg border border-line bg-panel p-0.5">
             {LANGS.map((item) => (
@@ -57,7 +60,7 @@ export function Header({ lang, slug }: { lang: Lang; slug?: string }) {
                 lang={item.lang}
                 aria-current={item.lang === lang ? "true" : undefined}
                 className={[
-                  "rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors",
+                  "whitespace-nowrap rounded-md px-2 py-1 text-[13px] font-medium transition-colors sm:px-2.5",
                   item.lang === lang ? "bg-accent-soft text-accent" : "text-muted hover:text-ink",
                 ].join(" ")}
               >
