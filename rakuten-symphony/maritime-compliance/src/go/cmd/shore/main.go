@@ -1,8 +1,10 @@
 // shore is the audit record office on land: it stores every batch the ship sends and answers 200
 // only after the batch is committed.
 //
-// It stores what arrives as it arrives. Nothing here rejects or merges a sequence number that
-// shows up twice: the experiment's design does not say what shore should do with one.
+// A sequence number is stored once. The ship resends a batch whenever it did not hear the answer,
+// including when shore had already stored it, so a resent record is skipped and counted.
+// ponytail: skips by seq alone, without comparing content; a resend that differs from what is
+// stored is experiment 02's question. One ship only: seq is unique across the whole table.
 package main
 
 import (
@@ -15,7 +17,6 @@ import (
 	"os"
 	"time"
 
-	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -27,7 +28,7 @@ type record struct {
 
 const schema = `create table if not exists evidence (
 	id          bigserial primary key,
-	seq         bigint      not null,
+	seq         bigint      not null unique,
 	recorded_at timestamptz not null,
 	event       jsonb       not null,
 	received_at timestamptz not null default clock_timestamp()
@@ -49,7 +50,9 @@ func main() {
 	}
 
 	http.HandleFunc("POST /batches", func(w http.ResponseWriter, r *http.Request) {
-		var rows [][]any
+		var seqs []int64
+		var times []time.Time
+		var events []string
 		sc := bufio.NewScanner(http.MaxBytesReader(w, r.Body, 16<<20))
 		sc.Buffer(nil, 1<<20)
 		for sc.Scan() {
@@ -58,18 +61,23 @@ func main() {
 				http.Error(w, "bad record", http.StatusBadRequest)
 				return
 			}
-			rows = append(rows, []any{rec.Seq, rec.RecordedAt, []byte(rec.Event)})
+			seqs, times, events = append(seqs, rec.Seq), append(times, rec.RecordedAt), append(events, string(rec.Event))
 		}
 		if err := sc.Err(); err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
 			return
 		}
-		// CopyFrom is one statement, so the batch is stored whole or not at all.
-		if _, err := pool.CopyFrom(r.Context(), pgx.Identifier{"evidence"}, []string{"seq", "recorded_at", "event"}, pgx.CopyFromRows(rows)); err != nil {
+		// One statement, so the batch is stored whole or not at all.
+		tag, err := pool.Exec(r.Context(), `insert into evidence (seq, recorded_at, event)
+			select * from unnest($1::bigint[], $2::timestamptz[], $3::jsonb[]) on conflict (seq) do nothing`, seqs, times, events)
+		if err != nil {
 			http.Error(w, err.Error(), http.StatusServiceUnavailable)
 			return
 		}
-		fmt.Fprintf(w, `{"stored":%d}`, len(rows))
+		if skipped := int64(len(seqs)) - tag.RowsAffected(); skipped > 0 {
+			log.Printf("skipped %d of %d records already stored (batch seq %d..%d)", skipped, len(seqs), seqs[0], seqs[len(seqs)-1])
+		}
+		fmt.Fprintf(w, `{"stored":%d,"already_stored":%d}`, tag.RowsAffected(), int64(len(seqs))-tag.RowsAffected())
 	})
 
 	// What an auditor asks first: how many records, and is the numbering complete.

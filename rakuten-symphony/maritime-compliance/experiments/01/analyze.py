@@ -28,6 +28,10 @@ caught = next((r["ts"] - t_re for r in after if r["written_seq"] - r["acked_seq"
 at_cut = max((r for r in ship if r["ts"] <= marks["t_cut"]), key=lambda r: r["ts"], default=ship[0])
 at_re = max((r for r in ship if r["ts"] <= t_re), key=lambda r: r["ts"], default=ship[0])
 outage_ship = [r for r in ship if marks["t_cut"] <= r["ts"] <= t_re]
+try:
+    skipped = sum(int(l.split("skipped ")[1].split()[0]) for l in open(os.path.join(out, "shore.log")) if "skipped " in l)
+except FileNotFoundError:
+    skipped = 0
 first_after = min((rcv for _, _, rcv in shore if rcv >= t_re), default=None)
 
 lines = [
@@ -45,6 +49,7 @@ lines = [
     f"| shore rows / distinct seq | {len(seqs)} / {len(distinct)} |",
     f"| P1 loss (written, not on shore at end) | {loss} |",
     f"| P2 duplicates (rows - distinct) | {dup} |",
+    f"| resent records shore skipped as already stored | {skipped} |",
     f"| P3 gaps between shore min and max seq | {gaps} |",
     f"| P4 catch-up time (reconnect to backlog <= {marks['caught_up_backlog']}) | " + (f"{caught:.0f}s = {caught / 60:.1f}min |" if caught is not None else f"not reached within {marks['cap_s']}s |"),
     f"| first batch stored on shore after reconnect | " + (f"+{first_after - t_re:.1f}s |" if first_after else "none |"),
