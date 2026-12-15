@@ -45,14 +45,17 @@ spec:
               value: /runs/$(RUN)
             - name: SHORE_URL
               value: http://toxiproxy.link:8080/batches
+            # A full batch is about 1.1MB: 36s on the 254kbps link, so the request timeout must stay
+            # well above that. ponytail: a fixed batch size; on a slower link (64kbps: 142s) a
+            # full batch would never finish. Size batches by bytes per timeout if links vary.
             - name: BATCH_MAX
-              value: "200"
+              value: "2000"
             - name: FLUSH_SECONDS
               value: "1"
             - name: RETRY_SECONDS
               value: "5"
             - name: REQUEST_TIMEOUT_SECONDS
-              value: "30"
+              value: "120"
             - name: DISK_LIMIT_BYTES
               value: "10737418240"
           ports:

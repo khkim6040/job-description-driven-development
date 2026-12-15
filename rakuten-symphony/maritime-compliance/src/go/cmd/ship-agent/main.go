@@ -36,10 +36,10 @@ func envInt(k string, d int64) int64 {
 func main() {
 	dataDir := env("DATA_DIR", "/data")
 	shoreURL := env("SHORE_URL", "http://toxiproxy.link:8080/batches")
-	batchMax := int(envInt("BATCH_MAX", 200))
+	batchMax := int(envInt("BATCH_MAX", 2000))
 	flush := time.Duration(envInt("FLUSH_SECONDS", 1)) * time.Second
 	retry := time.Duration(envInt("RETRY_SECONDS", 5)) * time.Second
-	client := &http.Client{Timeout: time.Duration(envInt("REQUEST_TIMEOUT_SECONDS", 30)) * time.Second}
+	client := &http.Client{Timeout: time.Duration(envInt("REQUEST_TIMEOUT_SECONDS", 120)) * time.Second}
 
 	s, err := openStore(dataDir+"/evidence.log", envInt("DISK_LIMIT_BYTES", 10<<30))
 	if err != nil {
