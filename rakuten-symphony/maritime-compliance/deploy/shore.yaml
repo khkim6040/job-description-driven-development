@@ -1,0 +1,86 @@
+# The shore: the receiving API and its PostgreSQL. The password is a local-demo value; the
+# database is reachable only inside the kind cluster.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shore
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: shore
+spec:
+  selector:
+    app: postgres
+  ports:
+    - port: 5432
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: shore
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          env:
+            - name: POSTGRES_PASSWORD
+              value: evidence
+            - name: POSTGRES_DB
+              value: evidence
+          ports:
+            - containerPort: 5432
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "postgres"]
+            periodSeconds: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shore
+  namespace: shore
+spec:
+  selector:
+    app: shore
+  ports:
+    - port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shore
+  namespace: shore
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shore
+  template:
+    metadata:
+      labels:
+        app: shore
+    spec:
+      containers:
+        - name: shore
+          image: maritime-compliance:dev
+          imagePullPolicy: Never
+          command: ["/shore"]
+          env:
+            - name: DATABASE_URL
+              value: postgres://postgres:evidence@postgres:5432/evidence
+          ports:
+            - containerPort: 8080

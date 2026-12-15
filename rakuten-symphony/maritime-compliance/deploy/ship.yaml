@@ -1,0 +1,114 @@
+# The ship: the equipment simulator and the onboard server. run.py sets RUN on both deployments
+# before each run, which restarts them with an empty evidence disk.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ship
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ship-agent
+  namespace: ship
+spec:
+  selector:
+    app: ship-agent
+  ports:
+    - port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ship-agent
+  namespace: ship
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: ship-agent
+  template:
+    metadata:
+      labels:
+        app: ship-agent
+    spec:
+      containers:
+        - name: ship-agent
+          image: maritime-compliance:dev
+          imagePullPolicy: Never
+          command: ["/ship-agent"]
+          env:
+            - name: RUN
+              value: idle
+            - name: RUN_DIR
+              value: /runs/$(RUN)
+            - name: SHORE_URL
+              value: http://toxiproxy.link:8080/batches
+            - name: BATCH_MAX
+              value: "200"
+            - name: FLUSH_SECONDS
+              value: "1"
+            - name: RETRY_SECONDS
+              value: "5"
+            - name: REQUEST_TIMEOUT_SECONDS
+              value: "30"
+            - name: DISK_LIMIT_BYTES
+              value: "10737418240"
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: runs
+              mountPath: /runs
+      volumes:
+        - name: data
+          emptyDir:
+            sizeLimit: 10Gi
+        - name: runs
+          hostPath:
+            path: /runs
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simulator
+  namespace: ship
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: simulator
+  template:
+    metadata:
+      labels:
+        app: simulator
+    spec:
+      containers:
+        - name: simulator
+          image: maritime-compliance:dev
+          imagePullPolicy: Never
+          command: ["/simulator"]
+          env:
+            - name: RUN
+              value: idle
+            - name: RUN_DIR
+              value: /runs/$(RUN)
+            - name: COLLECTOR_URL
+              value: http://ship-agent:8080/events
+            - name: RATE
+              value: "1"
+            - name: EVENT_BYTES
+              value: "500"
+            - name: SPEED_FILE
+              value: /runs/speed
+          volumeMounts:
+            - name: runs
+              mountPath: /runs
+      volumes:
+        - name: runs
+          hostPath:
+            path: /runs

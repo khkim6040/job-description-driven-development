@@ -1,0 +1,59 @@
+# The satellite hop: a TCP proxy between ship and shore. run.py adds the delay and bandwidth
+# toxics before a run and the timeout toxics that make the link go silent during the outage.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: link
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: toxiproxy
+  namespace: link
+data:
+  proxies.json: |
+    [{"name": "sat", "listen": "0.0.0.0:8080", "upstream": "shore.shore:8080", "enabled": true}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: toxiproxy
+  namespace: link
+spec:
+  selector:
+    app: toxiproxy
+  ports:
+    - name: sat
+      port: 8080
+    - name: api
+      port: 8474
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: toxiproxy
+  namespace: link
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: toxiproxy
+  template:
+    metadata:
+      labels:
+        app: toxiproxy
+    spec:
+      containers:
+        - name: toxiproxy
+          image: ghcr.io/shopify/toxiproxy:2.12.0
+          args: ["-host=0.0.0.0", "-config=/config/proxies.json", "-proxy-metrics"]
+          ports:
+            - containerPort: 8080
+            - containerPort: 8474
+          volumeMounts:
+            - name: config
+              mountPath: /config
+      volumes:
+        - name: config
+          configMap:
+            name: toxiproxy
