@@ -1,0 +1,12 @@
+# HELP promhttp_metric_handler_errors_total Total number of internal errors encountered by the promhttp metric handler.
+# TYPE promhttp_metric_handler_errors_total counter
+promhttp_metric_handler_errors_total{cause="encoding"} 0
+promhttp_metric_handler_errors_total{cause="gathering"} 0
+# HELP toxiproxy_proxy_received_bytes_total 
+# TYPE toxiproxy_proxy_received_bytes_total counter
+toxiproxy_proxy_received_bytes_total{direction="downstream",listener="[::]:8080",proxy="sat",upstream="shore.shore:8080"} 26908
+toxiproxy_proxy_received_bytes_total{direction="upstream",listener="[::]:8080",proxy="sat",upstream="shore.shore:8080"} 4.48183e+06
+# HELP toxiproxy_proxy_sent_bytes_total 
+# TYPE toxiproxy_proxy_sent_bytes_total counter
+toxiproxy_proxy_sent_bytes_total{direction="downstream",listener="[::]:8080",proxy="sat",upstream="shore.shore:8080"} 26778
+toxiproxy_proxy_sent_bytes_total{direction="upstream",listener="[::]:8080",proxy="sat",upstream="shore.shore:8080"} 4.379946e+06

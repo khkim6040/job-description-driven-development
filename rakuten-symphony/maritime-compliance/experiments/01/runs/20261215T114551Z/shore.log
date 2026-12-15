@@ -1,0 +1,3 @@
+2026/12/15 11:38:23 waiting for PostgreSQL: failed to connect to `user=postgres database=evidence`:
+	10.96.132.15:5432 (postgres): dial error: dial tcp 10.96.132.15:5432: connect: connection refused
+	10.96.132.15:5432 (postgres): dial error: dial tcp 10.96.132.15:5432: connect: connection refused

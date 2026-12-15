@@ -1,0 +1,26 @@
+{
+ "run": "20261215T114551Z",
+ "sim_hours": 12,
+ "outage_speed": 144.0,
+ "normal_s": 180,
+ "outage_s": 300,
+ "cap_s": 1200,
+ "caught_up_backlog": 5,
+ "latency_ms_each_way": 275,
+ "rate_kb_s": 31,
+ "t_start": 1797335154.439977,
+ "t_cut": 1797335334.647725,
+ "t_cut_up": 1797335336.7424378,
+ "t_reconnect": 1797335635.028445,
+ "t_caught_up_seen": 1797336596.244736,
+ "t_stop": 1797336626.248035,
+ "t_end": 1797336641.251412,
+ "machine": {
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "cpu": "Apple M4 Pro",
+  "host_mem_bytes": "25769803776",
+  "docker": "29.2.1 cpus=12 mem=12528300032",
+  "commit": "325d5c9",
+  "dirty": false
+ }
+}

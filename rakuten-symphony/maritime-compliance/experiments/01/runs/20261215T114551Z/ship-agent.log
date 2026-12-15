@@ -1,0 +1,9 @@
+2026/12/15 11:49:24 batch of 16 from seq 179 failed: Post "http://toxiproxy.link:8080/batches": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/12/15 11:49:59 batch of 16 from seq 179 failed: Post "http://toxiproxy.link:8080/batches": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/12/15 11:50:34 batch of 16 from seq 179 failed: Post "http://toxiproxy.link:8080/batches": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/12/15 11:51:09 batch of 16 from seq 179 failed: Post "http://toxiproxy.link:8080/batches": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/12/15 11:51:44 batch of 16 from seq 179 failed: Post "http://toxiproxy.link:8080/batches": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/12/15 11:52:19 batch of 16 from seq 179 failed: Post "http://toxiproxy.link:8080/batches": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/12/15 11:52:54 batch of 16 from seq 179 failed: Post "http://toxiproxy.link:8080/batches": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/12/15 11:53:29 batch of 16 from seq 179 failed: Post "http://toxiproxy.link:8080/batches": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026/12/15 11:53:54 batch of 16 from seq 179 failed: Post "http://toxiproxy.link:8080/batches": EOF
