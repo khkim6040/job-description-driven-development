@@ -1,0 +1,1 @@
+pause_to_first_pong_ms 1086

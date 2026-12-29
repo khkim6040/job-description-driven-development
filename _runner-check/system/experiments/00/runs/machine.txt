@@ -1,0 +1,8 @@
+commit 8bfa145c212bf342b7cffda5d3ac87e365c6d0a8
+mode smoke
+started 2026-12-29T13:28:07Z
+vcpus 4
+cpu AMD EPYC 7763 64-Core Processor
+memory_mib 15983
+disk_free_gib 86
+docker 29.4.2
