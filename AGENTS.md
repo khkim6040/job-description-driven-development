@@ -128,7 +128,7 @@ never write it here.
 ## Running experiments
 
 Chat sessions cannot run the containers, so runs happen on GitHub Actions
-(`.github/workflows/experiment.yml`; 4 vCPUs, 16 GB RAM, 14 GB disk).
+(`.github/workflows/experiment.yml`; 4 vCPUs, 16 GB RAM).
 
 - Each new experiment has `experiments/NN/run.sh <mode>`. It starts the stack, runs, analyses,
   writes everything under `experiments/NN/runs/<UTC time>/`, and exits non-zero on a harness fault.
