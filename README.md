@@ -15,6 +15,7 @@ its local stand-in.
 | Folder | Company | Role | Posting | Focus | Stack (from the posting) |
 | --- | --- | --- | --- | --- | --- |
 | [`karrot/ml-data-platform`](karrot/ml-data-platform/) | Karrot (당근) | Software Engineer, Backend — Feed (ML Data Platform) | [6652141003](https://about.daangn.com/jobs/6652141003/) | Recommendation feature store: near-real-time stream ingestion, 1,000+ features, p99.9 ≤ 30ms serving, data-quality monitoring | Go, gRPC, Kotlin, Kafka, Redis |
+| [`rakuten-symphony/maritime-compliance`](rakuten-symphony/maritime-compliance/) | Rakuten Symphony Korea (라쿠텐심포니코리아) | (T&I) Backend Product Engineer | [388702](https://www.wanted.co.kr/wd/388702) | Ship audit records: carried to shore after a satellite outage with no loss and no duplicates | Python, Go, REST APIs, Kubernetes |
 
 More postings go in as new top-level folders, one per company: `<company>/<system>`.
 
