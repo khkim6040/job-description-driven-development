@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -38,5 +39,38 @@ func TestAppendBatchReopenLimit(t *testing.T) {
 	}
 	if _, err := re.append([]byte(`{"a":1}`)); err != errFull {
 		t.Fatalf("append over the limit: %v", err)
+	}
+}
+
+// A power cut can leave half a line at the end of the file. It was never acknowledged, so reopening
+// must drop it: appending after it would produce one invalid line that shore rejects forever.
+func TestReopenDropsTornLastLine(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "evidence.log")
+	s, err := openStore(path, 1<<20)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.append([]byte(`{"a":1}`)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.f.WriteString(`{"seq":2,"recorded_at":"2026`); err != nil {
+		t.Fatal(err)
+	}
+
+	re, err := openStore(path, 1<<20)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if seq, err := re.append([]byte(`{"a":2}`)); err != nil || seq != 2 {
+		t.Fatalf("append after reopen: seq=%d err=%v", seq, err)
+	}
+	body, n, _ := re.batch(0, 10)
+	if n != 2 {
+		t.Fatalf("batch: n=%d want 2", n)
+	}
+	for _, line := range strings.Split(strings.TrimSpace(string(body)), "\n") {
+		if !json.Valid([]byte(line)) {
+			t.Fatalf("invalid line: %s", line)
+		}
 	}
 }

@@ -33,11 +33,18 @@ func openStore(path string, limit int64) (*store, error) {
 	r := bufio.NewReader(f)
 	for {
 		line, err := r.ReadBytes('\n')
+		if err == io.EOF {
+			break
+		}
 		if err != nil {
-			break // a torn last line is not counted; the next append follows it
+			return nil, err // not the end of the file: truncating here would delete good records
 		}
 		s.seq++
 		s.size += int64(len(line))
+	}
+	// A crash mid-write leaves a torn last line. Its event was never acknowledged, so drop it.
+	if err := f.Truncate(s.size); err != nil {
+		return nil, err
 	}
 	return s, nil
 }
@@ -54,11 +61,13 @@ func (s *store) append(event []byte) (uint64, error) {
 	if s.size+int64(len(line)) > s.limit {
 		return 0, errFull
 	}
-	if _, err := s.f.WriteString(line); err != nil {
-		return 0, err
+	_, err := s.f.WriteString(line)
+	if err == nil {
+		err = s.f.Sync()
 	}
-	if err := s.f.Sync(); err != nil {
-		return 0, err
+	if err != nil {
+		// Same as a torn line at startup: leave nothing after the last counted record.
+		return 0, errors.Join(err, s.f.Truncate(s.size))
 	}
 	s.seq++
 	s.size += int64(len(line))
