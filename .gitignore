@@ -35,3 +35,6 @@ web/next-env.d.ts
 rakuten-symphony/maritime-compliance/src/go/bin/
 rakuten-symphony/maritime-compliance/experiments/*/runs/*/*.csv
 rakuten-symphony/maritime-compliance/experiments/*/runs/speed
+
+# Python bytecode
+__pycache__/
