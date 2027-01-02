@@ -57,6 +57,7 @@ One kind node holds all three namespaces, so ship, link and shore share the lapt
 
 1. The collector gives the event the next sequence number, appends one JSON line to
    `evidence.log`, and calls fsync before it answers. At the 10GB limit it refuses new events.
+   After a crash it drops a half-written last line, which was never acknowledged.
 2. The forwarder reads up to 2,000 records from its last acknowledged position and sends them as
    one request. It sends one request at a time, in sequence order.
 3. Shore stores the batch in one statement, whole or not at all, and answers 200 after the commit.
@@ -107,10 +108,6 @@ expected, and the extra 1.5s is unexplained.
 
 ## 7. What breaks first
 
-- **A crash in the middle of a write blocks the forwarder.** After a restart the collector appends
-  to the torn last line and produces one invalid line. Shore answers 400 to any batch that
-  contains it, and the forwarder resends that batch forever. The invalid line was reproduced in a
-  unit test on 2027-01-02; the rest follows from the code. Not fixed.
 - **The onboard log is never trimmed.** Acknowledged records stay on disk. At 1 event per second,
   10GB fills in about 218 days (estimate), and then collection stops even with a healthy link.
 - **A slower link never finishes a batch.** At 64kbps a full batch needs 142s, longer than the
