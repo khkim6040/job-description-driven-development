@@ -1,0 +1,11 @@
+# One kind node for ship, link and shore. Run from rakuten-symphony/maritime-compliance
+# (experiments/01/run.py up does): kind resolves the relative hostPath against the working
+# directory. The ship services write their CSVs to /runs on the node, which is
+# experiments/01/runs on the host; run.py writes the simulator's speed there.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraMounts:
+      - hostPath: experiments/01/runs
+        containerPath: /runs

@@ -15,6 +15,8 @@ its local stand-in.
 | Folder | Company | Role | Posting | Focus | Stack (from the posting) |
 | --- | --- | --- | --- | --- | --- |
 | [`karrot/ml-data-platform`](karrot/ml-data-platform/) | Karrot (당근) | Software Engineer, Backend — Feed (ML Data Platform) | [6652141003](https://about.daangn.com/jobs/6652141003/) | Recommendation feature store: near-real-time stream ingestion, 1,000+ features, p99.9 ≤ 30ms serving, data-quality monitoring | Go, gRPC, Kotlin, Kafka, Redis |
+| [`reddit/messaging`](reddit/messaging/) | Reddit | Senior Software Engineer - Messaging | [8106246](https://job-boards.greenhouse.io/reddit/jobs/8106246) | Messaging layer: whether producers are affected when one Kafka broker slows down | Golang, Python, C++, Java, Kafka, Kubernetes, Strimzi |
+| [`rakuten-symphony/maritime-compliance`](rakuten-symphony/maritime-compliance/) | Rakuten Symphony Korea (라쿠텐심포니코리아) | (T&I) Backend Product Engineer | [388702](https://www.wanted.co.kr/wd/388702) | Ship audit records: carried to shore after a satellite outage with no loss and no duplicates | Python, Go, REST APIs, Kubernetes |
 
 More postings go in as new top-level folders, one per company: `<company>/<system>`.
 
@@ -58,6 +60,9 @@ docker compose ps                # wait for healthy
 # project-specific examples are in that project's README
 docker compose down              # stop (add -v to drop volumes)
 ```
+
+Projects whose posting names Kubernetes run on [kind](https://kind.sigs.k8s.io) instead of Compose:
+`experiments/01/run.py up` in the project folder creates the cluster and deploys `deploy/`.
 
 Requirements: Docker with Compose v2, ~3GB of free RAM, and (optionally) a local
 [k6](https://k6.io) for load tests that need a real client outside the Docker network.

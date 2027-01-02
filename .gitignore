@@ -30,3 +30,11 @@ web/.next/
 web/.next*/
 web/out/
 web/next-env.d.ts
+
+# Maritime compliance: host-built binaries, per-second CSVs and the simulator speed file
+rakuten-symphony/maritime-compliance/src/go/bin/
+rakuten-symphony/maritime-compliance/experiments/*/runs/*/*.csv
+rakuten-symphony/maritime-compliance/experiments/*/runs/speed
+
+# Python bytecode
+__pycache__/
